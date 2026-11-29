@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "systems.igneos/x402-api",
+  "title": "Igneos Systems x402 Data Tools",
+  "description": "Pay-per-call blockchain, market, wallet, treasury and domain data for agents.",
+  "repository": {
+    "url": "https://github.com/requiredtruth/igneos.systems",
+    "source": "github"
+  },
+  "websiteUrl": "https://igneos.systems",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://igneos.systems/mcp.php"
+    }
+  ]
+}
