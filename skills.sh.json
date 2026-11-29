@@ -1,0 +1,87 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Trading & execution",
+      "description": "Pre-trade checks, liquidity, gas and execution planning.",
+      "skills": [
+        "igneos-base-token-liquidity",
+        "igneos-base-price-impact",
+        "igneos-base-liquidity-risk",
+        "igneos-base-token-security",
+        "igneos-base-wallet-risk",
+        "igneos-perp-funding-divergence",
+        "igneos-base-dex-spread",
+        "igneos-base-upgrade-watch",
+        "igneos-base-gas-priority",
+        "igneos-base-tx-preflight",
+        "igneos-base-wallet-nonce",
+        "igneos-defi-swap-guard",
+        "igneos-defi-amm-quote",
+        "igneos-defi-lp-withdraw",
+        "igneos-base-pre-trade-bundle",
+        "igneos-base-arb-execution-bundle",
+        "igneos-base-wallet-due-diligence"
+      ]
+    },
+    {
+      "title": "Treasury & blockchain",
+      "description": "Balances, contracts, transaction state and wallet monitoring.",
+      "skills": [
+        "igneos-evm-fee-budget",
+        "igneos-solana-priority-fees",
+        "igneos-solana-mint-audit",
+        "igneos-solana-fee-budget",
+        "igneos-evm-network-status",
+        "igneos-evm-block-summary",
+        "igneos-evm-token-supply",
+        "igneos-evm-contract-read",
+        "igneos-evm-treasury-state",
+        "igneos-evm-token-balances",
+        "igneos-evm-allowance-matrix",
+        "igneos-evm-contract-fingerprint",
+        "igneos-evm-state-batch-4",
+        "igneos-solana-treasury-state",
+        "igneos-solana-token-portfolio",
+        "igneos-solana-wallet-activity"
+      ]
+    },
+    {
+      "title": "Market data",
+      "description": "Oracle observations, stablecoin deviations and treasury valuation.",
+      "skills": [
+        "igneos-market-reference-prices",
+        "igneos-market-stablecoin-peg",
+        "igneos-market-oracle-price-change",
+        "igneos-market-treasury-valuation"
+      ]
+    },
+    {
+      "title": "Domain security",
+      "description": "Domain and email security posture.",
+      "skills": [
+        "igneos-domain-security-audit",
+        "igneos-domain-batch-risk"
+      ]
+    },
+    {
+      "title": "Agent & developer tools",
+      "description": "Data transformations, validation, cryptography and workload budgets.",
+      "skills": [
+        "igneos-convert-encoding",
+        "igneos-crypto-hash-hmac",
+        "igneos-crypto-uuid-id-gen",
+        "igneos-convert-units-currency-math",
+        "igneos-convert-datetime-normalize",
+        "igneos-util-regex-cron-check",
+        "igneos-crypto-evm-abi-codec",
+        "igneos-validate-text-diff-similarity",
+        "igneos-util-json-schema-validate",
+        "igneos-crypto-atomic-split",
+        "igneos-agent-spend-budget",
+        "igneos-aws-workload-budget"
+      ]
+    }
+  ]
+}
