@@ -1,0 +1,71 @@
+# Igneos Systems — paid agent skills
+
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 51 paid products, with prices and request examples in each skill.
+
+## Get started
+
+```bash
+npx skills add requiredtruth/igneos.systems
+```
+
+- [Live service](https://igneos.systems)
+- [MCP endpoint](https://igneos.systems/mcp.php) (Streamable HTTP)
+- [x402 catalog](https://igneos.systems/x402.json)
+- [OpenAPI](https://igneos.systems/openapi.json)
+- [Agent skill index](agent-skills-index.json)
+
+Each API execution is paid in USDC via x402. Use the current payment-required response to select a supported network, price and recipient. A wallet with a configured spending limit is required. The skill documents themselves are free to read.
+
+## Product skills
+
+- [igneos-base-token-liquidity](skills/igneos-base-token-liquidity/SKILL.md) — Base token pre-swap check: pools vs USDC/WETH, USD liquidity, slippage at $100/$1k/$10k, proxy/owner. Costs 0.005 USDC per call via x402.
+- [igneos-base-price-impact](skills/igneos-base-price-impact/SKILL.md) — Base token/USDC trade-size price impact, output and buy depth; finalized block. Not advice. Costs 0.005 USDC per call via x402.
+- [igneos-base-liquidity-risk](skills/igneos-base-liquidity-risk/SKILL.md) — Base token price impact, 24h/7d liquidity flow, proxy flags. Costs 0.02 USDC per call via x402.
+- [igneos-base-token-security](skills/igneos-base-token-security/SKILL.md) — Base pre-trade token security verdict SAFE/CAUTION/AVOID: bytecode, mint/pause/blacklist/owner selectors, buy/sell transfer-tax simulation, pool depth and exact exit slippage for your size. Costs 0.02 USDC per call via x402.
+- [igneos-base-wallet-risk](skills/igneos-base-wallet-risk/SKILL.md) — Base wallet risk & holdings snapshot: ETH + major token balances in USD, tx count, account age, recent DEX router use and a deterministic 0-100 counterparty risk score. Costs 0.02 USDC per call via x402.
+- [igneos-domain-security-audit](skills/igneos-domain-security-audit/SKILL.md) — Domain security posture audit: A/AAAA/MX/TXT/CAA DNS, SPF+DMARC email grade, RDAP registration age/expiry and an A-F grade. Costs 0.01 USDC per call via x402.
+- [igneos-domain-batch-risk](skills/igneos-domain-batch-risk/SKILL.md) — Batch domain risk sweep for up to 20 domains: SPF/DMARC anti-spoofing posture, RDAP domain age/expiry and A-F grade per domain plus a summary, in one call. Costs 0.04 USDC per call via x402.
+- [igneos-perp-funding-divergence](skills/igneos-perp-funding-divergence/SKILL.md) — On-chain perp funding/OI divergence: Hyperliquid L1 + Synthetix v3 Base funding 1h/8h/annual, OI USD, long/short skew, cross-venue spread, carry and crowding bias. Costs 0.05 USDC per call via x402.
+- [igneos-base-dex-spread](skills/igneos-base-dex-spread/SKILL.md) — Base cross-DEX spread + arbitrage net of pool fees (Uniswap v3, PancakeSwap v3, Aerodrome, Uniswap v2). Costs 0.03 USDC per call via x402.
+- [igneos-base-upgrade-watch](skills/igneos-base-upgrade-watch/SKILL.md) — Base proxy upgrade watch: proxy type, implementation, admin and 1/7/30-day upgrade history. Costs 0.03 USDC per call via x402.
+- [igneos-base-gas-priority](skills/igneos-base-gas-priority/SKILL.md) — Base L2 fee market: next-block base fee, p25/p50/p90 tips, L1 data fee and USD cost of a transfer and a swap. Costs 0.002 USDC per call via x402.
+- [igneos-base-tx-preflight](skills/igneos-base-tx-preflight/SKILL.md) — Base transaction preflight: simulated success or decoded revert reason, gas estimate and cost, sender balance check, all at one block. Costs 0.005 USDC per call via x402.
+- [igneos-base-wallet-nonce](skills/igneos-base-wallet-nonce/SKILL.md) — Base wallet nonce check: confirmed vs pending nonce, pending gap, ETH balance and how many transfers the balance covers at the current L2 gas price. Costs 0.002 USDC per call via x402.
+- [igneos-convert-encoding](skills/igneos-convert-encoding/SKILL.md) — Convert text or bytes between UTF-8, hex, Base64, Base64URL, Base58, URL-encoding, HTML entities and IDNA punycode, with byte and character counts. Local computation only. Costs 0.001 USDC per call via x402.
+- [igneos-crypto-hash-hmac](skills/igneos-crypto-hash-hmac/SKILL.md) — SHA-256, SHA-512, SHA3-256, Keccak-256, BLAKE2b-256 (and RIPEMD-160 where available) digests, HMAC, and an OpenZeppelin-style Merkle root with an inclusion proof. Costs 0.001 USDC per call via x402.
+- [igneos-crypto-uuid-id-gen](skills/igneos-crypto-uuid-id-gen/SKILL.md) — Batches of up to 100 UUIDv4, time-ordered UUIDv7, ULID or NanoID values from a CSPRNG, or the timestamp inside a UUIDv7/ULID. Costs 0.001 USDC per call via x402.
+- [igneos-convert-units-currency-math](skills/igneos-convert-units-currency-math/SKILL.md) — Exact decimal conversion (no float rounding) between wei/gwei/ether, lamports/SOL, token atomic units for any decimals, and basis points/percent/fraction. Costs 0.002 USDC per call via x402.
+- [igneos-convert-datetime-normalize](skills/igneos-convert-datetime-normalize/SKILL.md) — Parse Unix s/ms/us/ns, ISO-8601 or RFC-2822 times to UTC, convert to IANA zones, ISO week and the calendar and business-day delta to a second time. Costs 0.002 USDC per call via x402.
+- [igneos-util-regex-cron-check](skills/igneos-util-regex-cron-check/SKILL.md) — Static ReDoS check of a regex (nested quantifiers, overlapping repeated alternation; never executed) and 5-field cron validation with the next N UTC run times. Costs 0.002 USDC per call via x402.
+- [igneos-crypto-evm-abi-codec](skills/igneos-crypto-evm-abi-codec/SKILL.md) — Solidity function selector and event topic0 from a signature, plus calldata encoding and decoding for address, bool, intN/uintN, bytesN, bytes, string and T[]. Costs 0.002 USDC per call via x402.
+- [igneos-validate-text-diff-similarity](skills/igneos-validate-text-diff-similarity/SKILL.md) — Unified line or word diff plus Levenshtein distance, Jaro-Winkler, Jaccard bigram and word, cosine term-frequency and SequenceMatcher similarity for two strings up to 1000 characters. Costs 0.002 USDC per call via x402.
+- [igneos-util-json-schema-validate](skills/igneos-util-json-schema-validate/SKILL.md) — Validate a JSON value against a JSON Schema (2020-12/Draft-07 core keywords, local $ref) with JSON-pointer error paths and type-coercion hints. Nothing is fetched. Costs 0.002 USDC per call via x402.
+- [igneos-evm-fee-budget](skills/igneos-evm-fee-budget/SKILL.md) — Calculate EIP-1559 gas cost, maximum fee exposure and balance shortfall from supplied fee inputs. Costs 0.002 USDC per call via x402.
+- [igneos-defi-swap-guard](skills/igneos-defi-swap-guard/SKILL.md) — Calculate an exact minimum output or maximum input with basis-point tolerance and integer rounding. Costs 0.001 USDC per call via x402.
+- [igneos-defi-amm-quote](skills/igneos-defi-amm-quote/SKILL.md) — Calculate exact-input or exact-output constant-product AMM quotes and post-swap reserves from supplied pool balances. Costs 0.002 USDC per call via x402.
+- [igneos-defi-lp-withdraw](skills/igneos-defi-lp-withdraw/SKILL.md) — Calculate proportional pool withdrawals and remaining LP supply from balances and share count. Costs 0.001 USDC per call via x402.
+- [igneos-crypto-atomic-split](skills/igneos-crypto-atomic-split/SKILL.md) — Split integer token amounts by up to 20 weights with deterministic remainder allocation and exact total preservation. Costs 0.001 USDC per call via x402.
+- [igneos-base-pre-trade-bundle](skills/igneos-base-pre-trade-bundle/SKILL.md) — Base pre-trade bundle: token security verdict, liquidity and slippage at $100/$1k/$10k, price impact at your size and gas cost in one call; returns safeToSwap, verdict and riskScore. Costs 0.08 USDC per call via x402.
+- [igneos-base-arb-execution-bundle](skills/igneos-base-arb-execution-bundle/SKILL.md) — Base arbitrage execution bundle: cross-DEX spread and round-trip net, perp funding divergence and gas cost in one call; returns verdict EXECUTABLE/MARGINAL/NO_EDGE and riskScore. Costs 0.08 USDC per call via x402.
+- [igneos-base-wallet-due-diligence](skills/igneos-base-wallet-due-diligence/SKILL.md) — Base wallet due diligence: wallet risk score, holdings, account age, DEX history, nonce and gas budget in one call; returns verdict LOW/MEDIUM/HIGH and riskScore. Costs 0.03 USDC per call via x402.
+- [igneos-solana-priority-fees](skills/igneos-solana-priority-fees/SKILL.md) — Recent Solana priority fee distribution with p50, p75 and p90 micro-lamports per compute unit, using recent slot samples. Costs 0.003 USDC per call via x402.
+- [igneos-solana-mint-audit](skills/igneos-solana-mint-audit/SKILL.md) — Inspect a Solana SPL mint: supply, decimals, mint and freeze authority status, token program and Token-2022 extension names. Costs 0.005 USDC per call via x402.
+- [igneos-solana-fee-budget](skills/igneos-solana-fee-budget/SKILL.md) — Estimate Solana transaction fees in lamports and SOL from compute units, priority rate and a 5000-lamport base fee per signature. Costs 0.001 USDC per call via x402.
+- [igneos-agent-spend-budget](skills/igneos-agent-spend-budget/SKILL.md) — Calculate fixed-price paid API call costs, remaining USDC budget, maximum affordable calls and budget fit. Costs 0.001 USDC per call via x402.
+- [igneos-aws-workload-budget](skills/igneos-aws-workload-budget/SKILL.md) — Estimate agent workload model token costs and separate paid tool USDC costs from caller-supplied rates and volumes. Costs 0.002 USDC per call via x402.
+- [igneos-evm-network-status](skills/igneos-evm-network-status/SKILL.md) — Base finalized head, block age, chain ID and gas usage. Costs 0.002 USDC per call via x402.
+- [igneos-evm-block-summary](skills/igneos-evm-block-summary/SKILL.md) — Base block summary with gas, timestamp, base fee and transaction count. Costs 0.002 USDC per call via x402.
+- [igneos-evm-token-supply](skills/igneos-evm-token-supply/SKILL.md) — ERC-20 total supply and decimals at a finalized Base block. Costs 0.003 USDC per call via x402.
+- [igneos-evm-contract-read](skills/igneos-evm-contract-read/SKILL.md) — Bounded read-only EVM contract call on Base at a finalized block. Costs 0.003 USDC per call via x402.
+- [igneos-market-reference-prices](skills/igneos-market-reference-prices/SKILL.md) — ETH, BTC and LINK USD reference prices from Ethereum Chainlink feeds with timestamps and age. Costs 0.005 USDC per call via x402.
+- [igneos-market-stablecoin-peg](skills/igneos-market-stablecoin-peg/SKILL.md) — USDC, USDT and DAI USD oracle prices and deviation from one dollar, with source age. Costs 0.005 USDC per call via x402.
+- [igneos-evm-treasury-state](skills/igneos-evm-treasury-state/SKILL.md) — Base wallet native ETH, native USDC, WETH balances and nonce at one finalized block. Costs 0.005 USDC per call via x402.
+- [igneos-evm-token-balances](skills/igneos-evm-token-balances/SKILL.md) — Batch ERC-20 wallet balances and decimals at a common finalized block, up to eight tokens. Costs 0.006 USDC per call via x402.
+- [igneos-evm-allowance-matrix](skills/igneos-evm-allowance-matrix/SKILL.md) — Read ERC-20 allowance exposure for up to eight spenders; includes unlimited approval flags. Costs 0.008 USDC per call via x402.
+- [igneos-evm-contract-fingerprint](skills/igneos-evm-contract-fingerprint/SKILL.md) — Contract bytecode size and Keccak fingerprint, with EIP-1967 implementation and admin slot values. Costs 0.005 USDC per call via x402.
+- [igneos-evm-state-batch-4](skills/igneos-evm-state-batch-4/SKILL.md) — Up to four Base account balance, nonce, token balance or contract-read operations at a common block. Costs 0.005 USDC per call via x402.
+- [igneos-market-oracle-price-change](skills/igneos-market-oracle-price-change/SKILL.md) — Current and prior Chainlink USD observation with change in basis points and both timestamps. Costs 0.005 USDC per call via x402.
+- [igneos-market-treasury-valuation](skills/igneos-market-treasury-valuation/SKILL.md) — Base ETH, WETH and USDC wallet balances valued using Ethereum USD oracle observations. Costs 0.01 USDC per call via x402.
+- [igneos-solana-treasury-state](skills/igneos-solana-treasury-state/SKILL.md) — Finalized native SOL and native USDC holdings for a Solana wallet, with individual RPC context slots. Costs 0.005 USDC per call via x402.
+- [igneos-solana-token-portfolio](skills/igneos-solana-token-portfolio/SKILL.md) — Finalized SPL and Token-2022 account balances for a Solana wallet, up to 100 accounts. Costs 0.01 USDC per call via x402.
+- [igneos-solana-wallet-activity](skills/igneos-solana-wallet-activity/SKILL.md) — Recent finalized Solana signatures, slot, time and transaction error status for an address. Costs 0.008 USDC per call via x402.
