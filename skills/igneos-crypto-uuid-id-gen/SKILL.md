@@ -1,13 +1,13 @@
 ---
 name: igneos-crypto-uuid-id-gen
-description: "Batches of up to 100 UUIDv4, time-ordered UUIDv7, ULID or NanoID values from a CSPRNG, or the timestamp inside a UUIDv7/ULID. Price: 0.001 USDC per call."
+description: "Batches of up to 100 UUIDv4, time-ordered UUIDv7, ULID or NanoID values from a CSPRNG, or the timestamp inside a UUIDv7/ULID. Price: 0.002 USDC per call."
 ---
 
 # Crypto Uuid Id Gen
 
 Batches of up to 100 UUIDv4, time-ordered UUIDv7, ULID or NanoID values from a CSPRNG, or the timestamp inside a UUIDv7/ULID.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
