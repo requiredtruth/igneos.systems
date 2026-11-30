@@ -1,13 +1,13 @@
 ---
 name: igneos-crypto-atomic-split
-description: "Split integer token amounts by up to 20 weights with deterministic remainder allocation and exact total preservation. Price: 0.001 USDC per call."
+description: "Split integer token amounts by up to 20 weights with deterministic remainder allocation and exact total preservation. Price: 0.002 USDC per call."
 ---
 
 # Crypto Atomic Split
 
 Split integer token amounts by up to 20 weights with deterministic remainder allocation and exact total preservation.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
