@@ -112,7 +112,7 @@
       "name": "igneos-convert-encoding",
       "path": "skills/igneos-convert-encoding/SKILL.md",
       "resource": "https://igneos.systems/api/v1/convert/encoding.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "convert_encoding",
       "website_skill": "https://igneos.systems/skills/igneos-convert-encoding/SKILL.md"
     },
@@ -120,7 +120,7 @@
       "name": "igneos-crypto-hash-hmac",
       "path": "skills/igneos-crypto-hash-hmac/SKILL.md",
       "resource": "https://igneos.systems/api/v1/crypto/hash-hmac.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "crypto_hash_hmac",
       "website_skill": "https://igneos.systems/skills/igneos-crypto-hash-hmac/SKILL.md"
     },
@@ -128,7 +128,7 @@
       "name": "igneos-crypto-uuid-id-gen",
       "path": "skills/igneos-crypto-uuid-id-gen/SKILL.md",
       "resource": "https://igneos.systems/api/v1/crypto/uuid-id-gen.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "crypto_uuid_id_gen",
       "website_skill": "https://igneos.systems/skills/igneos-crypto-uuid-id-gen/SKILL.md"
     },
@@ -192,7 +192,7 @@
       "name": "igneos-defi-swap-guard",
       "path": "skills/igneos-defi-swap-guard/SKILL.md",
       "resource": "https://igneos.systems/api/v1/defi/swap-guard.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "defi_swap_guard",
       "website_skill": "https://igneos.systems/skills/igneos-defi-swap-guard/SKILL.md"
     },
@@ -208,7 +208,7 @@
       "name": "igneos-defi-lp-withdraw",
       "path": "skills/igneos-defi-lp-withdraw/SKILL.md",
       "resource": "https://igneos.systems/api/v1/defi/lp-withdraw.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "defi_lp_withdraw",
       "website_skill": "https://igneos.systems/skills/igneos-defi-lp-withdraw/SKILL.md"
     },
@@ -216,7 +216,7 @@
       "name": "igneos-crypto-atomic-split",
       "path": "skills/igneos-crypto-atomic-split/SKILL.md",
       "resource": "https://igneos.systems/api/v1/crypto/atomic-split.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "crypto_atomic_split",
       "website_skill": "https://igneos.systems/skills/igneos-crypto-atomic-split/SKILL.md"
     },
@@ -264,7 +264,7 @@
       "name": "igneos-solana-fee-budget",
       "path": "skills/igneos-solana-fee-budget/SKILL.md",
       "resource": "https://igneos.systems/api/v1/solana/fee-budget.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "solana_fee_budget",
       "website_skill": "https://igneos.systems/skills/igneos-solana-fee-budget/SKILL.md"
     },
@@ -272,7 +272,7 @@
       "name": "igneos-agent-spend-budget",
       "path": "skills/igneos-agent-spend-budget/SKILL.md",
       "resource": "https://igneos.systems/api/v1/agent/spend-budget.php",
-      "price_usdc": "0.001",
+      "price_usdc": "0.002",
       "mcp_tool": "agent_spend_budget",
       "website_skill": "https://igneos.systems/skills/igneos-agent-spend-budget/SKILL.md"
     },
@@ -411,6 +411,46 @@
       "price_usdc": "0.008",
       "mcp_tool": "solana_wallet_activity",
       "website_skill": "https://igneos.systems/skills/igneos-solana-wallet-activity/SKILL.md"
+    },
+    {
+      "name": "igneos-commerce-inventory-reorder",
+      "path": "skills/igneos-commerce-inventory-reorder/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/inventory-reorder.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "commerce_inventory_reorder",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-inventory-reorder/SKILL.md"
+    },
+    {
+      "name": "igneos-commerce-contribution-margin",
+      "path": "skills/igneos-commerce-contribution-margin/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/contribution-margin.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "commerce_contribution_margin",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-contribution-margin/SKILL.md"
+    },
+    {
+      "name": "igneos-maps-coordinate-distance",
+      "path": "skills/igneos-maps-coordinate-distance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/maps/coordinate-distance.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "maps_coordinate_distance",
+      "website_skill": "https://igneos.systems/skills/igneos-maps-coordinate-distance/SKILL.md"
+    },
+    {
+      "name": "igneos-realestate-rental-cashflow",
+      "path": "skills/igneos-realestate-rental-cashflow/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/realestate/rental-cashflow.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "realestate_rental_cashflow",
+      "website_skill": "https://igneos.systems/skills/igneos-realestate-rental-cashflow/SKILL.md"
+    },
+    {
+      "name": "igneos-insurance-claim-cost",
+      "path": "skills/igneos-insurance-claim-cost/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/insurance/claim-cost.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "insurance_claim_cost",
+      "website_skill": "https://igneos.systems/skills/igneos-insurance-claim-cost/SKILL.md"
     }
   ]
 }
