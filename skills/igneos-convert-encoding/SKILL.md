@@ -1,13 +1,13 @@
 ---
 name: igneos-convert-encoding
-description: "Convert text or bytes between UTF-8, hex, Base64, Base64URL, Base58, URL-encoding, HTML entities and IDNA punycode, with byte and character counts. Local computation only. Price: 0.001 USDC per call."
+description: "Convert text or bytes between UTF-8, hex, Base64, Base64URL, Base58, URL-encoding, HTML entities and IDNA punycode, with byte and character counts. Local computation only. Price: 0.002 USDC per call."
 ---
 
 # Convert Encoding
 
 Convert text or bytes between UTF-8, hex, Base64, Base64URL, Base58, URL-encoding, HTML entities and IDNA punycode, with byte and character counts. Local computation only.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
