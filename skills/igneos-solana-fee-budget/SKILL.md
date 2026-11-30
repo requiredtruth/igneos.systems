@@ -1,13 +1,13 @@
 ---
 name: igneos-solana-fee-budget
-description: "Estimate Solana transaction fees in lamports and SOL from compute units, priority rate and a 5000-lamport base fee per signature. Price: 0.001 USDC per call."
+description: "Estimate Solana transaction fees in lamports and SOL from compute units, priority rate and a 5000-lamport base fee per signature. Price: 0.002 USDC per call."
 ---
 
 # Solana Fee Budget
 
 Estimate Solana transaction fees in lamports and SOL from compute units, priority rate and a 5000-lamport base fee per signature.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
