@@ -1,13 +1,13 @@
 ---
 name: igneos-defi-swap-guard
-description: "Calculate an exact minimum output or maximum input with basis-point tolerance and integer rounding. Price: 0.001 USDC per call."
+description: "Calculate an exact minimum output or maximum input with basis-point tolerance and integer rounding. Price: 0.002 USDC per call."
 ---
 
 # Defi Swap Guard
 
 Calculate an exact minimum output or maximum input with basis-point tolerance and integer rounding.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
