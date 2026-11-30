@@ -1,13 +1,13 @@
 ---
 name: igneos-defi-lp-withdraw
-description: "Calculate proportional pool withdrawals and remaining LP supply from balances and share count. Price: 0.001 USDC per call."
+description: "Calculate proportional pool withdrawals and remaining LP supply from balances and share count. Price: 0.002 USDC per call."
 ---
 
 # Defi Lp Withdraw
 
 Calculate proportional pool withdrawals and remaining LP supply from balances and share count.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
