@@ -1,13 +1,13 @@
 ---
 name: igneos-agent-spend-budget
-description: "Calculate fixed-price paid API call costs, remaining USDC budget, maximum affordable calls and budget fit. Price: 0.001 USDC per call."
+description: "Calculate fixed-price paid API call costs, remaining USDC budget, maximum affordable calls and budget fit. Price: 0.002 USDC per call."
 ---
 
 # Agent Spend Budget
 
 Calculate fixed-price paid API call costs, remaining USDC budget, maximum affordable calls and budget fit.
 
-**Price:** 0.001 USDC per successful paid call.
+**Price:** 0.002 USDC per successful paid call.
 
 ## When to use
 
