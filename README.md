@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 67 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 69 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -74,6 +74,9 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-maps-coordinate-distance](skills/igneos-maps-coordinate-distance/SKILL.md) — Calculate the distance between geographic coordinates. Costs 0.002 USDC per call via x402.
 - [igneos-realestate-rental-cashflow](skills/igneos-realestate-rental-cashflow/SKILL.md) — Calculate rental property cash flow from supplied figures. Costs 0.003 USDC per call via x402.
 - [igneos-insurance-claim-cost](skills/igneos-insurance-claim-cost/SKILL.md) — Estimate insurance claim costs from supplied figures. Costs 0.002 USDC per call via x402.
+
+- [igneos-email-smtp-delivery-status](skills/igneos-email-smtp-delivery-status/SKILL.md) — Use this skill when classifying an observed SMTP delivery response and deciding whether a failed email can be retried. Costs 0.003 USDC per call via x402.
+- [igneos-email-strict-auth-alignment](skills/igneos-email-strict-auth-alignment/SKILL.md) — Use this skill when checking strict SPF and DKIM domain alignment from observed authentication results. Costs 0.005 USDC per call via x402.
 
 ## Additional paid product skills
 

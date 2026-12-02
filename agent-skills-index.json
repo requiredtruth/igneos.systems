@@ -551,6 +551,24 @@
       "mcp_tool": "evm_usdc_settlement",
       "website_skill": "https://igneos.systems/skills/igneos-evm-usdc-settlement/SKILL.md",
       "sha256": "bc4f31364af5eda5d170a4ce616bfeaa0b3fdd1af6906cd90fb234d2bc6a8a3f"
+    },
+    {
+      "name": "igneos-email-smtp-delivery-status",
+      "path": "skills/igneos-email-smtp-delivery-status/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/email/smtp-delivery-status.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "email_smtp_delivery_status",
+      "website_skill": "https://igneos.systems/skills/igneos-email-smtp-delivery-status/SKILL.md",
+      "sha256": "fc2ed24c616afa47611dd212183e860383c497fa08f2b14fa97e294be03e330e"
+    },
+    {
+      "name": "igneos-email-strict-auth-alignment",
+      "path": "skills/igneos-email-strict-auth-alignment/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/email/strict-auth-alignment.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "email_strict_auth_alignment",
+      "website_skill": "https://igneos.systems/skills/igneos-email-strict-auth-alignment/SKILL.md",
+      "sha256": "5b9c355fc5863e930418c6205be2adad3de103389d0e1e29e3c1fcf1bae2af24"
     }
   ],
   "category_skills": [
