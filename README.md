@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 82 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 87 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -110,3 +110,8 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-commerce-invoice-total](skills/igneos-commerce-invoice-total/SKILL.md) — Calculate invoice totals using supplied discount, tax rate and shipping. Costs 0.003 USDC per call via x402.
 - [igneos-finance-fx-conversion-cost](skills/igneos-finance-fx-conversion-cost/SKILL.md) — Calculate net currency conversion from a supplied exchange rate and fee. Costs 0.003 USDC per call via x402.
 - [igneos-finance-loan-amortization](skills/igneos-finance-loan-amortization/SKILL.md) — Calculate monthly loan payment and total interest from supplied loan terms. Costs 0.005 USDC per call via x402.
+- [igneos-convert-html-to-markdown](skills/igneos-convert-html-to-markdown/SKILL.md) — Convert supplied HTML to basic Markdown and plain text. Costs 0.002 USDC per call via x402.
+- [igneos-convert-structured](skills/igneos-convert-structured/SKILL.md) — Convert supplied structured text between supported formats. Costs 0.002 USDC per call via x402.
+- [igneos-data-json-patch-diff](skills/igneos-data-json-patch-diff/SKILL.md) — Compare supplied JSON and produce patch operations, merged JSON and sorted target JSON. Costs 0.002 USDC per call via x402.
+- [igneos-data-text-chunker](skills/igneos-data-text-chunker/SKILL.md) — Split supplied text into overlapping windows with character and UTF-8 byte offsets. Costs 0.002 USDC per call via x402.
+- [igneos-email-delivery-triage-bundle](skills/igneos-email-delivery-triage-bundle/SKILL.md) — Combine observed email authentication alignment, SMTP delivery status and suggested retry or review action. Costs 0.05 USDC per call via x402.

@@ -83,7 +83,11 @@
         "igneos-util-json-schema-validate",
         "igneos-crypto-atomic-split",
         "igneos-agent-spend-budget",
-        "igneos-aws-workload-budget"
+        "igneos-aws-workload-budget",
+        "igneos-convert-html-to-markdown",
+        "igneos-convert-structured",
+        "igneos-data-json-patch-diff",
+        "igneos-data-text-chunker"
       ]
     },
     {
@@ -110,7 +114,8 @@
       "description": "Interpret observed delivery and authentication results.",
       "skills": [
         "igneos-email-smtp-delivery-status",
-        "igneos-email-strict-auth-alignment"
+        "igneos-email-strict-auth-alignment",
+        "igneos-email-delivery-triage-bundle"
       ]
     },
     {

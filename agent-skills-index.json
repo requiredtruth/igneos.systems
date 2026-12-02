@@ -680,6 +680,46 @@
       "price_usdc": "0.005",
       "mcp_tool": "finance_loan_amortization",
       "website_skill": "https://igneos.systems/skills/igneos-finance-loan-amortization/SKILL.md"
+    },
+    {
+      "name": "igneos-convert-html-to-markdown",
+      "path": "skills/igneos-convert-html-to-markdown/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/convert/html-to-markdown.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "convert_html_to_markdown",
+      "website_skill": "https://igneos.systems/skills/igneos-convert-html-to-markdown/SKILL.md"
+    },
+    {
+      "name": "igneos-convert-structured",
+      "path": "skills/igneos-convert-structured/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/convert/structured.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "convert_structured",
+      "website_skill": "https://igneos.systems/skills/igneos-convert-structured/SKILL.md"
+    },
+    {
+      "name": "igneos-data-json-patch-diff",
+      "path": "skills/igneos-data-json-patch-diff/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/data/json-patch-diff.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "data_json_patch_diff",
+      "website_skill": "https://igneos.systems/skills/igneos-data-json-patch-diff/SKILL.md"
+    },
+    {
+      "name": "igneos-data-text-chunker",
+      "path": "skills/igneos-data-text-chunker/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/data/text-chunker.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "data_text_chunker",
+      "website_skill": "https://igneos.systems/skills/igneos-data-text-chunker/SKILL.md"
+    },
+    {
+      "name": "igneos-email-delivery-triage-bundle",
+      "path": "skills/igneos-email-delivery-triage-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/email/delivery-triage-bundle.php",
+      "price_usdc": "0.05",
+      "mcp_tool": "email_delivery_triage_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-email-delivery-triage-bundle/SKILL.md"
     }
   ],
   "category_skills": [
