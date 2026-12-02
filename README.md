@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 95 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 101 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -123,3 +123,9 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-base-pool-tick-snapshot](skills/igneos-base-pool-tick-snapshot/SKILL.md) — Base Uniswap V3 pool tick, square-root price and active liquidity at a finalized block. Costs 0.003 USDC per call via x402.
 - [igneos-base-token-metadata-batch](skills/igneos-base-token-metadata-batch/SKILL.md) — Batch Base token name, symbol, decimals, supply and observed interface signals at one finalized block. Missing fields are null; interface signals do not certify token standards. Costs 0.002 USDC per call via x402.
 - [igneos-base-large-transfers](skills/igneos-base-large-transfers/SKILL.md) — Largest finalized Base ERC-20 transfers by raw amount. Costs 0.01 USDC per call via x402.
+- [igneos-evm-new-v2-pools](undefined) — Recent Base Uniswap V2 factory pair creation events with pool and token addresses. Costs 0.01 USDC per call via x402.
+- [igneos-evm-pool-price-depth](undefined) — Verified Base Uniswap V2 pair reserves, decimal-adjusted spot price and fee-adjusted exact-input quote. Costs 0.01 USDC per call via x402.
+- [igneos-evm-state-batch-12](undefined) — Up to twelve Base account and contract read operations at a common finalized block. Costs 0.012 USDC per call via x402.
+- [igneos-evm-state-batch-24](undefined) — Up to twenty-four Base account and contract read operations at a common finalized block. Costs 0.024 USDC per call via x402.
+- [igneos-evm-token-transfer-window](undefined) — Recent finalized ERC-20 transfer volume, count and largest transfers across a bounded Base block window. Costs 0.01 USDC per call via x402.
+- [igneos-evm-wallet-transfer-window](undefined) — Recent inbound and outbound token transfer amounts for a Base wallet over a bounded finalized window. Costs 0.01 USDC per call via x402.
