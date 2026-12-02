@@ -47,7 +47,12 @@
         "igneos-solana-wallet-activity",
         "igneos-evm-transaction-detail",
         "igneos-evm-transaction-receipt",
-        "igneos-evm-usdc-settlement"
+        "igneos-evm-usdc-settlement",
+        "igneos-base-batch-token-prices",
+        "igneos-base-name-resolve",
+        "igneos-base-pool-tick-snapshot",
+        "igneos-base-token-metadata-batch",
+        "igneos-base-large-transfers"
       ]
     },
     {

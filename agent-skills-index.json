@@ -744,6 +744,51 @@
       "price_usdc": "0.002",
       "mcp_tool": "validate_sql_regex_lint",
       "website_skill": "https://igneos.systems/skills/igneos-validate-sql-regex-lint/SKILL.md"
+    },
+    {
+      "name": "igneos-base-batch-token-prices",
+      "description": "Batch Base token spot prices and five-minute time-weighted prices against USDC from a selected Uniswap V3 fee tier. Returns pool liquidity and missing-data states at one finalized block. Costs 0.005 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-base-batch-token-prices/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/batch-token-prices.php",
+      "mcp_tool": "base_batch_token_prices",
+      "price_usdc": "0.005",
+      "sha256": "76f669c4b37479a015ceb5d6abf5653848a25ba4889cc5f47a8a42286769abea"
+    },
+    {
+      "name": "igneos-base-name-resolve",
+      "description": "Basenames lookup for up to 50 entries per call: .base.eth names to Base addresses and addresses to their primary name, checked both ways, read from Base's on-chain registry at a finalized block. Costs 0.002 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-base-name-resolve/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/name-resolve.php",
+      "mcp_tool": "base_name_resolve",
+      "price_usdc": "0.002",
+      "sha256": "e925c6f89ec3d6e319db7983b06f95ca9455a1181ac77b0fd5423310907451b8"
+    },
+    {
+      "name": "igneos-base-pool-tick-snapshot",
+      "description": "Base Uniswap V3 pool tick, square-root price and active liquidity at a finalized block. Costs 0.003 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-base-pool-tick-snapshot/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/pool-tick-snapshot.php",
+      "mcp_tool": "base_pool_tick_snapshot",
+      "price_usdc": "0.003",
+      "sha256": "9f9a61ae0d6319c05532be6b65ebd8be1b73e89f609487dda780bd8f35a5a26c"
+    },
+    {
+      "name": "igneos-base-token-metadata-batch",
+      "description": "Batch Base token name, symbol, decimals, supply and observed interface signals at one finalized block. Missing fields are null; interface signals do not certify token standards. Costs 0.002 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-base-token-metadata-batch/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/token-metadata-batch.php",
+      "mcp_tool": "base_token_metadata_batch",
+      "price_usdc": "0.002",
+      "sha256": "ee0aeec711b55dabf69be2ad42ca641e3cbacbfa38db53230131abfd2151e0a2"
+    },
+    {
+      "name": "igneos-base-large-transfers",
+      "description": "Largest finalized Base ERC-20 transfers by raw amount. Costs 0.01 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-base-large-transfers/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/large-transfers.php",
+      "mcp_tool": "base_large_transfers",
+      "price_usdc": "0.01",
+      "sha256": "a70d9006b181129099f3ce102802cfb37957ac283370ed8bd0c0ae0b64f1515f"
     }
   ],
   "category_skills": [
