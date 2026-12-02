@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 101 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 114 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -123,9 +123,22 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-base-pool-tick-snapshot](skills/igneos-base-pool-tick-snapshot/SKILL.md) — Base Uniswap V3 pool tick, square-root price and active liquidity at a finalized block. Costs 0.003 USDC per call via x402.
 - [igneos-base-token-metadata-batch](skills/igneos-base-token-metadata-batch/SKILL.md) — Batch Base token name, symbol, decimals, supply and observed interface signals at one finalized block. Missing fields are null; interface signals do not certify token standards. Costs 0.002 USDC per call via x402.
 - [igneos-base-large-transfers](skills/igneos-base-large-transfers/SKILL.md) — Largest finalized Base ERC-20 transfers by raw amount. Costs 0.01 USDC per call via x402.
-- [igneos-evm-new-v2-pools](undefined) — Recent Base Uniswap V2 factory pair creation events with pool and token addresses. Costs 0.01 USDC per call via x402.
-- [igneos-evm-pool-price-depth](undefined) — Verified Base Uniswap V2 pair reserves, decimal-adjusted spot price and fee-adjusted exact-input quote. Costs 0.01 USDC per call via x402.
-- [igneos-evm-state-batch-12](undefined) — Up to twelve Base account and contract read operations at a common finalized block. Costs 0.012 USDC per call via x402.
-- [igneos-evm-state-batch-24](undefined) — Up to twenty-four Base account and contract read operations at a common finalized block. Costs 0.024 USDC per call via x402.
-- [igneos-evm-token-transfer-window](undefined) — Recent finalized ERC-20 transfer volume, count and largest transfers across a bounded Base block window. Costs 0.01 USDC per call via x402.
-- [igneos-evm-wallet-transfer-window](undefined) — Recent inbound and outbound token transfer amounts for a Base wallet over a bounded finalized window. Costs 0.01 USDC per call via x402.
+- [igneos-evm-new-v2-pools](skills/igneos-evm-new-v2-pools/SKILL.md) — Recent Base Uniswap V2 factory pair creation events with pool and token addresses. Costs 0.01 USDC per call via x402.
+- [igneos-evm-pool-price-depth](skills/igneos-evm-pool-price-depth/SKILL.md) — Verified Base Uniswap V2 pair reserves, decimal-adjusted spot price and fee-adjusted exact-input quote. Costs 0.01 USDC per call via x402.
+- [igneos-evm-state-batch-12](skills/igneos-evm-state-batch-12/SKILL.md) — Up to twelve Base account and contract read operations at a common finalized block. Costs 0.012 USDC per call via x402.
+- [igneos-evm-state-batch-24](skills/igneos-evm-state-batch-24/SKILL.md) — Up to twenty-four Base account and contract read operations at a common finalized block. Costs 0.024 USDC per call via x402.
+- [igneos-evm-token-transfer-window](skills/igneos-evm-token-transfer-window/SKILL.md) — Recent finalized ERC-20 transfer volume, count and largest transfers across a bounded Base block window. Costs 0.01 USDC per call via x402.
+- [igneos-evm-wallet-transfer-window](skills/igneos-evm-wallet-transfer-window/SKILL.md) — Recent inbound and outbound token transfer amounts for a Base wallet over a bounded finalized window. Costs 0.01 USDC per call via x402.
+- [igneos-commerce-landed-cost](skills/igneos-commerce-landed-cost/SKILL.md) — Use this skill when you need to calculate landed procurement cost using supplied shipping and duty rate. Costs 0.005 USDC per call via x402.
+- [igneos-commerce-procurement-cost-bundle](skills/igneos-commerce-procurement-cost-bundle/SKILL.md) — Use this skill when you need to calculate invoice, landed cost and budget variance from supplied procurement facts. Costs 0.06 USDC per call via x402.
+- [igneos-commerce-service-economics-bundle](skills/igneos-commerce-service-economics-bundle/SKILL.md) — Use this skill when you need to calculate service availability budget, API unit economics and revenue concentration from supplied metrics. Costs 0.06 USDC per call via x402.
+- [igneos-developer-availability-budget](skills/igneos-developer-availability-budget/SKILL.md) — Use this skill when you need to calculate remaining downtime budget and observed service availability. Costs 0.005 USDC per call via x402.
+- [igneos-documents-invoice-total-audit](skills/igneos-documents-invoice-total-audit/SKILL.md) — Use this skill when you need to reconcile extracted invoice totals before approving payment. Costs 0.005 USDC per call via x402.
+- [igneos-finance-payment-reconciliation](skills/igneos-finance-payment-reconciliation/SKILL.md) — Use this skill when you need to compare expected and received payment amounts using an explicit tolerance. Costs 0.005 USDC per call via x402.
+- [igneos-finance-portfolio-concentration](skills/igneos-finance-portfolio-concentration/SKILL.md) — Use this skill when you need to calculate largest position share and concentration index for supplied amounts. Costs 0.005 USDC per call via x402.
+- [igneos-finance-treasury-planning-bundle](skills/igneos-finance-treasury-planning-bundle/SKILL.md) — Use this skill when you need to calculate loan obligations, conversion costs and cash runway from supplied assumptions. Costs 0.06 USDC per call via x402.
+- [igneos-infra-cidr-overlap-check](skills/igneos-infra-cidr-overlap-check/SKILL.md) — Use this skill when you need to check IPv4 or IPv6 CIDR overlap, containment and address counts before allocating network ranges. Costs 0.003 USDC per call via x402.
+- [igneos-infra-http-retry-policy](skills/igneos-infra-http-retry-policy/SKILL.md) — Use this skill when you need to calculate bounded exponential retry delay for a supplied HTTP status and Retry-After seconds. Costs 0.003 USDC per call via x402.
+- [igneos-maps-geofence-check](skills/igneos-maps-geofence-check/SKILL.md) — Use this skill when you need to check whether a coordinate is inside a circular geofence using great-circle distance. Costs 0.003 USDC per call via x402.
+- [igneos-travel-connection-buffer](skills/igneos-travel-connection-buffer/SKILL.md) — Use this skill when you need to evaluate connection time and minimum transfer buffer using timezone-aware timestamps. Costs 0.003 USDC per call via x402.
+- [igneos-weather-crosswind-component](skills/igneos-weather-crosswind-component/SKILL.md) — Use this skill when you need to calculate runway crosswind, gust crosswind and headwind from supplied wind observations and compare with a supplied limit. Costs 0.005 USDC per call via x402.

@@ -101,7 +101,10 @@
         "igneos-data-text-chunker",
         "igneos-data-csv-profiler",
         "igneos-data-entity-pii-redact",
-        "igneos-validate-sql-regex-lint"
+        "igneos-validate-sql-regex-lint",
+        "igneos-developer-availability-budget",
+        "igneos-infra-cidr-overlap-check",
+        "igneos-infra-http-retry-policy"
       ]
     },
     {
@@ -120,7 +123,14 @@
         "igneos-maps-coordinate-distance",
         "igneos-realestate-rental-cashflow",
         "igneos-insurance-claim-cost",
-        "igneos-research-sample-statistics"
+        "igneos-research-sample-statistics",
+        "igneos-commerce-landed-cost",
+        "igneos-commerce-procurement-cost-bundle",
+        "igneos-commerce-service-economics-bundle",
+        "igneos-documents-invoice-total-audit",
+        "igneos-maps-geofence-check",
+        "igneos-travel-connection-buffer",
+        "igneos-weather-crosswind-component"
       ]
     },
     {
@@ -159,7 +169,10 @@
         "igneos-weather-grid-forecast",
         "igneos-commerce-invoice-total",
         "igneos-finance-fx-conversion-cost",
-        "igneos-finance-loan-amortization"
+        "igneos-finance-loan-amortization",
+        "igneos-finance-payment-reconciliation",
+        "igneos-finance-portfolio-concentration",
+        "igneos-finance-treasury-planning-bundle"
       ]
     }
   ]

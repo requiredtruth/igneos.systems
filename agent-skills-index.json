@@ -871,7 +871,8 @@
       "resource": "https://igneos.systems/api/v1/evm/new-v2-pools.php",
       "mcp_tool": "evm_new_v2_pools",
       "price_usdc": "0.01",
-      "sha256": "1e3d99696785df16376862d725baa519df0d836a2ca94e40c9c023e82dc5dd0c"
+      "sha256": "1e3d99696785df16376862d725baa519df0d836a2ca94e40c9c023e82dc5dd0c",
+      "path": "skills/igneos-evm-new-v2-pools/SKILL.md"
     },
     {
       "name": "igneos-evm-pool-price-depth",
@@ -880,7 +881,8 @@
       "resource": "https://igneos.systems/api/v1/evm/pool-price-depth.php",
       "mcp_tool": "evm_pool_price_depth",
       "price_usdc": "0.01",
-      "sha256": "750d74102ee092714093b02b5b59716f27cfa040649a8e67bc7fc473c886e39e"
+      "sha256": "750d74102ee092714093b02b5b59716f27cfa040649a8e67bc7fc473c886e39e",
+      "path": "skills/igneos-evm-pool-price-depth/SKILL.md"
     },
     {
       "name": "igneos-evm-state-batch-12",
@@ -889,7 +891,8 @@
       "resource": "https://igneos.systems/api/v1/evm/state-batch-12.php",
       "mcp_tool": "evm_state_batch_12",
       "price_usdc": "0.012",
-      "sha256": "71d773ce9aabbf11591f2527f111fc27ab1b20aa3931bb789f1eb6a74adff6e7"
+      "sha256": "71d773ce9aabbf11591f2527f111fc27ab1b20aa3931bb789f1eb6a74adff6e7",
+      "path": "skills/igneos-evm-state-batch-12/SKILL.md"
     },
     {
       "name": "igneos-evm-state-batch-24",
@@ -898,7 +901,8 @@
       "resource": "https://igneos.systems/api/v1/evm/state-batch-24.php",
       "mcp_tool": "evm_state_batch_24",
       "price_usdc": "0.024",
-      "sha256": "64c8b5f46bd84c4016fb3208391731bafc655f0a84159baf375915ead409510b"
+      "sha256": "64c8b5f46bd84c4016fb3208391731bafc655f0a84159baf375915ead409510b",
+      "path": "skills/igneos-evm-state-batch-24/SKILL.md"
     },
     {
       "name": "igneos-evm-token-transfer-window",
@@ -907,7 +911,8 @@
       "resource": "https://igneos.systems/api/v1/evm/token-transfer-window.php",
       "mcp_tool": "evm_token_transfer_window",
       "price_usdc": "0.01",
-      "sha256": "199f5288f43f090843cbba0c98616efeba1d06f0848100d0b7b2f1a483c7cee4"
+      "sha256": "199f5288f43f090843cbba0c98616efeba1d06f0848100d0b7b2f1a483c7cee4",
+      "path": "skills/igneos-evm-token-transfer-window/SKILL.md"
     },
     {
       "name": "igneos-evm-wallet-transfer-window",
@@ -916,7 +921,125 @@
       "resource": "https://igneos.systems/api/v1/evm/wallet-transfer-window.php",
       "mcp_tool": "evm_wallet_transfer_window",
       "price_usdc": "0.01",
-      "sha256": "4b69206c9caf2fcadb59f12a53062ef6ddd6e8cd94b0852d3171423d87628047"
+      "sha256": "4b69206c9caf2fcadb59f12a53062ef6ddd6e8cd94b0852d3171423d87628047",
+      "path": "skills/igneos-evm-wallet-transfer-window/SKILL.md"
+    },
+    {
+      "name": "igneos-commerce-landed-cost",
+      "path": "skills/igneos-commerce-landed-cost/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/landed-cost.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "commerce_landed_cost",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-landed-cost/SKILL.md",
+      "sha256": "830e1e03ceac8aeffcf9888217f986e1cd155de8eeb8e89a291f74b6edfd4b85"
+    },
+    {
+      "name": "igneos-commerce-procurement-cost-bundle",
+      "path": "skills/igneos-commerce-procurement-cost-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/procurement-cost-bundle.php",
+      "price_usdc": "0.06",
+      "mcp_tool": "commerce_procurement_cost_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-procurement-cost-bundle/SKILL.md",
+      "sha256": "98b178769ddfac0b42898f562ce47068b3435d0b59a007e6b97b454a30f2bb73"
+    },
+    {
+      "name": "igneos-commerce-service-economics-bundle",
+      "path": "skills/igneos-commerce-service-economics-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/service-economics-bundle.php",
+      "price_usdc": "0.06",
+      "mcp_tool": "commerce_service_economics_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-service-economics-bundle/SKILL.md",
+      "sha256": "29c0833747691273ad22bfaea5b3cf0ae6004c9bdc1b29ad55f6f568396aeaea"
+    },
+    {
+      "name": "igneos-developer-availability-budget",
+      "path": "skills/igneos-developer-availability-budget/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/developer/availability-budget.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "developer_availability_budget",
+      "website_skill": "https://igneos.systems/skills/igneos-developer-availability-budget/SKILL.md",
+      "sha256": "e331121fa546b9b6730922188f6003c69c6822a92540f1c5a32175ed44343615"
+    },
+    {
+      "name": "igneos-documents-invoice-total-audit",
+      "path": "skills/igneos-documents-invoice-total-audit/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/documents/invoice-total-audit.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "documents_invoice_total_audit",
+      "website_skill": "https://igneos.systems/skills/igneos-documents-invoice-total-audit/SKILL.md",
+      "sha256": "3a4d4226bf68bcb2f9cf0b38b73a512790900dd29c5132d688fc4f18ea63395d"
+    },
+    {
+      "name": "igneos-finance-payment-reconciliation",
+      "path": "skills/igneos-finance-payment-reconciliation/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/payment-reconciliation.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_payment_reconciliation",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-payment-reconciliation/SKILL.md",
+      "sha256": "35aaba56369d9525c468eacd6112cf32fd3602a7b0ed30399ce1b1d3dbffbc72"
+    },
+    {
+      "name": "igneos-finance-portfolio-concentration",
+      "path": "skills/igneos-finance-portfolio-concentration/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/portfolio-concentration.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_portfolio_concentration",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-portfolio-concentration/SKILL.md",
+      "sha256": "21978704a032c0c9f3fab89dc388dd97aa66c8081ff85dfe3a5d1ef83411cdc0"
+    },
+    {
+      "name": "igneos-finance-treasury-planning-bundle",
+      "path": "skills/igneos-finance-treasury-planning-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/treasury-planning-bundle.php",
+      "price_usdc": "0.06",
+      "mcp_tool": "finance_treasury_planning_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-planning-bundle/SKILL.md",
+      "sha256": "81dd0e9d69c0fcbabba3021b044c9b4a9a82b27f0c212426d13a252ade5a81ef"
+    },
+    {
+      "name": "igneos-infra-cidr-overlap-check",
+      "path": "skills/igneos-infra-cidr-overlap-check/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/infra/cidr-overlap-check.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "infra_cidr_overlap_check",
+      "website_skill": "https://igneos.systems/skills/igneos-infra-cidr-overlap-check/SKILL.md",
+      "sha256": "6b7039c51faad6fec6e8c0706170c4e7fa92cfd6930b671e0403f08f13343e3d"
+    },
+    {
+      "name": "igneos-infra-http-retry-policy",
+      "path": "skills/igneos-infra-http-retry-policy/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/infra/http-retry-policy.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "infra_http_retry_policy",
+      "website_skill": "https://igneos.systems/skills/igneos-infra-http-retry-policy/SKILL.md",
+      "sha256": "6318c57f01294acd8615f0159576a03a805b97cd029094dbb65100099740b8a7"
+    },
+    {
+      "name": "igneos-maps-geofence-check",
+      "path": "skills/igneos-maps-geofence-check/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/maps/geofence-check.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "maps_geofence_check",
+      "website_skill": "https://igneos.systems/skills/igneos-maps-geofence-check/SKILL.md",
+      "sha256": "39063978905c44d41be71f4a40c46c553948b8712a696c9bdec1a1b9da27e6dc"
+    },
+    {
+      "name": "igneos-travel-connection-buffer",
+      "path": "skills/igneos-travel-connection-buffer/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/connection-buffer.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "travel_connection_buffer",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-connection-buffer/SKILL.md",
+      "sha256": "7d52337d6dce655145d4b37d5f62d4509806c3cba24c9a81cee04bb2e4f22305"
+    },
+    {
+      "name": "igneos-weather-crosswind-component",
+      "path": "skills/igneos-weather-crosswind-component/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/crosswind-component.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_crosswind_component",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-crosswind-component/SKILL.md",
+      "sha256": "1359913aede2b01e51a85d702382cc2d8789d22a1aab460c607e51ebf841d8d5"
     }
   ],
   "category_skills": [
