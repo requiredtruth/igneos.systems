@@ -10,7 +10,8 @@
       "resource": "https://igneos.systems/api/v1/base/token-liquidity.php",
       "price_usdc": "0.005",
       "mcp_tool": "base_token_liquidity",
-      "website_skill": "https://igneos.systems/skills/igneos-base-token-liquidity/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-token-liquidity/SKILL.md",
+      "sha256": "6cf4545a14a277c16893fb1ce45dc16f910d388a2898180e41e91e1e0dbcfb6a"
     },
     {
       "name": "igneos-base-price-impact",
@@ -18,7 +19,8 @@
       "resource": "https://igneos.systems/api/v1/base/price-impact.php",
       "price_usdc": "0.005",
       "mcp_tool": "base_price_impact",
-      "website_skill": "https://igneos.systems/skills/igneos-base-price-impact/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-price-impact/SKILL.md",
+      "sha256": "abd5fe7f4143f15ef475aae0e7a34da396099d3a0d0b43d75dd2a2e46e7ee254"
     },
     {
       "name": "igneos-base-liquidity-risk",
@@ -26,7 +28,8 @@
       "resource": "https://igneos.systems/api/v1/base/liquidity-risk.php",
       "price_usdc": "0.02",
       "mcp_tool": "base_liquidity_risk",
-      "website_skill": "https://igneos.systems/skills/igneos-base-liquidity-risk/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-liquidity-risk/SKILL.md",
+      "sha256": "482c8bd4470540e0c0180d7008468620ac4a2926ff3af944f0dd7a844d225ab5"
     },
     {
       "name": "igneos-base-token-security",
@@ -34,7 +37,8 @@
       "resource": "https://igneos.systems/api/v1/base/token-security.php",
       "price_usdc": "0.02",
       "mcp_tool": "base_token_security",
-      "website_skill": "https://igneos.systems/skills/igneos-base-token-security/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-token-security/SKILL.md",
+      "sha256": "3d8d3f04ad1765fa7480e20e408000d8d7ab6e86ea92a6e7157ab71cabf58b71"
     },
     {
       "name": "igneos-base-wallet-risk",
@@ -42,7 +46,8 @@
       "resource": "https://igneos.systems/api/v1/base/wallet-risk.php",
       "price_usdc": "0.02",
       "mcp_tool": "base_wallet_risk",
-      "website_skill": "https://igneos.systems/skills/igneos-base-wallet-risk/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-wallet-risk/SKILL.md",
+      "sha256": "9b30ea53571478c08f66d7f4bd21fe31676dbdc3accda3dd32551b175d69ea02"
     },
     {
       "name": "igneos-domain-security-audit",
@@ -59,7 +64,8 @@
       "resource": "https://igneos.systems/api/v1/domain/batch-risk.php",
       "price_usdc": "0.04",
       "mcp_tool": "domain_batch_risk",
-      "website_skill": "https://igneos.systems/skills/igneos-domain-batch-risk/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-domain-batch-risk/SKILL.md",
+      "sha256": "0a443cb4940b03adc68d3c2830bf581305a3fe99a19231458fb7ec3e06a3321a"
     },
     {
       "name": "igneos-perp-funding-divergence",
@@ -67,7 +73,8 @@
       "resource": "https://igneos.systems/api/v1/perp/funding-divergence.php",
       "price_usdc": "0.05",
       "mcp_tool": "perp_funding_divergence",
-      "website_skill": "https://igneos.systems/skills/igneos-perp-funding-divergence/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-perp-funding-divergence/SKILL.md",
+      "sha256": "ae721d670b90b058f756ace2ef9cc39bd2b727c52ff097d587ec2c8a91e49413"
     },
     {
       "name": "igneos-base-dex-spread",
@@ -75,7 +82,8 @@
       "resource": "https://igneos.systems/api/v1/base/dex-spread.php",
       "price_usdc": "0.03",
       "mcp_tool": "base_dex_spread",
-      "website_skill": "https://igneos.systems/skills/igneos-base-dex-spread/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-dex-spread/SKILL.md",
+      "sha256": "a815bcd70fc8dab0a68c409d7594f81570d4d16406849d56bbfa6e96968d7038"
     },
     {
       "name": "igneos-base-upgrade-watch",
