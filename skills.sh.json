@@ -89,7 +89,8 @@
         "igneos-data-json-patch-diff",
         "igneos-data-text-chunker",
         "igneos-data-csv-profiler",
-        "igneos-data-entity-pii-redact"
+        "igneos-data-entity-pii-redact",
+        "igneos-validate-sql-regex-lint"
       ]
     },
     {
