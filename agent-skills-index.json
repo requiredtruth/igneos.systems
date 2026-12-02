@@ -720,6 +720,22 @@
       "price_usdc": "0.05",
       "mcp_tool": "email_delivery_triage_bundle",
       "website_skill": "https://igneos.systems/skills/igneos-email-delivery-triage-bundle/SKILL.md"
+    },
+    {
+      "name": "igneos-data-csv-profiler",
+      "path": "skills/igneos-data-csv-profiler/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/data/csv-profiler.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "data_csv_profiler",
+      "website_skill": "https://igneos.systems/skills/igneos-data-csv-profiler/SKILL.md"
+    },
+    {
+      "name": "igneos-data-entity-pii-redact",
+      "path": "skills/igneos-data-entity-pii-redact/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/data/entity-pii-redact.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "data_entity_pii_redact",
+      "website_skill": "https://igneos.systems/skills/igneos-data-entity-pii-redact/SKILL.md"
     }
   ],
   "category_skills": [
