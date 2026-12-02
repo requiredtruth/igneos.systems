@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 65 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 66 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -86,3 +86,4 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-social-campaign-metrics](skills/igneos-social-campaign-metrics/SKILL.md) — Campaign performance from aggregate counts: click, engagement and conversion rates and cost per conversion. Costs 0.002 USDC per call via x402.
 - [igneos-sports-team-points](skills/igneos-sports-team-points/SKILL.md) — Team points, games played, goal difference and points per game from supplied results and scoring rules. Costs 0.002 USDC per call via x402.
 - [igneos-travel-group-trip-budget](skills/igneos-travel-group-trip-budget/SKILL.md) — Group trip costs from supplied transport, lodging, meal and other expenses; total and per traveler. Costs 0.002 USDC per call via x402.
+- [igneos-research-sample-statistics](skills/igneos-research-sample-statistics/SKILL.md) — Research statistics for up to 64 supplied observations: mean, median, sample standard deviation, minimum and maximum. Costs 0.002 USDC per call via x402.

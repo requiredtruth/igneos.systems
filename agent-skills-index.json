@@ -533,6 +533,15 @@
       "mcp_tool": "travel_group_trip_budget",
       "website_skill": "https://igneos.systems/skills/igneos-travel-group-trip-budget/SKILL.md",
       "sha256": "a1faac1669019c66ac097fa99bb697f2a150233bbf6b58a3ee4baee0af8e18f9"
+    },
+    {
+      "name": "igneos-research-sample-statistics",
+      "path": "skills/igneos-research-sample-statistics/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/research/sample-statistics.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "research_sample_statistics",
+      "website_skill": "https://igneos.systems/skills/igneos-research-sample-statistics/SKILL.md",
+      "sha256": "ac9094fa26e990e63874bdb61bd8d9d5b6bc3e99423d3d12b35872d6b787e395"
     }
   ],
   "category_skills": [

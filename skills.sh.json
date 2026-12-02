@@ -100,7 +100,8 @@
         "igneos-commerce-contribution-margin",
         "igneos-maps-coordinate-distance",
         "igneos-realestate-rental-cashflow",
-        "igneos-insurance-claim-cost"
+        "igneos-insurance-claim-cost",
+        "igneos-research-sample-statistics"
       ]
     },
     {
