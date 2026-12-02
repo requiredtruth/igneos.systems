@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 56 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 65 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -74,3 +74,15 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-maps-coordinate-distance](skills/igneos-maps-coordinate-distance/SKILL.md) — Calculate the distance between geographic coordinates. Costs 0.002 USDC per call via x402.
 - [igneos-realestate-rental-cashflow](skills/igneos-realestate-rental-cashflow/SKILL.md) — Calculate rental property cash flow from supplied figures. Costs 0.003 USDC per call via x402.
 - [igneos-insurance-claim-cost](skills/igneos-insurance-claim-cost/SKILL.md) — Estimate insurance claim costs from supplied figures. Costs 0.002 USDC per call via x402.
+
+## Additional paid product skills
+
+- [igneos-evm-transaction-detail](skills/igneos-evm-transaction-detail/SKILL.md) — Base transaction sender, receiver, value, nonce, block and gas parameters. Costs 0.003 USDC per call via x402.
+- [igneos-evm-transaction-receipt](skills/igneos-evm-transaction-receipt/SKILL.md) — Base transaction status, gas used, execution fee and event count. Costs 0.003 USDC per call via x402.
+- [igneos-health-population-rate](skills/igneos-health-population-rate/SKILL.md) — Descriptive rate and percentage from supplied aggregate population event counts. Costs 0.002 USDC per call via x402.
+- [igneos-jobs-compensation-budget](skills/igneos-jobs-compensation-budget/SKILL.md) — Compensation budget from hourly wage, paid hours, weeks and employer cost assumptions. Costs 0.002 USDC per call via x402.
+- [igneos-media-resize-layout](skills/igneos-media-resize-layout/SKILL.md) — Image or video resize layout: proportional fit and fill dimensions and source aspect ratio. Costs 0.002 USDC per call via x402.
+- [igneos-seo-metadata-audit](skills/igneos-seo-metadata-audit/SKILL.md) — Supplied page title and description character counts, word count and length flags. Costs 0.002 USDC per call via x402.
+- [igneos-social-campaign-metrics](skills/igneos-social-campaign-metrics/SKILL.md) — Campaign performance from aggregate counts: click, engagement and conversion rates and cost per conversion. Costs 0.002 USDC per call via x402.
+- [igneos-sports-team-points](skills/igneos-sports-team-points/SKILL.md) — Team points, games played, goal difference and points per game from supplied results and scoring rules. Costs 0.002 USDC per call via x402.
+- [igneos-travel-group-trip-budget](skills/igneos-travel-group-trip-budget/SKILL.md) — Group trip costs from supplied transport, lodging, meal and other expenses; total and per traveler. Costs 0.002 USDC per call via x402.

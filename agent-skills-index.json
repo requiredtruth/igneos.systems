@@ -452,6 +452,87 @@
       "price_usdc": "0.002",
       "mcp_tool": "insurance_claim_cost",
       "website_skill": "https://igneos.systems/skills/igneos-insurance-claim-cost/SKILL.md"
+    },
+    {
+      "name": "igneos-evm-transaction-detail",
+      "path": "skills/igneos-evm-transaction-detail/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/transaction-detail.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "evm_transaction_detail",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-transaction-detail/SKILL.md",
+      "sha256": "1d44011a9f3e476cfdb20cfdc26bd2ee707498e502b8eb49353ee60bb8b7fb68"
+    },
+    {
+      "name": "igneos-evm-transaction-receipt",
+      "path": "skills/igneos-evm-transaction-receipt/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/transaction-receipt.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "evm_transaction_receipt",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-transaction-receipt/SKILL.md",
+      "sha256": "09c4f130cd1d711deabad387a8d4b648ff8db6b3818ffdebf1d5d4c6e532cf22"
+    },
+    {
+      "name": "igneos-health-population-rate",
+      "path": "skills/igneos-health-population-rate/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/health/population-rate.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "health_population_rate",
+      "website_skill": "https://igneos.systems/skills/igneos-health-population-rate/SKILL.md",
+      "sha256": "4248e920c07bc8306c90597fe6b5327ba3fe0e0df64e1c4374febd9153e1b345"
+    },
+    {
+      "name": "igneos-jobs-compensation-budget",
+      "path": "skills/igneos-jobs-compensation-budget/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/jobs/compensation-budget.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "jobs_compensation_budget",
+      "website_skill": "https://igneos.systems/skills/igneos-jobs-compensation-budget/SKILL.md",
+      "sha256": "c40bbc868662ea7b9295ff2143d83a1f7901d7ee3e69e1c5a00234f823bfe03e"
+    },
+    {
+      "name": "igneos-media-resize-layout",
+      "path": "skills/igneos-media-resize-layout/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/media/resize-layout.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "media_resize_layout",
+      "website_skill": "https://igneos.systems/skills/igneos-media-resize-layout/SKILL.md",
+      "sha256": "034a666ad7e25f4ffac9c2ab7fac1bb46866f7302098822605f647b78a7067dc"
+    },
+    {
+      "name": "igneos-seo-metadata-audit",
+      "path": "skills/igneos-seo-metadata-audit/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/seo/metadata-audit.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "seo_metadata_audit",
+      "website_skill": "https://igneos.systems/skills/igneos-seo-metadata-audit/SKILL.md",
+      "sha256": "a964253fef5fbf994c7c248ae5c1e9b44c29978bb7317a8639475ac563dd7305"
+    },
+    {
+      "name": "igneos-social-campaign-metrics",
+      "path": "skills/igneos-social-campaign-metrics/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/social/campaign-metrics.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "social_campaign_metrics",
+      "website_skill": "https://igneos.systems/skills/igneos-social-campaign-metrics/SKILL.md",
+      "sha256": "1879b1362f40e5121a35382abed9a3ebdd9ab84c34359f7b6a05db0e91c67389"
+    },
+    {
+      "name": "igneos-sports-team-points",
+      "path": "skills/igneos-sports-team-points/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/sports/team-points.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "sports_team_points",
+      "website_skill": "https://igneos.systems/skills/igneos-sports-team-points/SKILL.md",
+      "sha256": "26c5b9f770d0744b1774eceb0c6e2c43c98f4510cee7f77b6cdf0c48d9d74d96"
+    },
+    {
+      "name": "igneos-travel-group-trip-budget",
+      "path": "skills/igneos-travel-group-trip-budget/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/group-trip-budget.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "travel_group_trip_budget",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-group-trip-budget/SKILL.md",
+      "sha256": "a1faac1669019c66ac097fa99bb697f2a150233bbf6b58a3ee4baee0af8e18f9"
     }
   ],
   "category_skills": [

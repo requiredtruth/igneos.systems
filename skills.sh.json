@@ -44,7 +44,9 @@
         "igneos-evm-state-batch-4",
         "igneos-solana-treasury-state",
         "igneos-solana-token-portfolio",
-        "igneos-solana-wallet-activity"
+        "igneos-solana-wallet-activity",
+        "igneos-evm-transaction-detail",
+        "igneos-evm-transaction-receipt"
       ]
     },
     {
@@ -81,6 +83,19 @@
         "igneos-crypto-atomic-split",
         "igneos-agent-spend-budget",
         "igneos-aws-workload-budget"
+      ]
+    },
+    {
+      "title": "Business & operations",
+      "description": "Business, health, media, travel, sports and campaign calculations.",
+      "skills": [
+        "igneos-health-population-rate",
+        "igneos-jobs-compensation-budget",
+        "igneos-media-resize-layout",
+        "igneos-seo-metadata-audit",
+        "igneos-social-campaign-metrics",
+        "igneos-sports-team-points",
+        "igneos-travel-group-trip-budget"
       ]
     }
   ]
