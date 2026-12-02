@@ -736,6 +736,14 @@
       "price_usdc": "0.002",
       "mcp_tool": "data_entity_pii_redact",
       "website_skill": "https://igneos.systems/skills/igneos-data-entity-pii-redact/SKILL.md"
+    },
+    {
+      "name": "igneos-validate-sql-regex-lint",
+      "path": "skills/igneos-validate-sql-regex-lint/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/validate/sql-regex-lint.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "validate_sql_regex_lint",
+      "website_skill": "https://igneos.systems/skills/igneos-validate-sql-regex-lint/SKILL.md"
     }
   ],
   "category_skills": [
