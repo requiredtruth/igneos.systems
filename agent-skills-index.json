@@ -91,7 +91,8 @@
       "resource": "https://igneos.systems/api/v1/base/upgrade-watch.php",
       "price_usdc": "0.03",
       "mcp_tool": "base_upgrade_watch",
-      "website_skill": "https://igneos.systems/skills/igneos-base-upgrade-watch/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-upgrade-watch/SKILL.md",
+      "sha256": "7347f2afaa181b1ba653a28a75ce406992fb8373adba9c93de2dd29e6e270027"
     },
     {
       "name": "igneos-base-gas-priority",
@@ -99,7 +100,8 @@
       "resource": "https://igneos.systems/api/v1/base/gas-priority.php",
       "price_usdc": "0.002",
       "mcp_tool": "base_gas_priority",
-      "website_skill": "https://igneos.systems/skills/igneos-base-gas-priority/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-gas-priority/SKILL.md",
+      "sha256": "7eb2c031f10400523cd7a94b8397388b7d9a8468649b2c7a9632fadf3516f485"
     },
     {
       "name": "igneos-base-tx-preflight",
@@ -107,7 +109,8 @@
       "resource": "https://igneos.systems/api/v1/base/tx-preflight.php",
       "price_usdc": "0.005",
       "mcp_tool": "base_tx_preflight",
-      "website_skill": "https://igneos.systems/skills/igneos-base-tx-preflight/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-tx-preflight/SKILL.md",
+      "sha256": "1598b999fb458067af09ae9c3106f372c88aee5360b989205bbe0728971bea08"
     },
     {
       "name": "igneos-base-wallet-nonce",
@@ -115,7 +118,8 @@
       "resource": "https://igneos.systems/api/v1/base/wallet-nonce.php",
       "price_usdc": "0.002",
       "mcp_tool": "base_wallet_nonce",
-      "website_skill": "https://igneos.systems/skills/igneos-base-wallet-nonce/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-base-wallet-nonce/SKILL.md",
+      "sha256": "f70b5e0bd2bd10a3e47be5e9f25c6e62d68ec3d35cb5194994b791c11b83d5b5"
     },
     {
       "name": "igneos-convert-encoding",
@@ -123,7 +127,8 @@
       "resource": "https://igneos.systems/api/v1/convert/encoding.php",
       "price_usdc": "0.002",
       "mcp_tool": "convert_encoding",
-      "website_skill": "https://igneos.systems/skills/igneos-convert-encoding/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-convert-encoding/SKILL.md",
+      "sha256": "6d2f8965497e671d7935d54361a8b3a00db8711673621fc5176358a784ed70a1"
     },
     {
       "name": "igneos-crypto-hash-hmac",
@@ -131,7 +136,8 @@
       "resource": "https://igneos.systems/api/v1/crypto/hash-hmac.php",
       "price_usdc": "0.002",
       "mcp_tool": "crypto_hash_hmac",
-      "website_skill": "https://igneos.systems/skills/igneos-crypto-hash-hmac/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-crypto-hash-hmac/SKILL.md",
+      "sha256": "cf14947370c38908b96a070fa3145bf4842455b3d7c68b5f0bb280106a3cb6ed"
     },
     {
       "name": "igneos-crypto-uuid-id-gen",
@@ -139,7 +145,8 @@
       "resource": "https://igneos.systems/api/v1/crypto/uuid-id-gen.php",
       "price_usdc": "0.002",
       "mcp_tool": "crypto_uuid_id_gen",
-      "website_skill": "https://igneos.systems/skills/igneos-crypto-uuid-id-gen/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-crypto-uuid-id-gen/SKILL.md",
+      "sha256": "52efaa7ca00ab285e18c9cb582544c2af339fda5bb8e7ab6cfff035170e7cbc5"
     },
     {
       "name": "igneos-convert-units-currency-math",
@@ -147,7 +154,8 @@
       "resource": "https://igneos.systems/api/v1/convert/units-currency-math.php",
       "price_usdc": "0.002",
       "mcp_tool": "convert_units_currency_math",
-      "website_skill": "https://igneos.systems/skills/igneos-convert-units-currency-math/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-convert-units-currency-math/SKILL.md",
+      "sha256": "fe2f00c1315c2aae03fa6479a6a77714ecc60ada12f3fb4a587eff9eb503ad7f"
     },
     {
       "name": "igneos-convert-datetime-normalize",
@@ -155,7 +163,8 @@
       "resource": "https://igneos.systems/api/v1/convert/datetime-normalize.php",
       "price_usdc": "0.002",
       "mcp_tool": "convert_datetime_normalize",
-      "website_skill": "https://igneos.systems/skills/igneos-convert-datetime-normalize/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-convert-datetime-normalize/SKILL.md",
+      "sha256": "301a892c5482b5ff3b4f9617df44d4ff878318b20cfe61b72e5de2cdceda9e26"
     },
     {
       "name": "igneos-util-regex-cron-check",
@@ -163,7 +172,8 @@
       "resource": "https://igneos.systems/api/v1/util/regex-cron-check.php",
       "price_usdc": "0.002",
       "mcp_tool": "util_regex_cron_check",
-      "website_skill": "https://igneos.systems/skills/igneos-util-regex-cron-check/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-util-regex-cron-check/SKILL.md",
+      "sha256": "010459fd2b3991a9c8e965f3371dcd99e46abd0a9c1ef4a82773bb3c685a41ae"
     },
     {
       "name": "igneos-crypto-evm-abi-codec",
@@ -171,7 +181,8 @@
       "resource": "https://igneos.systems/api/v1/crypto/evm-abi-codec.php",
       "price_usdc": "0.002",
       "mcp_tool": "crypto_evm_abi_codec",
-      "website_skill": "https://igneos.systems/skills/igneos-crypto-evm-abi-codec/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-crypto-evm-abi-codec/SKILL.md",
+      "sha256": "2c147c02348c8b02335e0f84156d9b0cd3a01f7cf6eed97dacff110ce10aa897"
     },
     {
       "name": "igneos-validate-text-diff-similarity",
@@ -179,7 +190,8 @@
       "resource": "https://igneos.systems/api/v1/validate/text-diff-similarity.php",
       "price_usdc": "0.002",
       "mcp_tool": "validate_text_diff_similarity",
-      "website_skill": "https://igneos.systems/skills/igneos-validate-text-diff-similarity/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-validate-text-diff-similarity/SKILL.md",
+      "sha256": "c46a0b9e9b3c4ac066042e05622996c126671850cfb390d66024718e616efc36"
     },
     {
       "name": "igneos-util-json-schema-validate",
