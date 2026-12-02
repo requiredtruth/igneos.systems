@@ -1,38 +1,42 @@
 ---
 name: igneos-domain-security-audit
-description: "Domain security posture audit: A/AAAA/MX/TXT/CAA DNS, SPF+DMARC email grade, RDAP registration age/expiry and an A-F grade. Price: 0.01 USDC per call."
+description: "Use this skill when checking domain DNS, SPF, DMARC, registration age, expiry, or counterparty domain security posture."
 ---
 
-# Domain Security Audit
+# domain security audit
 
-Domain security posture audit: A/AAAA/MX/TXT/CAA DNS, SPF+DMARC email grade, RDAP registration age/expiry and an A-F grade.
+Use this skill when checking domain DNS, SPF, DMARC, registration age, expiry, or counterparty domain security posture.
 
-**Price:** 0.01 USDC per successful paid call.
+## Select a paid product
 
-## When to use
+Each call costs at least 0.002 USDC. The live quote is authoritative; do not spend without the wallet operator's authorization. These are existing products, not new API routes.
 
-Use during counterparty due diligence or periodic domain security checks.
+| Product | Published USDC per call | MCP tool |
+| --- | ---: | --- |
+| [igneos-domain-security-audit](https://igneos.systems/openapi.json) | 0.01 | `domain_security_audit` |
+| [igneos-domain-batch-risk](https://igneos.systems/openapi.json) | 0.04 | `domain_batch_risk` |
 
-## Request
+## Execute with x402
 
-- HTTP: `GET https://igneos.systems/api/v1/domain/security-audit.php`
-- MCP: `domain_security_audit` at `https://igneos.systems/mcp.php`
-- [Full product skill](https://igneos.systems/skills/igneos-domain-security-audit/SKILL.md)
-- [Current request and response schemas](https://igneos.systems/openapi.json)
-
-Read the live catalog entry to obtain the exact parameter names, types, and an example request:
+Choose the exact resource in [the reference table](references/products.json). Read its current method, schema and example from the live catalog before sending any request:
 
 ```sh
-curl -fsS https://igneos.systems/x402.json | jq --arg url 'https://igneos.systems/api/v1/domain/security-audit.php' '.resources[] | select(.url == $url) | {method, priceUsd, input, output, accepts}'
+RESOURCE='https://igneos.systems/api/v1/domain/security-audit.php'
+curl -fsS https://igneos.systems/x402.json | jq --arg url "$RESOURCE" '.resources[] | select(.url == $url) | {method,priceUsd,input,output,accepts}'
+curl -fsS https://igneos.systems/openapi.json -o openapi.json
 ```
 
-Use the example as a template, replacing its values with the inputs needed by your task. The published response schema defines the returned fields.
+Set METHOD, REQUEST_URL (including validated query parameters for GET), and BODY_FILE (exact documented JSON for POST). Use only a resource listed in the reference table on https://igneos.systems. Obtain the unsigned quote and retry the same request after a compatible wallet signs the exact terms:
 
-## Payment workflow
+```sh
+# GET
+curl -sS -i "$REQUEST_URL"
+curl -sS -i -H "PAYMENT-SIGNATURE: $SIGNED_PAYMENT" "$REQUEST_URL"
+# POST: use only where the catalog specifies POST
+curl -sS -i -X POST -H 'Content-Type: application/json' --data-binary @"$BODY_FILE" "$REQUEST_URL"
+curl -sS -i -X POST -H 'Content-Type: application/json' -H "PAYMENT-SIGNATURE: $SIGNED_PAYMENT" --data-binary @"$BODY_FILE" "$REQUEST_URL"
+```
 
-1. Make the request with the documented query parameters to receive the x402 V2 payment terms.
-2. Verify the resource, native USDC asset, recipient, network and exact price in the live payment-required response. Use a funded, operator-authorized wallet on an offered network.
-3. Use a compatible x402 client to sign and retry the same request. Save the successful response and settlement receipt; if the result is uncertain, reconcile the original payment before attempting a new one.
-4. Over MCP, call the named tool, inspect the structured payment-required result, and use a compatible x402 MCP client to retry with the payment metadata.
+Expect HTTP 402 and PAYMENT-REQUIRED for a valid unpaid request. Verify network, native USDC asset, recipient, amount, resource and expiry before signing. SIGNED_PAYMENT is the encoded x402 V2 payload from your authorized wallet client, not a private key. X-PAYMENT is legacy V1 only when explicitly offered; do not send both or downgrade a V2 challenge. On success retain PAYMENT-RESPONSE and the response body. Reconcile ambiguous delivery before retrying; never automatically repeat payment. Stop if the catalog or price differs. For MCP, use the listed tool at https://igneos.systems/mcp.php with an x402-capable client.
 
-For agent integration, see [Igneos Systems](https://igneos.systems), [x402](https://www.x402.org/) and the [AgentCore payments setup](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-getting-started.html).
+Do not treat risk flags or market observations as guarantees. Do not submit arbitrary network destinations, secrets, or unsupported inputs.

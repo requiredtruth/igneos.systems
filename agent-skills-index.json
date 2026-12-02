@@ -50,7 +50,8 @@
       "resource": "https://igneos.systems/api/v1/domain/security-audit.php",
       "price_usdc": "0.01",
       "mcp_tool": "domain_security_audit",
-      "website_skill": "https://igneos.systems/skills/igneos-domain-security-audit/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-domain-security-audit/SKILL.md",
+      "sha256": "76784bf6b5457db17e3e413708cf174f64e5e96def73766e18142ebf0e09dadb"
     },
     {
       "name": "igneos-domain-batch-risk",
@@ -451,6 +452,78 @@
       "price_usdc": "0.002",
       "mcp_tool": "insurance_claim_cost",
       "website_skill": "https://igneos.systems/skills/igneos-insurance-claim-cost/SKILL.md"
+    }
+  ],
+  "category_skills": [
+    {
+      "name": "igneos-base-defi-guards",
+      "path": "skills/igneos-base-defi-guards/SKILL.md",
+      "sha256": "8d2e3176d45ff73be66e555f253a3eef523aa36d8c04fef01250b56f9ebfc595",
+      "products": [
+        "igneos-base-token-liquidity",
+        "igneos-base-price-impact",
+        "igneos-base-liquidity-risk",
+        "igneos-base-token-security",
+        "igneos-base-pre-trade-bundle"
+      ]
+    },
+    {
+      "name": "igneos-evm-tx-inspector",
+      "path": "skills/igneos-evm-tx-inspector/SKILL.md",
+      "sha256": "d170afad67f3e082e889d3063544ae0bf124097364b0d30186053ad0af5b04f1",
+      "products": [
+        "igneos-base-tx-preflight",
+        "igneos-base-wallet-nonce",
+        "igneos-base-gas-priority",
+        "igneos-evm-fee-budget",
+        "igneos-evm-block-summary",
+        "igneos-evm-contract-read"
+      ]
+    },
+    {
+      "name": "igneos-solana-token-audit",
+      "path": "skills/igneos-solana-token-audit/SKILL.md",
+      "sha256": "18e8616ba232bc05d4f0baea37f482b6020abe91e2729481d28b14e426c721cc",
+      "products": [
+        "igneos-solana-mint-audit",
+        "igneos-solana-token-portfolio",
+        "igneos-solana-wallet-activity",
+        "igneos-solana-priority-fees",
+        "igneos-solana-fee-budget"
+      ]
+    },
+    {
+      "name": "igneos-perp-funding-signals",
+      "path": "skills/igneos-perp-funding-signals/SKILL.md",
+      "sha256": "57aa31e9009f39c3cccc90257a1367ff13828f5a7e1db5fdc0508bb505a9d284",
+      "products": [
+        "igneos-perp-funding-divergence"
+      ]
+    },
+    {
+      "name": "igneos-domain-security-audit",
+      "path": "skills/igneos-domain-security-audit/SKILL.md",
+      "sha256": "76784bf6b5457db17e3e413708cf174f64e5e96def73766e18142ebf0e09dadb",
+      "products": [
+        "igneos-domain-security-audit",
+        "igneos-domain-batch-risk"
+      ]
+    },
+    {
+      "name": "igneos-deterministic-utils",
+      "path": "skills/igneos-deterministic-utils/SKILL.md",
+      "sha256": "55250cb400e4074b4ed4b710bea05c4d3481db1b7a9762798f68d257e879f8ac",
+      "products": [
+        "igneos-convert-encoding",
+        "igneos-convert-units-currency-math",
+        "igneos-convert-datetime-normalize",
+        "igneos-util-json-schema-validate",
+        "igneos-util-regex-cron-check",
+        "igneos-crypto-hash-hmac",
+        "igneos-crypto-uuid-id-gen",
+        "igneos-crypto-evm-abi-codec",
+        "igneos-validate-text-diff-similarity"
+      ]
     }
   ]
 }
