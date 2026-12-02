@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 87 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 89 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -115,3 +115,5 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-data-json-patch-diff](skills/igneos-data-json-patch-diff/SKILL.md) — Compare supplied JSON and produce patch operations, merged JSON and sorted target JSON. Costs 0.002 USDC per call via x402.
 - [igneos-data-text-chunker](skills/igneos-data-text-chunker/SKILL.md) — Split supplied text into overlapping windows with character and UTF-8 byte offsets. Costs 0.002 USDC per call via x402.
 - [igneos-email-delivery-triage-bundle](skills/igneos-email-delivery-triage-bundle/SKILL.md) — Combine observed email authentication alignment, SMTP delivery status and suggested retry or review action. Costs 0.05 USDC per call via x402.
+- [igneos-data-csv-profiler](skills/igneos-data-csv-profiler/SKILL.md) — Use this skill when you need to profile supplied CSV or TSV: row duplicates, column types, nulls, distinct values and numeric statistics in statOrder. No raw rows returned. Costs 0.003 USDC per call via x402.
+- [igneos-data-entity-pii-redact](skills/igneos-data-entity-pii-redact/SKILL.md) — Use this skill when you need to mask recognized email, IP, UUID, wallet and credential-like patterns in supplied nonsecret text. Heuristic, not comprehensive PII detection. Costs 0.002 USDC per call via x402.
