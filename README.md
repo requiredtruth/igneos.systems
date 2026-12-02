@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 90 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 95 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -117,4 +117,9 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-email-delivery-triage-bundle](skills/igneos-email-delivery-triage-bundle/SKILL.md) — Combine observed email authentication alignment, SMTP delivery status and suggested retry or review action. Costs 0.05 USDC per call via x402.
 - [igneos-data-csv-profiler](skills/igneos-data-csv-profiler/SKILL.md) — Use this skill when you need to profile supplied CSV or TSV: row duplicates, column types, nulls, distinct values and numeric statistics in statOrder. No raw rows returned. Costs 0.003 USDC per call via x402.
 - [igneos-data-entity-pii-redact](skills/igneos-data-entity-pii-redact/SKILL.md) — Use this skill when you need to mask recognized email, IP, UUID, wallet and credential-like patterns in supplied nonsecret text. Heuristic, not comprehensive PII detection. Costs 0.002 USDC per call via x402.
-- [igneos-validate-sql-regex-lint](skills/igneos-validate-sql-regex-lint/SKILL.md) — flag lexical SQL mutation and injection patterns and inspect regex structure without execution. Heuristic only; empty regex skips regex analysis. Costs 0.002 USDC per call via x402. 
+- [igneos-validate-sql-regex-lint](skills/igneos-validate-sql-regex-lint/SKILL.md) — flag lexical SQL mutation and injection patterns and inspect regex structure without execution. Heuristic only; empty regex skips regex analysis. Costs 0.002 USDC per call via x402.
+- [igneos-base-batch-token-prices](skills/igneos-base-batch-token-prices/SKILL.md) — Batch Base token spot prices and five-minute time-weighted prices against USDC from a selected Uniswap V3 fee tier. Returns pool liquidity and missing-data states at one finalized block. Costs 0.005 USDC per call via x402.
+- [igneos-base-name-resolve](skills/igneos-base-name-resolve/SKILL.md) — Basenames lookup for up to 50 entries per call: .base.eth names to Base addresses and addresses to their primary name, checked both ways, read from Base's on-chain registry at a finalized block. Costs 0.002 USDC per call via x402.
+- [igneos-base-pool-tick-snapshot](skills/igneos-base-pool-tick-snapshot/SKILL.md) — Base Uniswap V3 pool tick, square-root price and active liquidity at a finalized block. Costs 0.003 USDC per call via x402.
+- [igneos-base-token-metadata-batch](skills/igneos-base-token-metadata-batch/SKILL.md) — Batch Base token name, symbol, decimals, supply and observed interface signals at one finalized block. Missing fields are null; interface signals do not certify token standards. Costs 0.002 USDC per call via x402.
+- [igneos-base-large-transfers](skills/igneos-base-large-transfers/SKILL.md) — Largest finalized Base ERC-20 transfers by raw amount. Costs 0.01 USDC per call via x402.
