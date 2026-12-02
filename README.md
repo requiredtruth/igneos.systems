@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 76 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 79 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -101,3 +101,9 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-research-sec-ticker-cik](skills/igneos-research-sec-ticker-cik/SKILL.md) — resolve a US ticker into its SEC company identifier and issuer name. Costs 0.005 USDC per call via x402.
 - [igneos-travel-airport-weather-observation](skills/igneos-travel-airport-weather-observation/SKILL.md) — retrieve the latest available official METAR observation for a four-letter ICAO airport code. Costs 0.005 USDC per call via x402.
 - [igneos-weather-state-active-alerts](skills/igneos-weather-state-active-alerts/SKILL.md) — retrieve active official US weather alerts for a specified state. Costs 0.005 USDC per call via x402.
+
+- [igneos-finance-sec-recent-filings](skills/igneos-finance-sec-recent-filings/SKILL.md) — check recent SEC EDGAR filings by company CIK and optional form type. Costs 0.01 USDC per call via x402.
+
+- [igneos-maps-nearby-earthquake-events](skills/igneos-maps-nearby-earthquake-events/SKILL.md) — find past-day USGS earthquake events near a coordinate and magnitude threshold. Costs 0.005 USDC per call via x402.
+
+- [igneos-weather-grid-forecast](skills/igneos-weather-grid-forecast/SKILL.md) — retrieve upcoming National Weather Service forecasts for a supplied NWS grid. Costs 0.005 USDC per call via x402.

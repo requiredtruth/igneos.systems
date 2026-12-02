@@ -134,7 +134,10 @@
         "igneos-finance-us-public-debt-change",
         "igneos-research-sec-ticker-cik",
         "igneos-travel-airport-weather-observation",
-        "igneos-weather-state-active-alerts"
+        "igneos-weather-state-active-alerts",
+        "igneos-finance-sec-recent-filings",
+        "igneos-maps-nearby-earthquake-events",
+        "igneos-weather-grid-forecast"
       ]
     }
   ]

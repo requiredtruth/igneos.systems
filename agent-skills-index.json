@@ -632,6 +632,30 @@
       "mcp_tool": "weather_state_active_alerts",
       "website_skill": "https://igneos.systems/skills/igneos-weather-state-active-alerts/SKILL.md",
       "sha256": "cde4c3012efe8481988579999791f3d38f7f06c988168c1e91b835bc9601930a"
+    },
+    {
+      "name": "igneos-finance-sec-recent-filings",
+      "path": "skills/igneos-finance-sec-recent-filings/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/sec-recent-filings.php",
+      "price_usdc": "0.01",
+      "mcp_tool": "finance_sec_recent_filings",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-sec-recent-filings/SKILL.md"
+    },
+    {
+      "name": "igneos-maps-nearby-earthquake-events",
+      "path": "skills/igneos-maps-nearby-earthquake-events/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/maps/nearby-earthquake-events.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "maps_nearby_earthquake_events",
+      "website_skill": "https://igneos.systems/skills/igneos-maps-nearby-earthquake-events/SKILL.md"
+    },
+    {
+      "name": "igneos-weather-grid-forecast",
+      "path": "skills/igneos-weather-grid-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/grid-forecast.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_grid_forecast",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-grid-forecast/SKILL.md"
     }
   ],
   "category_skills": [
