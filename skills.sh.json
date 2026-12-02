@@ -46,7 +46,8 @@
         "igneos-solana-token-portfolio",
         "igneos-solana-wallet-activity",
         "igneos-evm-transaction-detail",
-        "igneos-evm-transaction-receipt"
+        "igneos-evm-transaction-receipt",
+        "igneos-evm-usdc-settlement"
       ]
     },
     {

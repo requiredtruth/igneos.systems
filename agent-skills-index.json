@@ -542,6 +542,15 @@
       "mcp_tool": "research_sample_statistics",
       "website_skill": "https://igneos.systems/skills/igneos-research-sample-statistics/SKILL.md",
       "sha256": "ac9094fa26e990e63874bdb61bd8d9d5b6bc3e99423d3d12b35872d6b787e395"
+    },
+    {
+      "name": "igneos-evm-usdc-settlement",
+      "path": "skills/igneos-evm-usdc-settlement/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/usdc-settlement.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "evm_usdc_settlement",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-usdc-settlement/SKILL.md",
+      "sha256": "bc4f31364af5eda5d170a4ce616bfeaa0b3fdd1af6906cd90fb234d2bc6a8a3f"
     }
   ],
   "category_skills": [

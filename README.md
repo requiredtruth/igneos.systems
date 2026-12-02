@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 66 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 67 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -79,6 +79,7 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 
 - [igneos-evm-transaction-detail](skills/igneos-evm-transaction-detail/SKILL.md) — Base transaction sender, receiver, value, nonce, block and gas parameters. Costs 0.003 USDC per call via x402.
 - [igneos-evm-transaction-receipt](skills/igneos-evm-transaction-receipt/SKILL.md) — Base transaction status, gas used, execution fee and event count. Costs 0.003 USDC per call via x402.
+- [igneos-evm-usdc-settlement](skills/igneos-evm-usdc-settlement/SKILL.md) — Verify whether a finalized Base transaction contains native USDC transfers to the specified recipient. Costs 0.005 USDC per call via x402.
 - [igneos-health-population-rate](skills/igneos-health-population-rate/SKILL.md) — Descriptive rate and percentage from supplied aggregate population event counts. Costs 0.002 USDC per call via x402.
 - [igneos-jobs-compensation-budget](skills/igneos-jobs-compensation-budget/SKILL.md) — Compensation budget from hourly wage, paid hours, weeks and employer cost assumptions. Costs 0.002 USDC per call via x402.
 - [igneos-media-resize-layout](skills/igneos-media-resize-layout/SKILL.md) — Image or video resize layout: proportional fit and fill dimensions and source aspect ratio. Costs 0.002 USDC per call via x402.
