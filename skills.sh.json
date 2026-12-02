@@ -87,7 +87,9 @@
         "igneos-convert-html-to-markdown",
         "igneos-convert-structured",
         "igneos-data-json-patch-diff",
-        "igneos-data-text-chunker"
+        "igneos-data-text-chunker",
+        "igneos-data-csv-profiler",
+        "igneos-data-entity-pii-redact"
       ]
     },
     {
