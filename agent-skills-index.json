@@ -361,7 +361,8 @@
       "resource": "https://igneos.systems/api/v1/market/reference-prices.php",
       "price_usdc": "0.005",
       "mcp_tool": "market_reference_prices",
-      "website_skill": "https://igneos.systems/skills/igneos-market-reference-prices/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-market-reference-prices/SKILL.md",
+      "sha256": "6982cb0cc4334cbe545fa7dbc5597314008dd0505ad0f787a72dd9aaa631d5da"
     },
     {
       "name": "igneos-market-stablecoin-peg",
@@ -369,7 +370,8 @@
       "resource": "https://igneos.systems/api/v1/market/stablecoin-peg.php",
       "price_usdc": "0.005",
       "mcp_tool": "market_stablecoin_peg",
-      "website_skill": "https://igneos.systems/skills/igneos-market-stablecoin-peg/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-market-stablecoin-peg/SKILL.md",
+      "sha256": "7b503469a064c732659aadae437fd0fe2aaac2b491ba98b9ccfc953023380a52"
     },
     {
       "name": "igneos-evm-treasury-state",
@@ -377,7 +379,8 @@
       "resource": "https://igneos.systems/api/v1/evm/treasury-state.php",
       "price_usdc": "0.005",
       "mcp_tool": "evm_treasury_state",
-      "website_skill": "https://igneos.systems/skills/igneos-evm-treasury-state/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-evm-treasury-state/SKILL.md",
+      "sha256": "1780acb687632de057c076f1da3860ccc9f2568aa20bf3df62bb41293bdce123"
     },
     {
       "name": "igneos-evm-token-balances",
@@ -385,7 +388,8 @@
       "resource": "https://igneos.systems/api/v1/evm/token-balances.php",
       "price_usdc": "0.006",
       "mcp_tool": "evm_token_balances",
-      "website_skill": "https://igneos.systems/skills/igneos-evm-token-balances/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-evm-token-balances/SKILL.md",
+      "sha256": "6ea9bd5c5f952d25ccceb720600d9aee56b4eab625d83eeb29a9e8bf365720b8"
     },
     {
       "name": "igneos-evm-allowance-matrix",
@@ -393,7 +397,8 @@
       "resource": "https://igneos.systems/api/v1/evm/allowance-matrix.php",
       "price_usdc": "0.008",
       "mcp_tool": "evm_allowance_matrix",
-      "website_skill": "https://igneos.systems/skills/igneos-evm-allowance-matrix/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-evm-allowance-matrix/SKILL.md",
+      "sha256": "87a4b4ded7b9e4c9d90c5c86de342f2a099f5e8c08416c424437e759f11be932"
     },
     {
       "name": "igneos-evm-contract-fingerprint",
@@ -401,7 +406,8 @@
       "resource": "https://igneos.systems/api/v1/evm/contract-fingerprint.php",
       "price_usdc": "0.005",
       "mcp_tool": "evm_contract_fingerprint",
-      "website_skill": "https://igneos.systems/skills/igneos-evm-contract-fingerprint/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-evm-contract-fingerprint/SKILL.md",
+      "sha256": "67c0901bb28609305c1b29727dc25bc114b9d70e4c442c665c65d87c897f68e9"
     },
     {
       "name": "igneos-evm-state-batch-4",
@@ -409,7 +415,8 @@
       "resource": "https://igneos.systems/api/v1/evm/state-batch-4.php",
       "price_usdc": "0.005",
       "mcp_tool": "evm_state_batch_4",
-      "website_skill": "https://igneos.systems/skills/igneos-evm-state-batch-4/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-evm-state-batch-4/SKILL.md",
+      "sha256": "713864a13da1e193ccf8ccc5980383fb798f1ae1fce09f4c9a5294c5c0516af4"
     },
     {
       "name": "igneos-market-oracle-price-change",
@@ -417,7 +424,8 @@
       "resource": "https://igneos.systems/api/v1/market/oracle-price-change.php",
       "price_usdc": "0.005",
       "mcp_tool": "market_oracle_price_change",
-      "website_skill": "https://igneos.systems/skills/igneos-market-oracle-price-change/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-market-oracle-price-change/SKILL.md",
+      "sha256": "c23c5d4c95e1b8243aee1e0342369755334e53cd6cc656026762888789e3eb8d"
     },
     {
       "name": "igneos-market-treasury-valuation",
@@ -425,7 +433,8 @@
       "resource": "https://igneos.systems/api/v1/market/treasury-valuation.php",
       "price_usdc": "0.01",
       "mcp_tool": "market_treasury_valuation",
-      "website_skill": "https://igneos.systems/skills/igneos-market-treasury-valuation/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-market-treasury-valuation/SKILL.md",
+      "sha256": "e1c18131eecfe2e337c9cc2dc64cfb4136b7485a8d238ef8410d60a107afed50"
     },
     {
       "name": "igneos-solana-treasury-state",
@@ -433,7 +442,8 @@
       "resource": "https://igneos.systems/api/v1/solana/treasury-state.php",
       "price_usdc": "0.005",
       "mcp_tool": "solana_treasury_state",
-      "website_skill": "https://igneos.systems/skills/igneos-solana-treasury-state/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-solana-treasury-state/SKILL.md",
+      "sha256": "634a933840d46db4f7eac69dbc6cfb9a245ff168cf961d3dc58a9ad57025b50a"
     },
     {
       "name": "igneos-solana-token-portfolio",
@@ -441,7 +451,8 @@
       "resource": "https://igneos.systems/api/v1/solana/token-portfolio.php",
       "price_usdc": "0.01",
       "mcp_tool": "solana_token_portfolio",
-      "website_skill": "https://igneos.systems/skills/igneos-solana-token-portfolio/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-solana-token-portfolio/SKILL.md",
+      "sha256": "dc555650ec8352d5bb946626f03ae86e16c25e0b255ea1a1b726ff9f40fd1516"
     },
     {
       "name": "igneos-solana-wallet-activity",
@@ -449,7 +460,8 @@
       "resource": "https://igneos.systems/api/v1/solana/wallet-activity.php",
       "price_usdc": "0.008",
       "mcp_tool": "solana_wallet_activity",
-      "website_skill": "https://igneos.systems/skills/igneos-solana-wallet-activity/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-solana-wallet-activity/SKILL.md",
+      "sha256": "162084cfdedddf27471533e982d761f13db64d6e6b8ca4b759733579314abd71"
     },
     {
       "name": "igneos-commerce-inventory-reorder",
@@ -457,7 +469,8 @@
       "resource": "https://igneos.systems/api/v1/commerce/inventory-reorder.php",
       "price_usdc": "0.003",
       "mcp_tool": "commerce_inventory_reorder",
-      "website_skill": "https://igneos.systems/skills/igneos-commerce-inventory-reorder/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-inventory-reorder/SKILL.md",
+      "sha256": "35e5bcff17f1203467817f2e860a5b861d2a2ca5e1a816c033f2c3e9386e4c21"
     },
     {
       "name": "igneos-commerce-contribution-margin",
@@ -465,7 +478,8 @@
       "resource": "https://igneos.systems/api/v1/commerce/contribution-margin.php",
       "price_usdc": "0.002",
       "mcp_tool": "commerce_contribution_margin",
-      "website_skill": "https://igneos.systems/skills/igneos-commerce-contribution-margin/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-contribution-margin/SKILL.md",
+      "sha256": "3424295995de1fd8c1327ec8fca93be023429b2450124b4a941b8739f24b68b8"
     },
     {
       "name": "igneos-maps-coordinate-distance",
@@ -473,7 +487,8 @@
       "resource": "https://igneos.systems/api/v1/maps/coordinate-distance.php",
       "price_usdc": "0.002",
       "mcp_tool": "maps_coordinate_distance",
-      "website_skill": "https://igneos.systems/skills/igneos-maps-coordinate-distance/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-maps-coordinate-distance/SKILL.md",
+      "sha256": "4ea0735513b90cd01032c6b42eaa44700bbfcc71b362965be29625d0d88d7b03"
     },
     {
       "name": "igneos-realestate-rental-cashflow",
@@ -481,7 +496,8 @@
       "resource": "https://igneos.systems/api/v1/realestate/rental-cashflow.php",
       "price_usdc": "0.003",
       "mcp_tool": "realestate_rental_cashflow",
-      "website_skill": "https://igneos.systems/skills/igneos-realestate-rental-cashflow/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-realestate-rental-cashflow/SKILL.md",
+      "sha256": "5a2d6f8900d7cd2b4e4da6f24a93b0b08dae30525c1129b550330d187ce2d06e"
     },
     {
       "name": "igneos-insurance-claim-cost",
@@ -489,7 +505,8 @@
       "resource": "https://igneos.systems/api/v1/insurance/claim-cost.php",
       "price_usdc": "0.002",
       "mcp_tool": "insurance_claim_cost",
-      "website_skill": "https://igneos.systems/skills/igneos-insurance-claim-cost/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-insurance-claim-cost/SKILL.md",
+      "sha256": "3c2b020428cdad3a57d84724008c768a574075459aa948cea4f5801db44ceab0"
     },
     {
       "name": "igneos-evm-transaction-detail",
@@ -677,7 +694,8 @@
       "resource": "https://igneos.systems/api/v1/finance/sec-recent-filings.php",
       "price_usdc": "0.01",
       "mcp_tool": "finance_sec_recent_filings",
-      "website_skill": "https://igneos.systems/skills/igneos-finance-sec-recent-filings/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-finance-sec-recent-filings/SKILL.md",
+      "sha256": "c536fad74b89e4cc53081d77533fdd35f01277541dd601e765e4a3b630baf56e"
     },
     {
       "name": "igneos-maps-nearby-earthquake-events",
