@@ -656,6 +656,30 @@
       "price_usdc": "0.005",
       "mcp_tool": "weather_grid_forecast",
       "website_skill": "https://igneos.systems/skills/igneos-weather-grid-forecast/SKILL.md"
+    },
+    {
+      "name": "igneos-commerce-invoice-total",
+      "path": "skills/igneos-commerce-invoice-total/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/invoice-total.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "commerce_invoice_total",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-invoice-total/SKILL.md"
+    },
+    {
+      "name": "igneos-finance-fx-conversion-cost",
+      "path": "skills/igneos-finance-fx-conversion-cost/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/fx-conversion-cost.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "finance_fx_conversion_cost",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-fx-conversion-cost/SKILL.md"
+    },
+    {
+      "name": "igneos-finance-loan-amortization",
+      "path": "skills/igneos-finance-loan-amortization/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/loan-amortization.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_loan_amortization",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-loan-amortization/SKILL.md"
     }
   ],
   "category_skills": [

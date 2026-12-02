@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 79 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 82 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -107,3 +107,6 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-maps-nearby-earthquake-events](skills/igneos-maps-nearby-earthquake-events/SKILL.md) — find past-day USGS earthquake events near a coordinate and magnitude threshold. Costs 0.005 USDC per call via x402.
 
 - [igneos-weather-grid-forecast](skills/igneos-weather-grid-forecast/SKILL.md) — retrieve upcoming National Weather Service forecasts for a supplied NWS grid. Costs 0.005 USDC per call via x402.
+- [igneos-commerce-invoice-total](skills/igneos-commerce-invoice-total/SKILL.md) — Calculate invoice totals using supplied discount, tax rate and shipping. Costs 0.003 USDC per call via x402.
+- [igneos-finance-fx-conversion-cost](skills/igneos-finance-fx-conversion-cost/SKILL.md) — Calculate net currency conversion from a supplied exchange rate and fee. Costs 0.003 USDC per call via x402.
+- [igneos-finance-loan-amortization](skills/igneos-finance-loan-amortization/SKILL.md) — Calculate monthly loan payment and total interest from supplied loan terms. Costs 0.005 USDC per call via x402.

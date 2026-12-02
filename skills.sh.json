@@ -137,7 +137,10 @@
         "igneos-weather-state-active-alerts",
         "igneos-finance-sec-recent-filings",
         "igneos-maps-nearby-earthquake-events",
-        "igneos-weather-grid-forecast"
+        "igneos-weather-grid-forecast",
+        "igneos-commerce-invoice-total",
+        "igneos-finance-fx-conversion-cost",
+        "igneos-finance-loan-amortization"
       ]
     }
   ]
