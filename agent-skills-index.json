@@ -703,7 +703,8 @@
       "resource": "https://igneos.systems/api/v1/maps/nearby-earthquake-events.php",
       "price_usdc": "0.005",
       "mcp_tool": "maps_nearby_earthquake_events",
-      "website_skill": "https://igneos.systems/skills/igneos-maps-nearby-earthquake-events/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-maps-nearby-earthquake-events/SKILL.md",
+      "sha256": "413c4e44197df9fc54706d517ed7fedc6c72fc36d5e4c8bdd5514f47d37410cc"
     },
     {
       "name": "igneos-weather-grid-forecast",
@@ -711,7 +712,8 @@
       "resource": "https://igneos.systems/api/v1/weather/grid-forecast.php",
       "price_usdc": "0.005",
       "mcp_tool": "weather_grid_forecast",
-      "website_skill": "https://igneos.systems/skills/igneos-weather-grid-forecast/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-weather-grid-forecast/SKILL.md",
+      "sha256": "c70c3e9c866bf1e8fb910b45096dda6febe3bab8137510d392a4bf2874186117"
     },
     {
       "name": "igneos-commerce-invoice-total",
@@ -719,7 +721,8 @@
       "resource": "https://igneos.systems/api/v1/commerce/invoice-total.php",
       "price_usdc": "0.003",
       "mcp_tool": "commerce_invoice_total",
-      "website_skill": "https://igneos.systems/skills/igneos-commerce-invoice-total/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-invoice-total/SKILL.md",
+      "sha256": "32ec754b8ec8ebbf45d291996762a6eae69d6de1c491c780c56f98fb1bcfbc43"
     },
     {
       "name": "igneos-finance-fx-conversion-cost",
@@ -727,7 +730,8 @@
       "resource": "https://igneos.systems/api/v1/finance/fx-conversion-cost.php",
       "price_usdc": "0.003",
       "mcp_tool": "finance_fx_conversion_cost",
-      "website_skill": "https://igneos.systems/skills/igneos-finance-fx-conversion-cost/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-finance-fx-conversion-cost/SKILL.md",
+      "sha256": "5939baa6ff6914700e23a0855cfae32b3fba154d84bacc20135c666cb965fd91"
     },
     {
       "name": "igneos-finance-loan-amortization",
@@ -735,7 +739,8 @@
       "resource": "https://igneos.systems/api/v1/finance/loan-amortization.php",
       "price_usdc": "0.005",
       "mcp_tool": "finance_loan_amortization",
-      "website_skill": "https://igneos.systems/skills/igneos-finance-loan-amortization/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-finance-loan-amortization/SKILL.md",
+      "sha256": "7dade5dfe0ade3532ca9d88db3c4d6cfc19eb6372284a5dd8988a45dd956992f"
     },
     {
       "name": "igneos-convert-html-to-markdown",
@@ -743,7 +748,8 @@
       "resource": "https://igneos.systems/api/v1/convert/html-to-markdown.php",
       "price_usdc": "0.002",
       "mcp_tool": "convert_html_to_markdown",
-      "website_skill": "https://igneos.systems/skills/igneos-convert-html-to-markdown/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-convert-html-to-markdown/SKILL.md",
+      "sha256": "44cf057822b3d115fa22795a20a5c673a91b58095536be73bd4f33d01c6a77f0"
     },
     {
       "name": "igneos-convert-structured",
@@ -751,7 +757,8 @@
       "resource": "https://igneos.systems/api/v1/convert/structured.php",
       "price_usdc": "0.002",
       "mcp_tool": "convert_structured",
-      "website_skill": "https://igneos.systems/skills/igneos-convert-structured/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-convert-structured/SKILL.md",
+      "sha256": "908fb1dbdf71c4c28b6090bf879bf6e96bfb963eb90f72323e72a7d1b27f441d"
     },
     {
       "name": "igneos-data-json-patch-diff",
@@ -759,7 +766,8 @@
       "resource": "https://igneos.systems/api/v1/data/json-patch-diff.php",
       "price_usdc": "0.002",
       "mcp_tool": "data_json_patch_diff",
-      "website_skill": "https://igneos.systems/skills/igneos-data-json-patch-diff/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-data-json-patch-diff/SKILL.md",
+      "sha256": "2949a52aa8981f333a2e16838c880e16ffb398185b0fdfc36c72441043a72ed0"
     },
     {
       "name": "igneos-data-text-chunker",
@@ -767,7 +775,8 @@
       "resource": "https://igneos.systems/api/v1/data/text-chunker.php",
       "price_usdc": "0.002",
       "mcp_tool": "data_text_chunker",
-      "website_skill": "https://igneos.systems/skills/igneos-data-text-chunker/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-data-text-chunker/SKILL.md",
+      "sha256": "1023846a826b7c68903e3881ef0db0d95c33d74b9898af086484517cebbfb6b0"
     },
     {
       "name": "igneos-email-delivery-triage-bundle",
@@ -775,7 +784,8 @@
       "resource": "https://igneos.systems/api/v1/email/delivery-triage-bundle.php",
       "price_usdc": "0.05",
       "mcp_tool": "email_delivery_triage_bundle",
-      "website_skill": "https://igneos.systems/skills/igneos-email-delivery-triage-bundle/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-email-delivery-triage-bundle/SKILL.md",
+      "sha256": "50c4ccec8b3f8f635b97fbef98be21e297573da95ca42a27d6a16aa48062d2a7"
     },
     {
       "name": "igneos-data-csv-profiler",
@@ -783,7 +793,8 @@
       "resource": "https://igneos.systems/api/v1/data/csv-profiler.php",
       "price_usdc": "0.003",
       "mcp_tool": "data_csv_profiler",
-      "website_skill": "https://igneos.systems/skills/igneos-data-csv-profiler/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-data-csv-profiler/SKILL.md",
+      "sha256": "34a9b17e153b6f3262d549dabf9e2789ee87ec547ac4340e7305ed7fe2a896e1"
     },
     {
       "name": "igneos-data-entity-pii-redact",
@@ -791,7 +802,8 @@
       "resource": "https://igneos.systems/api/v1/data/entity-pii-redact.php",
       "price_usdc": "0.002",
       "mcp_tool": "data_entity_pii_redact",
-      "website_skill": "https://igneos.systems/skills/igneos-data-entity-pii-redact/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-data-entity-pii-redact/SKILL.md",
+      "sha256": "79a039eadb5c57c5d2cc3909818ffcd64f068db58f2f5ed4ca2a2433631385ce"
     },
     {
       "name": "igneos-validate-sql-regex-lint",
@@ -799,7 +811,8 @@
       "resource": "https://igneos.systems/api/v1/validate/sql-regex-lint.php",
       "price_usdc": "0.002",
       "mcp_tool": "validate_sql_regex_lint",
-      "website_skill": "https://igneos.systems/skills/igneos-validate-sql-regex-lint/SKILL.md"
+      "website_skill": "https://igneos.systems/skills/igneos-validate-sql-regex-lint/SKILL.md",
+      "sha256": "fa91e3849d5941befc50a7664e878e0b1babec5d693aa419a25273da8fb5bae1"
     },
     {
       "name": "igneos-base-batch-token-prices",
@@ -808,7 +821,8 @@
       "resource": "https://igneos.systems/api/v1/base/batch-token-prices.php",
       "mcp_tool": "base_batch_token_prices",
       "price_usdc": "0.005",
-      "sha256": "76f669c4b37479a015ceb5d6abf5653848a25ba4889cc5f47a8a42286769abea"
+      "sha256": "76f669c4b37479a015ceb5d6abf5653848a25ba4889cc5f47a8a42286769abea",
+      "path": "skills/igneos-base-batch-token-prices/SKILL.md"
     },
     {
       "name": "igneos-base-name-resolve",
@@ -817,7 +831,8 @@
       "resource": "https://igneos.systems/api/v1/base/name-resolve.php",
       "mcp_tool": "base_name_resolve",
       "price_usdc": "0.002",
-      "sha256": "e925c6f89ec3d6e319db7983b06f95ca9455a1181ac77b0fd5423310907451b8"
+      "sha256": "e925c6f89ec3d6e319db7983b06f95ca9455a1181ac77b0fd5423310907451b8",
+      "path": "skills/igneos-base-name-resolve/SKILL.md"
     },
     {
       "name": "igneos-base-pool-tick-snapshot",
@@ -826,7 +841,8 @@
       "resource": "https://igneos.systems/api/v1/base/pool-tick-snapshot.php",
       "mcp_tool": "base_pool_tick_snapshot",
       "price_usdc": "0.003",
-      "sha256": "9f9a61ae0d6319c05532be6b65ebd8be1b73e89f609487dda780bd8f35a5a26c"
+      "sha256": "9f9a61ae0d6319c05532be6b65ebd8be1b73e89f609487dda780bd8f35a5a26c",
+      "path": "skills/igneos-base-pool-tick-snapshot/SKILL.md"
     },
     {
       "name": "igneos-base-token-metadata-batch",
@@ -835,7 +851,8 @@
       "resource": "https://igneos.systems/api/v1/base/token-metadata-batch.php",
       "mcp_tool": "base_token_metadata_batch",
       "price_usdc": "0.002",
-      "sha256": "ee0aeec711b55dabf69be2ad42ca641e3cbacbfa38db53230131abfd2151e0a2"
+      "sha256": "ee0aeec711b55dabf69be2ad42ca641e3cbacbfa38db53230131abfd2151e0a2",
+      "path": "skills/igneos-base-token-metadata-batch/SKILL.md"
     },
     {
       "name": "igneos-base-large-transfers",
@@ -844,7 +861,8 @@
       "resource": "https://igneos.systems/api/v1/base/large-transfers.php",
       "mcp_tool": "base_large_transfers",
       "price_usdc": "0.01",
-      "sha256": "a70d9006b181129099f3ce102802cfb37957ac283370ed8bd0c0ae0b64f1515f"
+      "sha256": "a70d9006b181129099f3ce102802cfb37957ac283370ed8bd0c0ae0b64f1515f",
+      "path": "skills/igneos-base-large-transfers/SKILL.md"
     }
   ],
   "category_skills": [
