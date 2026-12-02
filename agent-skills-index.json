@@ -863,6 +863,60 @@
       "price_usdc": "0.01",
       "sha256": "a70d9006b181129099f3ce102802cfb37957ac283370ed8bd0c0ae0b64f1515f",
       "path": "skills/igneos-base-large-transfers/SKILL.md"
+    },
+    {
+      "name": "igneos-evm-new-v2-pools",
+      "description": "Recent Base Uniswap V2 factory pair creation events with pool and token addresses. Costs 0.01 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-new-v2-pools/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/new-v2-pools.php",
+      "mcp_tool": "evm_new_v2_pools",
+      "price_usdc": "0.01",
+      "sha256": "1e3d99696785df16376862d725baa519df0d836a2ca94e40c9c023e82dc5dd0c"
+    },
+    {
+      "name": "igneos-evm-pool-price-depth",
+      "description": "Verified Base Uniswap V2 pair reserves, decimal-adjusted spot price and fee-adjusted exact-input quote. Costs 0.01 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-pool-price-depth/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/pool-price-depth.php",
+      "mcp_tool": "evm_pool_price_depth",
+      "price_usdc": "0.01",
+      "sha256": "750d74102ee092714093b02b5b59716f27cfa040649a8e67bc7fc473c886e39e"
+    },
+    {
+      "name": "igneos-evm-state-batch-12",
+      "description": "Up to twelve Base account and contract read operations at a common finalized block. Costs 0.012 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-state-batch-12/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/state-batch-12.php",
+      "mcp_tool": "evm_state_batch_12",
+      "price_usdc": "0.012",
+      "sha256": "71d773ce9aabbf11591f2527f111fc27ab1b20aa3931bb789f1eb6a74adff6e7"
+    },
+    {
+      "name": "igneos-evm-state-batch-24",
+      "description": "Up to twenty-four Base account and contract read operations at a common finalized block. Costs 0.024 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-state-batch-24/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/state-batch-24.php",
+      "mcp_tool": "evm_state_batch_24",
+      "price_usdc": "0.024",
+      "sha256": "64c8b5f46bd84c4016fb3208391731bafc655f0a84159baf375915ead409510b"
+    },
+    {
+      "name": "igneos-evm-token-transfer-window",
+      "description": "Recent finalized ERC-20 transfer volume, count and largest transfers across a bounded Base block window. Costs 0.01 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-token-transfer-window/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/token-transfer-window.php",
+      "mcp_tool": "evm_token_transfer_window",
+      "price_usdc": "0.01",
+      "sha256": "199f5288f43f090843cbba0c98616efeba1d06f0848100d0b7b2f1a483c7cee4"
+    },
+    {
+      "name": "igneos-evm-wallet-transfer-window",
+      "description": "Recent inbound and outbound token transfer amounts for a Base wallet over a bounded finalized window. Costs 0.01 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-evm-wallet-transfer-window/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/wallet-transfer-window.php",
+      "mcp_tool": "evm_wallet_transfer_window",
+      "price_usdc": "0.01",
+      "sha256": "4b69206c9caf2fcadb59f12a53062ef6ddd6e8cd94b0852d3171423d87628047"
     }
   ],
   "category_skills": [

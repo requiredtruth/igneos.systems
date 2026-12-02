@@ -52,7 +52,13 @@
         "igneos-base-name-resolve",
         "igneos-base-pool-tick-snapshot",
         "igneos-base-token-metadata-batch",
-        "igneos-base-large-transfers"
+        "igneos-base-large-transfers",
+        "igneos-evm-new-v2-pools",
+        "igneos-evm-pool-price-depth",
+        "igneos-evm-state-batch-12",
+        "igneos-evm-state-batch-24",
+        "igneos-evm-token-transfer-window",
+        "igneos-evm-wallet-transfer-window"
       ]
     },
     {
