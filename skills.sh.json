@@ -95,7 +95,23 @@
         "igneos-seo-metadata-audit",
         "igneos-social-campaign-metrics",
         "igneos-sports-team-points",
-        "igneos-travel-group-trip-budget"
+        "igneos-travel-group-trip-budget",
+        "igneos-commerce-inventory-reorder",
+        "igneos-commerce-contribution-margin",
+        "igneos-maps-coordinate-distance",
+        "igneos-realestate-rental-cashflow",
+        "igneos-insurance-claim-cost"
+      ]
+    },
+    {
+      "title": "Workflow guides",
+      "description": "Combine related paid tools for common agent workflows.",
+      "skills": [
+        "igneos-base-defi-guards",
+        "igneos-evm-tx-inspector",
+        "igneos-solana-token-audit",
+        "igneos-perp-funding-signals",
+        "igneos-deterministic-utils"
       ]
     }
   ]
