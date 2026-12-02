@@ -569,6 +569,69 @@
       "mcp_tool": "email_strict_auth_alignment",
       "website_skill": "https://igneos.systems/skills/igneos-email-strict-auth-alignment/SKILL.md",
       "sha256": "5b9c355fc5863e930418c6205be2adad3de103389d0e1e29e3c1fcf1bae2af24"
+    },
+    {
+      "name": "igneos-commerce-api-unit-economics",
+      "path": "skills/igneos-commerce-api-unit-economics/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/commerce/api-unit-economics.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "commerce_api_unit_economics",
+      "website_skill": "https://igneos.systems/skills/igneos-commerce-api-unit-economics/SKILL.md",
+      "sha256": "579827d7709ba9ba768d37df1f14c5bb18761f8de5f4b7cee9e7232e7aa7291b"
+    },
+    {
+      "name": "igneos-finance-budget-variance",
+      "path": "skills/igneos-finance-budget-variance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/budget-variance.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "finance_budget_variance",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-budget-variance/SKILL.md",
+      "sha256": "937604116735982cf2578758cc223a1034b2523b661ea0ff9549b0881850877f"
+    },
+    {
+      "name": "igneos-finance-cash-runway",
+      "path": "skills/igneos-finance-cash-runway/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/cash-runway.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_cash_runway",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-cash-runway/SKILL.md",
+      "sha256": "a4e738fb5dd41bf1f3161e8d688e17b15dff54749fd242e2f9c66ccad97ec551"
+    },
+    {
+      "name": "igneos-finance-us-public-debt-change",
+      "path": "skills/igneos-finance-us-public-debt-change/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/us-public-debt-change.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_us_public_debt_change",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-us-public-debt-change/SKILL.md",
+      "sha256": "a682d02ab27a796e17239cec1190da2ded25ab581bfd1f1ed32dc9773841d9de"
+    },
+    {
+      "name": "igneos-research-sec-ticker-cik",
+      "path": "skills/igneos-research-sec-ticker-cik/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/research/sec-ticker-cik.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "research_sec_ticker_cik",
+      "website_skill": "https://igneos.systems/skills/igneos-research-sec-ticker-cik/SKILL.md",
+      "sha256": "34b89e576db805686ca55fbd3646d06e71e28f876b2ebb51474f44a108bc6883"
+    },
+    {
+      "name": "igneos-travel-airport-weather-observation",
+      "path": "skills/igneos-travel-airport-weather-observation/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-weather-observation.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "travel_airport_weather_observation",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-weather-observation/SKILL.md",
+      "sha256": "41c18dea9a8950d70af7c1d4ee11e8a6ba13ae28c37d9384f2b7a399865dc533"
+    },
+    {
+      "name": "igneos-weather-state-active-alerts",
+      "path": "skills/igneos-weather-state-active-alerts/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/state-active-alerts.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_state_active_alerts",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-state-active-alerts/SKILL.md",
+      "sha256": "cde4c3012efe8481988579999791f3d38f7f06c988168c1e91b835bc9601930a"
     }
   ],
   "category_skills": [

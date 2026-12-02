@@ -123,6 +123,19 @@
         "igneos-perp-funding-signals",
         "igneos-deterministic-utils"
       ]
+    },
+    {
+      "title": "Finance, official research & weather",
+      "description": "Budget and API economics calculations, official Treasury and SEC identifiers, and weather observations and alerts.",
+      "skills": [
+        "igneos-commerce-api-unit-economics",
+        "igneos-finance-budget-variance",
+        "igneos-finance-cash-runway",
+        "igneos-finance-us-public-debt-change",
+        "igneos-research-sec-ticker-cik",
+        "igneos-travel-airport-weather-observation",
+        "igneos-weather-state-active-alerts"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 69 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 76 paid products, with prices and request examples in each skill.
 
 ## Get started
 
@@ -91,3 +91,13 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-sports-team-points](skills/igneos-sports-team-points/SKILL.md) — Team points, games played, goal difference and points per game from supplied results and scoring rules. Costs 0.002 USDC per call via x402.
 - [igneos-travel-group-trip-budget](skills/igneos-travel-group-trip-budget/SKILL.md) — Group trip costs from supplied transport, lodging, meal and other expenses; total and per traveler. Costs 0.002 USDC per call via x402.
 - [igneos-research-sample-statistics](skills/igneos-research-sample-statistics/SKILL.md) — Research statistics for up to 64 supplied observations: mean, median, sample standard deviation, minimum and maximum. Costs 0.002 USDC per call via x402.
+
+## Recent finance, research and weather skills
+
+- [igneos-commerce-api-unit-economics](skills/igneos-commerce-api-unit-economics/SKILL.md) — estimate contribution per API call and calculate the monthly break-even volume from your own prices and costs. Costs 0.005 USDC per call via x402.
+- [igneos-finance-budget-variance](skills/igneos-finance-budget-variance/SKILL.md) — compare actual spending with an assigned budget and measure the variance. Costs 0.003 USDC per call via x402.
+- [igneos-finance-cash-runway](skills/igneos-finance-cash-runway/SKILL.md) — estimate cash burn and runway from available cash, monthly income and monthly costs. Costs 0.005 USDC per call via x402.
+- [igneos-finance-us-public-debt-change](skills/igneos-finance-us-public-debt-change/SKILL.md) — retrieve the latest published US Treasury debt totals and their change since the preceding reported date. Costs 0.005 USDC per call via x402.
+- [igneos-research-sec-ticker-cik](skills/igneos-research-sec-ticker-cik/SKILL.md) — resolve a US ticker into its SEC company identifier and issuer name. Costs 0.005 USDC per call via x402.
+- [igneos-travel-airport-weather-observation](skills/igneos-travel-airport-weather-observation/SKILL.md) — retrieve the latest available official METAR observation for a four-letter ICAO airport code. Costs 0.005 USDC per call via x402.
+- [igneos-weather-state-active-alerts](skills/igneos-weather-state-active-alerts/SKILL.md) — retrieve active official US weather alerts for a specified state. Costs 0.005 USDC per call via x402.
