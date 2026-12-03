@@ -14,6 +14,8 @@ Each tool call costs a fixed amount of USDC, paid through x402. Prices start at 
 | Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests |
 | `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available |
 
+The Rust transport ([rust/](rust)) passed the same live checks on 2026-12-03: `initialize` (2025-06-18), `tools/list` with 127 tools, an unsigned `tools/call` returning the exact 0.002 USDC quote with onboarding, and `--doctor`, `--list-tools`, `--check-wallet`. Signed calls are covered by offline fixture tests only.
+
 We ran these checks with a headless stdio harness. We have not tested them through each desktop app's interface. Payment support depends on the client or on an x402 signing adapter that you add. We do not claim payment support for any client until a signed call through that client has been verified.
 
 ## Client configuration
