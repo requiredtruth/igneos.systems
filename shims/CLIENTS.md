@@ -1,18 +1,22 @@
 # MCP client compatibility
 
-Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js or Python transport in this folder.
+Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js, Python or Deno transport in this folder.
 
 Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, the client must sign an x402 payment and place it in `params._meta["x402/payment"]`. None of the clients below sign x402 payments by default. If a call is made without a payment, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
 
 ## Verified behaviour (2026-12-03)
 
-| Check | Node.js transport | Python transport |
-|---|---|---|
-| `initialize` against the live server | Pass (protocol 2025-06-18 and 2025-11-25) | Pass (2025-06-18) |
-| `tools/list` with every page | Pass, 124 tools | Pass, 124 tools |
-| Unsigned `tools/call` returns the x402 quote and onboarding | Pass | Covered by offline tests |
-| Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests |
-| `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available |
+| Check | Node.js transport | Python transport | Deno transport |
+|---|---|---|---|
+| `initialize` against the live server | Pass (protocol 2025-06-18 and 2025-11-25) | Pass (2025-06-18) | Pass (2025-11-25) |
+| `tools/list` with every page | Pass, 124 tools | Pass, 124 tools | Pass, 131 tools |
+| Unsigned `tools/call` returns the x402 quote and onboarding | Pass | Covered by offline tests | Pass |
+| Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests | Offline fixture tests |
+| Spending ceiling stops a signed call before it is sent | Not available | Not available | Offline fixture tests |
+| Expired session renewed for unsigned requests | Not available | Not available | Offline fixture tests |
+| `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available | Pass |
+
+The tool count is the size of the catalog when each transport was checked; the live service is the reference.
 
 The Rust transport ([rust/](rust)) passed the same live checks on 2026-12-03: `initialize` (2025-06-18), `tools/list` with 127 tools, an unsigned `tools/call` returning the exact 0.002 USDC quote with onboarding, and `--doctor`, `--list-tools`, `--check-wallet`. Signed calls are covered by offline fixture tests only.
 
@@ -46,6 +50,8 @@ Replace `/absolute/path` with the location of your clone. These blocks use the s
 ```
 
 Python alternative: `"command": "python3", "args": ["-m", "igneos_mcp"]` with `"env": {"PYTHONPATH": "/absolute/path/igneos.systems/shims/python/src"}`.
+
+Deno alternative: `"command": "deno", "args": ["run", "--allow-net=igneos.systems", "--allow-env=IGNEOS_PAYER_KEY,IGNEOS_MAX_PRICE_USDC,IGNEOS_ONBOARDING", "/absolute/path/igneos.systems/shims/jsr/cli.ts"]`. Running `deno run /absolute/path/igneos.systems/shims/jsr/cli.ts --print-config <client>` prints the complete block for `claude-desktop`, `cursor`, `windsurf`, `cline`, `roo-code`, `continue` or `zed`. The two flags limit the transport to the Igneos host and to its own three settings.
 
 Clients that accept remote servers can use the URL directly instead:
 
@@ -82,4 +88,4 @@ mcpServers:
 node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs --doctor
 ```
 
-`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything.
+`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything. With Deno: `deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write /absolute/path/igneos.systems/shims/jsr/cli.ts --doctor`.
