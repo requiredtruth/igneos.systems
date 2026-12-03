@@ -14,6 +14,7 @@ import (
  "os"
  "regexp"
  "time"
+ "unicode/utf8"
 )
 
 const endpoint = "https://igneos.systems/mcp.php"
@@ -51,7 +52,7 @@ func send(body []byte, version string) (int,string,[]byte,error) {
 }
 func challengeObject(data []byte) bool {
  var object map[string]json.RawMessage
- return len(data)<=maxResponse&&json.Unmarshal(data,&object)==nil&&object!=nil
+ return len(data)<=maxResponse&&utf8.Valid(data)&&json.Unmarshal(data,&object)==nil&&object!=nil
 }
 func rpcError(id json.RawMessage,code int,message string) []byte {
  if len(id)==0 {id=json.RawMessage("null")}
@@ -76,7 +77,7 @@ func sameID(a,b json.RawMessage) bool {
 }
 func (b *bridge) handle(body []byte) []byte {
  if len(body)>maxRequest{return rpcError(nil,-32600,"Request too large")}
- if !json.Valid(body){return rpcError(nil,-32700,"Parse error")}
+ if !utf8.Valid(body)||!json.Valid(body){return rpcError(nil,-32700,"Parse error")}
  var msg map[string]json.RawMessage
  if json.Unmarshal(body,&msg)!=nil || msg==nil{return rpcError(nil,-32600,"Invalid request")}
  var protocol,method string
@@ -102,7 +103,7 @@ func (b *bridge) handle(body []byte) []byte {
   return reply
  }
  media,_,err:=mime.ParseMediaType(kind)
- if status!=200||err!=nil||media!="application/json"||len(data)>maxResponse{return fail()}
+ if status!=200||err!=nil||media!="application/json"||len(data)>maxResponse||!utf8.Valid(data){return fail()}
  var reply map[string]json.RawMessage
  var responseProtocol string
  if json.Unmarshal(data,&reply)!=nil||json.Unmarshal(reply["jsonrpc"],&responseProtocol)!=nil||responseProtocol!="2.0"||!sameID(reply["id"],id){return fail()}
