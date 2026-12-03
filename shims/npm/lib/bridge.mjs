@@ -64,11 +64,11 @@ export function makeBridge(transport = send) {
       const rawResponse = decoder.decode(response.body).trim();
       const reply = JSON.parse(rawResponse);
       if (!reply || Array.isArray(reply) || reply.jsonrpc !== '2.0' ||
-          reply.id !== message.id || Object.hasOwn(reply,'result') === Object.hasOwn(reply,'error') ||
-          /[\r\n]/.test(rawResponse)) throw new Error('invalid JSON-RPC response');
+          reply.id !== message.id || Object.hasOwn(reply,'result') === Object.hasOwn(reply,'error')) throw new Error('invalid JSON-RPC response');
       if (message.method === 'initialize' && typeof reply.result?.protocolVersion === 'string' &&
           /^\d{4}-\d{2}-\d{2}$/.test(reply.result.protocolVersion)) version = reply.result.protocolVersion;
-      return rawResponse;
+      // Valid JSON can contain raw line breaks only between tokens.
+      return rawResponse.replace(/[\r\n]/g, ' ');
     } catch {
       if (notification) { process.stderr.write('Igneos MCP notification transport failed.\n'); return null; }
       return rpcError(message.id,-32000,signed ?
