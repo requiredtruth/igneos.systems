@@ -44,3 +44,18 @@ func TestBoundaries(t *testing.T){
  b.send=func([]byte,string)(int,string,[]byte,error){return 302,"",nil,nil}
  if !bytes.Contains(b.handle([]byte(`{"jsonrpc":"2.0","id":1,"method":"ping"}`)),[]byte("-32000")){t.Fatal("redirect")}
 }
+
+func TestHTTPPaymentChallenge(t *testing.T) {
+ challenge := []byte(`{"x402Version":2,"accepts":[{"amount":"2000"}]}`)
+ calls := 0
+ b := bridge{send: func([]byte, string) (int, string, []byte, error) {
+  calls++
+  return 402, "application/json", challenge, nil
+ }}
+ unsigned := b.handle([]byte(`{"jsonrpc":"2.0","id":1,"method":"tools/call"}`))
+ if !bytes.Contains(unsigned, challenge) { t.Fatalf("challenge lost: %s", unsigned) }
+ signed := b.handle([]byte(`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"_meta":{"x402/payment":{}}}}`))
+ if !strings.Contains(string(signed), "outcome unknown") || calls != 2 {
+  t.Fatalf("signed request did not fail safely: %s, calls=%d", signed, calls)
+ }
+}
