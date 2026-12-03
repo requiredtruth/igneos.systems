@@ -6,6 +6,7 @@ Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.sy
 
 - Node.js 22+: `cd shims/npm && npm test && node bin/igneos-mcp.mjs`
 - Python 3.10+: `cd shims/python && PYTHONPATH=src python -m unittest discover -s tests && PYTHONPATH=src python -m igneos_mcp`
+- Deno 2: `cd shims/jsr && deno test --allow-read --allow-write --allow-env && deno run --allow-net=igneos.systems --allow-env cli.ts`
 
 Configure an MCP client with the local executable as its command and stdio as the transport. Use absolute paths when configuring desktop applications. Client-by-client configuration and verified checks: [CLIENTS.md](CLIENTS.md). The registry packages are not advertised until their releases are verified.
 

@@ -58,3 +58,59 @@ jobs:
       - run: go vet ./...
       - run: go build -o "$RUNNER_TEMP/igneos-mcp" ./cmd/igneos-mcp
       - run: printf '%s\n' bad | "$RUNNER_TEMP/igneos-mcp" | grep -- '-32700'
+  jsr:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shims/jsr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno fmt --check
+      - run: deno lint
+      - run: deno check mod.ts cli.ts tests/*.ts
+      # No network permission is granted, so the tests cannot reach any host.
+      - run: deno test --allow-read --allow-write --allow-env
+      - run: deno publish --dry-run
+      - run: printf '%s\n' bad | deno run --no-prompt cli.ts | grep -- '-32700'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test "tests/*.test.ts"
+      - run: printf '%s\n' bad | node cli.ts | grep -- '-32700'
+  jsr-live:
+    # Discovery and one read-only balance lookup. Nothing is purchased.
+    needs: jsr
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shims/jsr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Doctor against the live service
+        run: deno run --no-prompt --allow-net=igneos.systems --allow-env --allow-read --allow-write cli.ts --doctor
+      - name: tools/list over stdio
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"shim-ci","version":"0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | deno run --no-prompt --allow-net=igneos.systems cli.ts > "$RUNNER_TEMP/session.jsonl"
+          jq -e -s 'length == 2 and .[0].id == 1 and (.[0].result.protocolVersion | type) == "string" and .[1].id == 2 and (.[1].result.tools | length) > 0' "$RUNNER_TEMP/session.jsonl"
+      - name: Read-only USDC balance lookup on Base
+        env:
+          # The public USDC contract address on Base, used only as a well-known address to read.
+          IGNEOS_PAYER_ADDRESS: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+        run: |
+          for attempt in 1 2 3; do
+            deno run --no-prompt --allow-net=mainnet.base.org --allow-env cli.ts --check-wallet > "$RUNNER_TEMP/wallet.json"
+            if jq -e '.balanceVerified == true and (.usdcBalance | test("^[0-9]+(\\.[0-9]+)?$")) and .balanceNetwork == "eip155:8453" and .transportSigns == false' "$RUNNER_TEMP/wallet.json"; then exit 0; fi
+            sleep 10
+          done
+          jq '.balanceNote' "$RUNNER_TEMP/wallet.json"
+          exit 1

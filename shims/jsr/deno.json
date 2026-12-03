@@ -1,0 +1,25 @@
+{
+  "name": "@igneos/mcp",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "description": "Local stdio transport for the Igneos Systems paid MCP tool catalog (x402, USDC).",
+  "exports": {
+    ".": "./mod.ts",
+    "./cli": "./cli.ts"
+  },
+  "publish": {
+    "include": ["mod.ts", "cli.ts", "src/**/*.ts", "README.md", "deno.json"]
+  },
+  "compilerOptions": {
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "noImplicitOverride": true
+  },
+  "fmt": {
+    "lineWidth": 160
+  },
+  "tasks": {
+    "test": "deno test --allow-read --allow-write --allow-env",
+    "doctor": "deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write cli.ts --doctor"
+  }
+}

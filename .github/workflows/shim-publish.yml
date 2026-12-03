@@ -6,7 +6,7 @@ on:
         description: Registry with verified publisher configuration
         required: true
         type: choice
-        options: [npm, pypi]
+        options: [npm, pypi, jsr]
       version:
         description: Exact reviewed package version
         required: true
@@ -75,3 +75,36 @@ jobs:
           EXPECTED: ${{ inputs.version }}
         run: |
           python -c 'import urllib.request,json,os;v=os.environ["EXPECTED"];d=json.load(urllib.request.urlopen("https://pypi.org/pypi/igneos-mcp/"+v+"/json",timeout=20));assert d["info"]["version"]==v'
+  jsr:
+    if: github.ref == 'refs/heads/main' && inputs.registry == 'jsr' && vars.SHIM_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    environment: jsr
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: shims/jsr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Validate version and reviewed license
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          deno eval 'const p=JSON.parse(Deno.readTextFileSync("deno.json"));if(p.version!==Deno.env.get("EXPECTED")||!p.license||p.license==="UNLICENSED")Deno.exit(1)'
+          deno fmt --check
+          deno lint
+          deno test --allow-read --allow-write --allow-env
+          deno publish --dry-run
+      # Tokenless: JSR accepts the GitHub OIDC identity of the repository linked to the package.
+      - run: deno publish
+      - name: Read public registry and run the published package
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          deno eval 'const v=Deno.env.get("EXPECTED");const m=await (await fetch("https://jsr.io/@igneos/mcp/meta.json")).json();if(!m.versions||!m.versions[v]||m.versions[v].yanked)Deno.exit(1)'
+          cd "$RUNNER_TEMP"
+          deno run --no-prompt --reload --allow-net=igneos.systems "jsr:@igneos/mcp@$EXPECTED/cli" --doctor
