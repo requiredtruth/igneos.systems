@@ -4,6 +4,7 @@ import (
  "bufio"
  "bytes"
  "context"
+ "encoding/base64"
  "encoding/json"
  "errors"
  "fmt"
@@ -39,7 +40,18 @@ func send(body []byte, version string) (int,string,[]byte,error) {
  data,err:=io.ReadAll(io.LimitReader(resp.Body,maxResponse+1))
  if err!=nil{return 0,"",nil,err}
  if len(data)>maxResponse{return 0,"",nil,errors.New("oversize response")}
+ if resp.StatusCode==http.StatusPaymentRequired {
+  challenge:=resp.Header.Get("Payment-Required")
+  if challenge!=""&&len(challenge)<=maxRequest {
+   decoded,e:=base64.StdEncoding.DecodeString(challenge)
+   if e==nil&&challengeObject(decoded){data=decoded}
+  }
+ }
  return resp.StatusCode,resp.Header.Get("Content-Type"),data,nil
+}
+func challengeObject(data []byte) bool {
+ var object map[string]json.RawMessage
+ return len(data)<=maxResponse&&json.Unmarshal(data,&object)==nil&&object!=nil
 }
 func rpcError(id json.RawMessage,code int,message string) []byte {
  if len(id)==0 {id=json.RawMessage("null")}
@@ -82,6 +94,13 @@ func (b *bridge) handle(body []byte) []byte {
  status,kind,data,err:=b.send(body,b.version)
  if err!=nil{return fail()}
  if !hasID{if status!=202&&status!=204{return fail()};return nil}
+ if status==http.StatusPaymentRequired&&method=="tools/call"&&!signed&&challengeObject(data) {
+  reply,_:=json.Marshal(map[string]any{"jsonrpc":"2.0","id":id,"result":map[string]any{
+   "isError":true,"content":[]map[string]string{{"type":"text","text":"Payment required."}},
+   "structuredContent":json.RawMessage(data),
+  }})
+  return reply
+ }
  media,_,err:=mime.ParseMediaType(kind)
  if status!=200||err!=nil||media!="application/json"||len(data)>maxResponse{return fail()}
  var reply map[string]json.RawMessage
