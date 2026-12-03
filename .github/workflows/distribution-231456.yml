@@ -1,0 +1,49 @@
+name: Distribution session 231456 verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/distribution-231456.yml']
+permissions:
+  contents: read
+jobs:
+  merged-branches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Remove merged coordinator branches at their verified commit
+        run: |
+          set -euo pipefail
+          git fetch --prune origin
+          while read -r ref sha; do
+            branch=${ref#refs/remotes/origin/}
+            if git merge-base --is-ancestor "$sha" origin/main; then
+              git push --force-with-lease="refs/heads/$branch:$sha" origin ":refs/heads/$branch"
+            fi
+          done < <(git for-each-ref --format='%(refname) %(objectname)' 'refs/remotes/origin/agent/ChatGPT-*')
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: shims/npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Test the packed CLI against the live service
+        run: |
+          archive=$(npm pack --silent)
+          npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts "./$archive"
+          cli="$RUNNER_TEMP/client/node_modules/.bin/igneos-mcp"
+          "$cli" --doctor
+          "$cli" --list-tools --refresh > "$RUNNER_TEMP/list.json"
+          node -e 'let d=require(process.argv[1]); if(!d.tools.length || d.truncated) process.exit(1); console.log(d.tools.length,"live tools")' "$RUNNER_TEMP/list.json"
+      - name: Check public registry availability
+        run: npm view @igneos/mcp-server@0.1.0 version
