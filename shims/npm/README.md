@@ -15,7 +15,7 @@ node bin/igneos-mcp.mjs --check-wallet
 node bin/igneos-mcp.mjs --help
 ```
 
-Doctor initializes MCP, follows every tool page and reports the tool count, price range and latency without purchasing anything. List-tools caches only public discovery data locally for five minutes; refresh bypasses it. Check-wallet reports configuration presence, never prints credentials or claims a verified balance. The transport supports JSON responses, session headers, bounded messages and discovery-only retries; no SSE stream support or automatic signing. Signed calls are never retried. An expired session requires reinitialization.
+Doctor initializes MCP, follows every tool page and reports the tool count, price range and latency without purchasing anything. List-tools caches only public discovery data locally for five minutes; refresh bypasses it. Check-wallet reports configuration presence, never prints credentials or claims a verified balance. The transport supports JSON responses, session headers, bounded messages and discovery-only retries; no SSE stream support or automatic signing. Signed calls are never retried. Set `IGNEOS_MAX_PRICE_USDC` in the transport environment to enforce a decimal per-call ceiling against the amounts declared in a v2 payment payload; malformed or unreadable amounts are refused before any request. This is a local preflight, not cryptographic verification of the payment. Paid notifications without a JSON-RPC ID are not forwarded. An expired session requires reinitialization.
 
 ## Configure your agent
 
