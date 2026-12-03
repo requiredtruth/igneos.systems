@@ -59,3 +59,22 @@ func TestHTTPPaymentChallenge(t *testing.T) {
   t.Fatalf("signed request did not fail safely: %s, calls=%d", signed, calls)
  }
 }
+
+func TestInvalidUTF8(t *testing.T) {
+ calls := 0
+ bad := func(left, right string) []byte { return append(append([]byte(left), 0xff), []byte(right)...) }
+ b := bridge{send: func([]byte, string) (int, string, []byte, error) {
+  calls++
+  return 200, "application/json", bad("{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"", "\"}"), nil
+ }}
+ if got := b.handle(bad("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"", "\"}")); !bytes.Contains(got, []byte("Parse error")) || calls != 0 {
+  t.Fatalf("invalid request reached upstream: %s", got)
+ }
+ req := []byte("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"x402/payment\":{}}}}")
+ if got := b.handle(req); !bytes.Contains(got, []byte("outcome unknown")) || calls != 1 {
+  t.Fatalf("invalid signed response was not safely rejected: %s", got)
+ }
+ if challengeObject(bad("{\"x402Version\":2,\"note\":\"", "\"}")) {
+  t.Fatal("accepted invalid UTF-8 challenge")
+ }
+}
