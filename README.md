@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 114 paid products, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 124 paid products across 33 categories, with prices and request examples in each skill.
 
 ## Get started
 
@@ -15,6 +15,10 @@ npx skills add requiredtruth/igneos.systems
 - [Agent skill index](agent-skills-index.json)
 
 Each API execution is paid in USDC via x402. Use the current payment-required response to select a supported network, price and recipient. A wallet with a configured spending limit is required. The skill documents themselves are free to read.
+
+## Product categories
+
+Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Developer · Documents · Domain · Email · Evm · Finance · Health · Infra · Insurance · Jobs · Maps · Market · Media · Perp · Realestate · Research · Security · Seo · Social · Solana · Sports · Travel · Util · Validate · Weather
 
 ## Product skills
 
@@ -142,3 +146,13 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 - [igneos-maps-geofence-check](skills/igneos-maps-geofence-check/SKILL.md) — Use this skill when you need to check whether a coordinate is inside a circular geofence using great-circle distance. Costs 0.003 USDC per call via x402.
 - [igneos-travel-connection-buffer](skills/igneos-travel-connection-buffer/SKILL.md) — Use this skill when you need to evaluate connection time and minimum transfer buffer using timezone-aware timestamps. Costs 0.003 USDC per call via x402.
 - [igneos-weather-crosswind-component](skills/igneos-weather-crosswind-component/SKILL.md) — Use this skill when you need to calculate runway crosswind, gust crosswind and headwind from supplied wind observations and compare with a supplied limit. Costs 0.005 USDC per call via x402.
+- [igneos-agent-circuit-breaker-assessment](skills/igneos-agent-circuit-breaker-assessment/SKILL.md) — Recommend a circuit breaker state from failures, threshold and elapsed cooldown. No state is changed. Costs 0.005 USDC per call via x402.
+- [igneos-agent-dependency-dag-validation](skills/igneos-agent-dependency-dag-validation/SKILL.md) — Validate a dependency graph and return deterministic execution order or cycle-blocked tasks. Costs 0.006 USDC per call via x402.
+- [igneos-agent-event-sequence-gap-audit](skills/igneos-agent-event-sequence-gap-audit/SKILL.md) — Find missing sequence numbers, duplicates and descending adjacent events in a bounded range. Costs 0.005 USDC per call via x402.
+- [igneos-agent-execution-trace-conformance](skills/igneos-agent-execution-trace-conformance/SKILL.md) — Compare an observed sequence of unique workflow step identifiers to a declared linear plan. Costs 0.015 USDC per call via x402.
+- [igneos-agent-idempotency-batch-audit](skills/igneos-agent-idempotency-batch-audit/SKILL.md) — Identify repeated operation keys and conflicting payload fingerprints. No action is authorized. Costs 0.008 USDC per call via x402.
+- [igneos-agent-queue-capacity-estimation](skills/igneos-agent-queue-capacity-estimation/SKILL.md) — Estimate steady queue capacity and backlog drain time in minutes. Minus one means no finite drain. Costs 0.005 USDC per call via x402.
+- [igneos-agent-retry-deadline-planning](skills/igneos-agent-retry-deadline-planning/SKILL.md) — Plan exponential retries after a failed attempt, reserving time for each attempt before the deadline. Costs 0.004 USDC per call via x402.
+- [igneos-agent-workflow-critical-path](skills/igneos-agent-workflow-critical-path/SKILL.md) — Calculate critical path, earliest starts and slack for tasks with fixed durations in seconds. Costs 0.01 USDC per call via x402.
+- [igneos-security-permission-scope-diff](skills/igneos-security-permission-scope-diff/SKILL.md) — Compare explicit permission identifiers and flag additions on your sensitive-permission list. Costs 0.005 USDC per call via x402.
+- [igneos-security-prompt-injection-heuristic](skills/igneos-security-prompt-injection-heuristic/SKILL.md) — Flag recognized instruction overrides and extraction patterns in nonsecret text. Heuristic score, not a security guarantee. Costs 0.008 USDC per call via x402.
