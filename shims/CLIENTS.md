@@ -12,7 +12,7 @@ Each tool call costs a fixed amount of USDC, paid through x402. Prices start at 
 | `tools/list` with every page | Pass, 124 tools | Pass, 124 tools | Pass, 131 tools |
 | Unsigned `tools/call` returns the x402 quote and onboarding | Pass | Covered by offline tests | Pass |
 | Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests | Offline fixture tests |
-| Spending ceiling stops a signed call before it is sent | Not available | Not available | Offline fixture tests |
+| Spending ceiling stops a signed call before it is sent | Offline fixture tests (declared amount preflight) | Not available | Offline fixture tests |
 | Expired session renewed for unsigned requests | Not available | Not available | Offline fixture tests |
 | `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available | Pass, including the read-only USDC balance lookup on Base |
 
