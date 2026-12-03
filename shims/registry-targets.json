@@ -39,11 +39,12 @@
       "runtime": "deno",
       "path": "shims/jsr",
       "name": "@igneos/mcp",
-      "status": "candidate",
+      "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47111423774",
       "registryCheck": {
-        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "checkedAt": "2026-12-03T13:02:21.000Z",
         "state": "name_unclaimed",
         "http": 404,
         "url": "https://jsr.io/@igneos/mcp/meta.json"

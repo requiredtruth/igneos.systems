@@ -14,7 +14,7 @@ Each tool call costs a fixed amount of USDC, paid through x402. Prices start at 
 | Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests | Offline fixture tests |
 | Spending ceiling stops a signed call before it is sent | Not available | Not available | Offline fixture tests |
 | Expired session renewed for unsigned requests | Not available | Not available | Offline fixture tests |
-| `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available | Pass |
+| `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available | Pass, including the read-only USDC balance lookup on Base |
 
 The tool count is the size of the catalog when each transport was checked; the live service is the reference.
 
