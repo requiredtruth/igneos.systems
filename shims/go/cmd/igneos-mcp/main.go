@@ -1,0 +1,120 @@
+package main
+
+import (
+ "bufio"
+ "bytes"
+ "context"
+ "encoding/json"
+ "errors"
+ "fmt"
+ "io"
+ "mime"
+ "net/http"
+ "os"
+ "regexp"
+ "time"
+)
+
+const endpoint = "https://igneos.systems/mcp.php"
+const maxRequest = 65536
+const maxResponse = 8 * 1024 * 1024
+
+type transport func([]byte, string) (int, string, []byte, error)
+type bridge struct { send transport; version string }
+var versionPattern = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
+func send(body []byte, version string) (int,string,[]byte,error) {
+ ctx,cancel := context.WithTimeout(context.Background(),30*time.Second)
+ defer cancel()
+ req,err:=http.NewRequestWithContext(ctx,http.MethodPost,endpoint,bytes.NewReader(body))
+ if err!=nil{return 0,"",nil,err}
+ req.Header.Set("Content-Type","application/json")
+ req.Header.Set("Accept","application/json, text/event-stream")
+ if version!="" { req.Header.Set("MCP-Protocol-Version",version) }
+ client:=&http.Client{Transport:&http.Transport{},CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+ defer client.CloseIdleConnections()
+ resp,err:=client.Do(req)
+ if err!=nil{return 0,"",nil,err}
+ defer resp.Body.Close()
+ data,err:=io.ReadAll(io.LimitReader(resp.Body,maxResponse+1))
+ if err!=nil{return 0,"",nil,err}
+ if len(data)>maxResponse{return 0,"",nil,errors.New("oversize response")}
+ return resp.StatusCode,resp.Header.Get("Content-Type"),data,nil
+}
+func rpcError(id json.RawMessage,code int,message string) []byte {
+ if len(id)==0 {id=json.RawMessage("null")}
+ b,_:=json.Marshal(map[string]any{"jsonrpc":"2.0","id":id,"error":map[string]any{"code":code,"message":message}})
+ return b
+}
+func validID(id json.RawMessage) bool {
+ if len(id)==0{return false}
+ if bytes.Equal(id,[]byte("null")){return true}
+ var s string
+ if id[0]=='"' {return json.Unmarshal(id,&s)==nil}
+ var n int64
+ return json.Unmarshal(id,&n)==nil && n>=-9007199254740991 && n<=9007199254740991
+}
+func sameID(a,b json.RawMessage) bool {
+ if !validID(a)||!validID(b){return false}
+ if a[0]=='"' && b[0]=='"' {
+  var x,y string
+  return json.Unmarshal(a,&x)==nil && json.Unmarshal(b,&y)==nil && x==y
+ }
+ return bytes.Equal(a,b)
+}
+func (b *bridge) handle(body []byte) []byte {
+ if len(body)>maxRequest{return rpcError(nil,-32600,"Request too large")}
+ if !json.Valid(body){return rpcError(nil,-32700,"Parse error")}
+ var msg map[string]json.RawMessage
+ if json.Unmarshal(body,&msg)!=nil || msg==nil{return rpcError(nil,-32600,"Invalid request")}
+ var protocol,method string
+ id,hasID:=msg["id"]
+ if json.Unmarshal(msg["jsonrpc"],&protocol)!=nil||protocol!="2.0"||json.Unmarshal(msg["method"],&method)!=nil||method==""||(hasID&&!validID(id)){return rpcError(nil,-32600,"Invalid request")}
+ var params struct{Meta map[string]json.RawMessage `json:"_meta"`}
+ _=json.Unmarshal(msg["params"],&params)
+ pay:=params.Meta["x402/payment"]
+ signed:=method=="tools/call"&&len(pay)>0&&!bytes.Equal(pay,[]byte("null"))
+ fail:=func() []byte {
+  if !hasID {fmt.Fprintln(os.Stderr,"Igneos MCP notification transport failed.");return nil}
+  if signed{return rpcError(id,-32000,"Payment outcome unknown. Reconcile the original authorization before authorizing another payment.")}
+  return rpcError(id,-32000,"Remote MCP transport unavailable or response invalid.")
+ }
+ status,kind,data,err:=b.send(body,b.version)
+ if err!=nil{return fail()}
+ if !hasID{if status!=202&&status!=204{return fail()};return nil}
+ media,_,err:=mime.ParseMediaType(kind)
+ if status!=200||err!=nil||media!="application/json"||len(data)>maxResponse{return fail()}
+ var reply map[string]json.RawMessage
+ var responseProtocol string
+ if json.Unmarshal(data,&reply)!=nil||json.Unmarshal(reply["jsonrpc"],&responseProtocol)!=nil||responseProtocol!="2.0"||!sameID(reply["id"],id){return fail()}
+ result,hasResult:=reply["result"];_,hasError:=reply["error"]
+ if hasResult==hasError{return fail()}
+ if method=="initialize"&&hasResult {
+  var r struct{Version string `json:"protocolVersion"`}
+  if json.Unmarshal(result,&r)==nil&&versionPattern.MatchString(r.Version){b.version=r.Version}
+ }
+ var compact bytes.Buffer
+ if json.Compact(&compact,data)!=nil{return fail()}
+ return compact.Bytes()
+}
+func run(input io.Reader,output io.Writer,b *bridge) error {
+ r:=bufio.NewReaderSize(input,maxRequest+2)
+ for{
+  line,err:=r.ReadSlice('\n')
+  if len(line)>0 {
+   var reply []byte
+   if err==bufio.ErrBufferFull {
+    for err==bufio.ErrBufferFull {_,err=r.ReadSlice('\n')}
+    reply=rpcError(nil,-32600,"Request too large")
+   }else{
+    line=bytes.TrimSuffix(line,[]byte("\n"))
+    line=bytes.TrimSuffix(line,[]byte("\r"))
+    if len(line)>0{reply=b.handle(line)}
+   }
+   if reply!=nil{if _,e:=fmt.Fprintln(output,string(reply));e!=nil{return e}}
+  }
+  if err==io.EOF{return nil}
+  if err!=nil{return err}
+ }
+}
+func main(){if err:=run(os.Stdin,os.Stdout,&bridge{send:send});err!=nil{fmt.Fprintln(os.Stderr,"Igneos MCP stdio failure.");os.Exit(1)}}
