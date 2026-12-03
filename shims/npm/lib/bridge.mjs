@@ -109,8 +109,13 @@ export function makeBridge(transport = send, env = process.env) {
       const initializing = message.method === 'initialize';
       const retryable = !signed && !notification && ['ping','tools/list'].includes(message.method);
       for (let attempt=0; ; attempt++) {
-        try { response=await transport(body,initializing ? undefined : version,initializing ? undefined : sessionId); break; }
-        catch (error) { if (!retryable || attempt>=2) throw error; await pause(150*2**attempt); }
+        try {
+          response = await transport(body, initializing ? undefined : version, initializing ? undefined : sessionId);
+          if (!retryable || attempt >= 2 || ![502, 503, 504].includes(response.status)) break;
+        } catch (error) {
+          if (!retryable || attempt >= 2) throw error;
+        }
+        await pause(150 * 2 ** attempt);
       }
       if (response.status===404 && sessionId && !initializing) {
         sessionId=undefined; version=undefined;
