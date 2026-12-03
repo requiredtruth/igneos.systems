@@ -7,7 +7,7 @@ Public source repository for local client integrations with the [paid Igneos Sys
 | npm / Node.js | [shims/npm](shims/npm) | Build and install CI passed; registry release pending |
 | PyPI / Python | [shims/python](shims/python) | Build and install CI passed; registry release pending |
 | JSR / Deno | Planned | Not published |
-| crates.io / Rust | Planned | Not published |
+| crates.io / Rust | [shims/rust](shims/rust) | Source and 19 offline tests pass; live discovery read 127 tools; registry release pending |
 | Go Modules | [shims/go](shims/go) | Source and CI pass; resolvable through proxy.golang.org as an untagged pseudo-version; no tagged release |
 | Homebrew | Planned | Not published |
 | Packagist / PHP | Planned | Not published |

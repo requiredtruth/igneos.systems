@@ -54,7 +54,7 @@
       "runtime": "rust",
       "path": "shims/rust",
       "name": "igneos-mcp",
-      "status": "candidate",
+      "status": "source_tests_passed",
       "publishedVersion": null,
       "readback": null,
       "registryCheck": {
@@ -62,6 +62,16 @@
         "state": "name_unclaimed",
         "http": 404,
         "url": "https://crates.io/api/v1/crates/igneos-mcp"
+      },
+      "liveReadback": {
+        "checkedAt": "2026-12-03",
+        "doctor": {
+          "toolCount": 127,
+          "minUSDC": "0.002",
+          "maxUSDC": "0.080"
+        },
+        "unpaidCallQuoteUSDC": "0.002000",
+        "paidProbe": false
       }
     },
     {

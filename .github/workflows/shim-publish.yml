@@ -6,7 +6,7 @@ on:
         description: Registry with verified publisher configuration
         required: true
         type: choice
-        options: [npm, pypi]
+        options: [npm, pypi, crates]
       version:
         description: Exact reviewed package version
         required: true
@@ -75,3 +75,36 @@ jobs:
           EXPECTED: ${{ inputs.version }}
         run: |
           python -c 'import urllib.request,json,os;v=os.environ["EXPECTED"];d=json.load(urllib.request.urlopen("https://pypi.org/pypi/igneos-mcp/"+v+"/json",timeout=20));assert d["info"]["version"]==v'
+  crates:
+    if: github.ref == 'refs/heads/main' && inputs.registry == 'crates' && vars.SHIM_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    environment: crates
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: shims/rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Validate version, reviewed license and release gate
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          test "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$EXPECTED"
+          grep -Eq '^license(-file)? = ' Cargo.toml
+          ! grep -Eq '^publish = false' Cargo.toml
+          cargo test --locked
+          cargo package --locked
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - name: Read public registry
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          sleep 20
+          curl -fsS -A "igneos-mcp-release-check" "https://crates.io/api/v1/crates/igneos-mcp/$EXPECTED" | grep -q "\"num\":\"$EXPECTED\""
