@@ -10,7 +10,7 @@
       "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
-      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47059701266"
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371"
     },
     {
       "registry": "pypi",
@@ -20,7 +20,7 @@
       "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
-      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47059701266"
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371"
     },
     {
       "registry": "jsr",
