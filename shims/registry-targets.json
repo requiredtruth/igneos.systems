@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "endpoint": "https://igneos.systems/mcp.php",
+  "packages": [
+    {
+      "registry": "npm",
+      "runtime": "node",
+      "path": "shims/npm",
+      "name": "igneos-mcp",
+      "status": "source_ready",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "pypi",
+      "runtime": "python",
+      "path": "shims/python",
+      "name": "igneos-mcp",
+      "status": "source_ready",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "jsr",
+      "runtime": "deno",
+      "path": "shims/jsr",
+      "name": "@igneos/mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "crates.io",
+      "runtime": "rust",
+      "path": "shims/rust",
+      "name": "igneos-mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "go",
+      "runtime": "go",
+      "path": "shims/go",
+      "name": "github.com/requiredtruth/igneos.systems/shims/go",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "homebrew",
+      "runtime": "native",
+      "path": "shims/homebrew",
+      "name": "igneos-mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "packagist",
+      "runtime": "php",
+      "path": "shims/php",
+      "name": "igneos/mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "rubygems",
+      "runtime": "ruby",
+      "path": "shims/ruby",
+      "name": "igneos-mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    },
+    {
+      "registry": "nuget",
+      "runtime": "dotnet",
+      "path": "shims/dotnet",
+      "name": "Igneos.Mcp",
+      "status": "candidate",
+      "publishedVersion": null,
+      "readback": null
+    }
+  ]
+}

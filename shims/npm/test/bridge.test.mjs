@@ -1,0 +1,36 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeBridge, MAX_REQUEST } from '../lib/bridge.mjs';
+const response = reply => ({status:200,contentType:'application/json',body:Buffer.from(JSON.stringify(reply))});
+test('preserves tool schemas, prices, payment challenge, signed metadata and receipts', async () => {
+  const requests = [];
+  const bridge = makeBridge(async (body,version) => {
+    const request=JSON.parse(body); requests.push({request,version});
+    const result=request.method==='initialize'?{protocolVersion:'2025-11-25'}:request.method==='tools/list'?{tools:[{name:'test',inputSchema:{type:'object'},_meta:{'x402/price':'0.002'}}]}:request.params?._meta?{structuredContent:{value:42},_meta:{'x402/payment-response':{success:true,transaction:'fixture'}}}:{isError:true,structuredContent:{x402Version:2,accepts:[{amount:'2000'}]}};
+    return response({jsonrpc:'2.0',id:request.id,result});
+  });
+  const call = (id,method,params) => bridge(JSON.stringify({jsonrpc:'2.0',id,method,params})).then(JSON.parse);
+  await call(1,'initialize',{}); const list=await call(2,'tools/list',{});
+  assert.equal(list.result.tools[0]._meta['x402/price'],'0.002');
+  assert.equal(requests[1].version,'2025-11-25');
+  const quote=await call(3,'tools/call',{name:'test'});
+  assert.equal(quote.result.structuredContent.accepts[0].amount,'2000');
+  const payment={x402Version:2,fixture:'offline'};
+  const receipt=await call(4,'tools/call',{name:'test',_meta:{'x402/payment':payment}});
+  assert.deepEqual(requests[3].request.params._meta['x402/payment'],payment);
+  assert.equal(receipt.result._meta['x402/payment-response'].success,true);
+});
+test('signed failures never retry, disclose uncertainty', async () => {
+  let calls=0; const bridge=makeBridge(async()=>{calls++;throw Error('offline');});
+  const result=JSON.parse(await bridge(JSON.stringify({jsonrpc:'2.0',id:5,method:'tools/call',params:{_meta:{'x402/payment':{fixture:true}}}})));
+  assert.equal(calls,1); assert.match(result.error.message,/outcome unknown/);
+});
+test('notifications, invalid requests, redirect refusal',async()=>{
+  let calls=0;const bridge=makeBridge(async()=>{calls++;return {status:202,body:Buffer.alloc(0)};});
+  assert.equal(await bridge('{"jsonrpc":"2.0","method":"notifications/initialized"}'),null);
+  assert.equal(JSON.parse(await bridge('bad')).error.code,-32700);
+  assert.equal(JSON.parse(await bridge(Buffer.alloc(MAX_REQUEST+1))).error.code,-32600);
+  assert.equal(calls,1);
+  const redirect=makeBridge(async()=>({status:302,body:Buffer.alloc(0)}));
+  assert.equal(JSON.parse(await redirect('{"jsonrpc":"2.0","id":1,"method":"ping"}')).error.code,-32000);
+});

@@ -1,0 +1,14 @@
+# Igneos MCP client shims
+
+Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.systems). The remote service remains at https://igneos.systems/mcp.php. Discovery uses MCP initialize and tools/list; actual tool execution requires x402 USDC payment. A payment-capable client supplies the x402 PaymentPayload in `params._meta["x402/payment"]` and receives the receipt in `result._meta["x402/payment-response"]`. An unsigned call returns the payment challenge. The local transport does not sign payments.
+
+## Source builds
+
+- Node.js 22+: `cd shims/npm && npm test && node bin/igneos-mcp.mjs`
+- Python 3.10+: `cd shims/python && PYTHONPATH=src python -m unittest discover -s tests && PYTHONPATH=src python -m igneos_mcp`
+
+Configure an MCP client with the local executable as its command and stdio as the transport. Use absolute paths when configuring desktop applications. The registry packages are not advertised until their releases are verified.
+
+The transport forwards one JSON-RPC message per line to the fixed remote endpoint, preserving payment metadata and returning JSON-RPC responses on stdout. It does not retry a signed call. If a transport failure occurs after a signed request, reconcile the original payment before a new authorization.
+
+For payment details see the [public product documentation](https://igneos.systems). Support: principal@igneos.systems.

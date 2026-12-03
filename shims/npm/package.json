@@ -1,0 +1,37 @@
+{
+  "name": "igneos-mcp",
+  "version": "0.1.0",
+  "description": "Local stdio transport for Igneos Systems paid MCP data tools",
+  "type": "module",
+  "bin": {
+    "igneos-mcp": "bin/igneos-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/requiredtruth/igneos.systems.git",
+    "directory": "shims/npm"
+  },
+  "homepage": "https://igneos.systems",
+  "keywords": [
+    "mcp",
+    "x402",
+    "usdc",
+    "data",
+    "agent"
+  ],
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  }
+}

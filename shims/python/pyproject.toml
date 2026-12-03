@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "igneos-mcp"
+version = "0.1.0"
+description = "Local stdio transport for Igneos Systems paid MCP data tools"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["mcp", "x402", "usdc", "data", "agent"]
+
+[project.urls]
+Homepage = "https://igneos.systems"
+Repository = "https://github.com/requiredtruth/igneos.systems"
+
+[project.scripts]
+igneos-mcp = "igneos_mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
