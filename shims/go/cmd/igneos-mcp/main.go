@@ -21,26 +21,29 @@ const endpoint = "https://igneos.systems/mcp.php"
 const maxRequest = 65536
 const maxResponse = 8 * 1024 * 1024
 
-type transport func([]byte, string) (int, string, []byte, error)
-type bridge struct { send transport; version string }
+type transport func([]byte, string, string) (int, string, []byte, string, error)
+type bridge struct { send transport; version, sessionID string }
 var versionPattern = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 
-func send(body []byte, version string) (int,string,[]byte,error) {
+var sessionPattern = regexp.MustCompile("^[\\x21-\\x7e]{1,256}$")
+
+func send(body []byte, version, sessionID string) (int,string,[]byte,string,error) {
  ctx,cancel := context.WithTimeout(context.Background(),30*time.Second)
  defer cancel()
  req,err:=http.NewRequestWithContext(ctx,http.MethodPost,endpoint,bytes.NewReader(body))
- if err!=nil{return 0,"",nil,err}
+ if err!=nil{return 0,"",nil,"",err}
  req.Header.Set("Content-Type","application/json")
  req.Header.Set("Accept","application/json, text/event-stream")
  if version!="" { req.Header.Set("MCP-Protocol-Version",version) }
+ if sessionID!="" { req.Header.Set("Mcp-Session-Id",sessionID) }
  client:=&http.Client{Transport:&http.Transport{},CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
  defer client.CloseIdleConnections()
  resp,err:=client.Do(req)
- if err!=nil{return 0,"",nil,err}
+ if err!=nil{return 0,"",nil,"",err}
  defer resp.Body.Close()
  data,err:=io.ReadAll(io.LimitReader(resp.Body,maxResponse+1))
- if err!=nil{return 0,"",nil,err}
- if len(data)>maxResponse{return 0,"",nil,errors.New("oversize response")}
+ if err!=nil{return 0,"",nil,"",err}
+ if len(data)>maxResponse{return 0,"",nil,"",errors.New("oversize response")}
  if resp.StatusCode==http.StatusPaymentRequired {
   challenge:=resp.Header.Get("Payment-Required")
   if challenge!=""&&len(challenge)<=maxRequest {
@@ -48,7 +51,7 @@ func send(body []byte, version string) (int,string,[]byte,error) {
    if e==nil&&challengeObject(decoded){data=decoded}
   }
  }
- return resp.StatusCode,resp.Header.Get("Content-Type"),data,nil
+ return resp.StatusCode,resp.Header.Get("Content-Type"),data,resp.Header.Get("Mcp-Session-Id"),nil
 }
 func challengeObject(data []byte) bool {
  var object map[string]json.RawMessage
@@ -92,10 +95,15 @@ func (b *bridge) handle(body []byte) []byte {
   if signed{return rpcError(id,-32000,"Payment outcome unknown. Reconcile the original authorization before authorizing another payment.")}
   return rpcError(id,-32000,"Remote MCP transport unavailable or response invalid.")
  }
- version:=b.version
- if method=="initialize"{version=""}
- status,kind,data,err:=b.send(body,version)
+ version,sessionID:=b.version,b.sessionID
+ if method=="initialize"{version,sessionID="",""}
+ status,kind,data,issuedSession,err:=b.send(body,version,sessionID)
  if err!=nil{return fail()}
+ if status==http.StatusNotFound&&sessionID!="" {
+  b.version,b.sessionID="",""
+  if !signed&&hasID{return rpcError(id,-32000,"MCP session expired; initialize again.")}
+  return fail()
+ }
  if !hasID{if status!=202&&status!=204{return fail()};return nil}
  if status==http.StatusPaymentRequired&&method=="tools/call"&&!signed&&challengeObject(data) {
   reply,_:=json.Marshal(map[string]any{"jsonrpc":"2.0","id":id,"result":map[string]any{
@@ -112,7 +120,8 @@ func (b *bridge) handle(body []byte) []byte {
  result,hasResult:=reply["result"];_,hasError:=reply["error"]
  if hasResult==hasError{return fail()}
  if method=="initialize"&&hasResult {
-  b.version=""
+  b.version,b.sessionID="",""
+  if sessionPattern.MatchString(issuedSession){b.sessionID=issuedSession}
   var r struct{Version string `json:"protocolVersion"`}
   if json.Unmarshal(result,&r)==nil&&versionPattern.MatchString(r.Version){b.version=r.Version}
  }
