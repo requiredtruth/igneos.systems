@@ -1040,6 +1040,96 @@
       "mcp_tool": "weather_crosswind_component",
       "website_skill": "https://igneos.systems/skills/igneos-weather-crosswind-component/SKILL.md",
       "sha256": "1359913aede2b01e51a85d702382cc2d8789d22a1aab460c607e51ebf841d8d5"
+    },
+    {
+      "name": "igneos-agent-circuit-breaker-assessment",
+      "path": "skills/igneos-agent-circuit-breaker-assessment/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/circuit-breaker-assessment.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "agent_circuit_breaker_assessment",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-circuit-breaker-assessment/SKILL.md",
+      "sha256": "bd09e67c3a94d5ad04cdfe4347489251de07fa3ab5e55f60cb7a89113b0dd6cd"
+    },
+    {
+      "name": "igneos-agent-dependency-dag-validation",
+      "path": "skills/igneos-agent-dependency-dag-validation/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/dependency-dag-validation.php",
+      "price_usdc": "0.006",
+      "mcp_tool": "agent_dependency_dag_validation",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-dependency-dag-validation/SKILL.md",
+      "sha256": "c0ec466e3d13dc556385a3b66af9a562f8e3cf69aa764658a7ab8ab67d27c71c"
+    },
+    {
+      "name": "igneos-agent-event-sequence-gap-audit",
+      "path": "skills/igneos-agent-event-sequence-gap-audit/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/event-sequence-gap-audit.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "agent_event_sequence_gap_audit",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-event-sequence-gap-audit/SKILL.md",
+      "sha256": "eac596cb74743a313f2c30d44d0946ea5a4ed88ae448c84cc21fa2b67b859303"
+    },
+    {
+      "name": "igneos-agent-execution-trace-conformance",
+      "path": "skills/igneos-agent-execution-trace-conformance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/execution-trace-conformance.php",
+      "price_usdc": "0.015",
+      "mcp_tool": "agent_execution_trace_conformance",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-execution-trace-conformance/SKILL.md",
+      "sha256": "7d92ac06999b20ba121155cb17ac729b7623131fe59ad483c9c20d4d92129acc"
+    },
+    {
+      "name": "igneos-agent-idempotency-batch-audit",
+      "path": "skills/igneos-agent-idempotency-batch-audit/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/idempotency-batch-audit.php",
+      "price_usdc": "0.008",
+      "mcp_tool": "agent_idempotency_batch_audit",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-idempotency-batch-audit/SKILL.md",
+      "sha256": "99446a950af86450d09bc469dfa429564c8e86c85cddc3680fcfdbd4112fe6a5"
+    },
+    {
+      "name": "igneos-agent-queue-capacity-estimation",
+      "path": "skills/igneos-agent-queue-capacity-estimation/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/queue-capacity-estimation.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "agent_queue_capacity_estimation",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-queue-capacity-estimation/SKILL.md",
+      "sha256": "d24c2442bcd6d4d41642bbd062cfac1ad64e5732ff941244fa8b413b509d1ce2"
+    },
+    {
+      "name": "igneos-agent-retry-deadline-planning",
+      "path": "skills/igneos-agent-retry-deadline-planning/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/retry-deadline-planning.php",
+      "price_usdc": "0.004",
+      "mcp_tool": "agent_retry_deadline_planning",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-retry-deadline-planning/SKILL.md",
+      "sha256": "b53554f10551af3a95d209e845c71769e7598f21e4786731e701973a06edc684"
+    },
+    {
+      "name": "igneos-agent-workflow-critical-path",
+      "path": "skills/igneos-agent-workflow-critical-path/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/workflow-critical-path.php",
+      "price_usdc": "0.01",
+      "mcp_tool": "agent_workflow_critical_path",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-workflow-critical-path/SKILL.md",
+      "sha256": "618b3a5e50aa2877a8545f32dfff1738dd5c750a243b4352049c5e921aa100c2"
+    },
+    {
+      "name": "igneos-security-permission-scope-diff",
+      "path": "skills/igneos-security-permission-scope-diff/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/security/permission-scope-diff.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "security_permission_scope_diff",
+      "website_skill": "https://igneos.systems/skills/igneos-security-permission-scope-diff/SKILL.md",
+      "sha256": "2b766e8f47cc85941a66bdc037fff053d0e5449d6bc036bee379e4b0865966e0"
+    },
+    {
+      "name": "igneos-security-prompt-injection-heuristic",
+      "path": "skills/igneos-security-prompt-injection-heuristic/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/security/prompt-injection-heuristic.php",
+      "price_usdc": "0.008",
+      "mcp_tool": "security_prompt_injection_heuristic",
+      "website_skill": "https://igneos.systems/skills/igneos-security-prompt-injection-heuristic/SKILL.md",
+      "sha256": "5f45423358b74b173f100221ae4e034b0db328b394e0628da315c1879c561b4d"
     }
   ],
   "category_skills": [

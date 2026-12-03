@@ -174,6 +174,22 @@
         "igneos-finance-portfolio-concentration",
         "igneos-finance-treasury-planning-bundle"
       ]
+    },
+    {
+      "title": "Agent reliability & safety",
+      "description": "Validate workflows, retry timing, execution traces, permissions, and prompt-injection signals.",
+      "skills": [
+        "igneos-agent-circuit-breaker-assessment",
+        "igneos-agent-dependency-dag-validation",
+        "igneos-agent-event-sequence-gap-audit",
+        "igneos-agent-execution-trace-conformance",
+        "igneos-agent-idempotency-batch-audit",
+        "igneos-agent-queue-capacity-estimation",
+        "igneos-agent-retry-deadline-planning",
+        "igneos-agent-workflow-critical-path",
+        "igneos-security-permission-scope-diff",
+        "igneos-security-prompt-injection-heuristic"
+      ]
     }
   ]
 }
