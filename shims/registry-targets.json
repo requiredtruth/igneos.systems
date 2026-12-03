@@ -7,18 +7,20 @@
       "runtime": "node",
       "path": "shims/npm",
       "name": "igneos-mcp",
-      "status": "source_ready",
+      "status": "ci_passed",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47059701266"
     },
     {
       "registry": "pypi",
       "runtime": "python",
       "path": "shims/python",
       "name": "igneos-mcp",
-      "status": "source_ready",
+      "status": "ci_passed",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47059701266"
     },
     {
       "registry": "jsr",
