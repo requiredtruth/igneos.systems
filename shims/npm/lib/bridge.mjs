@@ -69,12 +69,13 @@ export function makeBridge(transport = send) {
       message.params?._meta?.['x402/payment'] != null;
     try {
       let response;
+      const initializing = message.method === 'initialize';
       const retryable = !signed && !notification && ['ping','tools/list'].includes(message.method);
       for (let attempt=0; ; attempt++) {
-        try { response=await transport(body,version,sessionId); break; }
+        try { response=await transport(body,initializing ? undefined : version,initializing ? undefined : sessionId); break; }
         catch (error) { if (!retryable || attempt>=2) throw error; await pause(150*2**attempt); }
       }
-      if (response.status===404 && sessionId) {
+      if (response.status===404 && sessionId && !initializing) {
         sessionId=undefined; version=undefined;
         if (signed) throw new Error('signed outcome unknown');
         return notification ? null : rpcError(message.id,-32000,'MCP session expired; initialize again.');
@@ -102,10 +103,14 @@ export function makeBridge(transport = send) {
       const reply = JSON.parse(rawResponse);
       if (!reply || Array.isArray(reply) || reply.jsonrpc !== '2.0' ||
           reply.id !== message.id || Object.hasOwn(reply,'result') === Object.hasOwn(reply,'error')) throw new Error('invalid JSON-RPC response');
-      if (message.method === 'initialize' && typeof reply.result?.protocolVersion === 'string' &&
-          /^\d{4}-\d{2}-\d{2}$/.test(reply.result.protocolVersion)) version = reply.result.protocolVersion;
-      if (message.method==='initialize' && reply.result && typeof response.sessionId==='string' &&
-          /^[\x21-\x7e]{1,256}$/.test(response.sessionId)) sessionId=response.sessionId;
+      if (initializing && reply.result) {
+        const negotiated = reply.result.protocolVersion;
+        version = typeof negotiated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(negotiated)
+          ? negotiated : undefined;
+        const issuedSession = response.sessionId;
+        sessionId = typeof issuedSession === 'string' && /^[\x21-\x7e]{1,256}$/.test(issuedSession)
+          ? issuedSession : undefined;
+      }
       if (!signed && message.method==='tools/call' && reply.result?.isError===true &&
           (reply.result.structuredContent?.x402Version || reply.result.structuredContent?.accepts ||
            reply.result._meta?.['x402/payment-required'])) {
