@@ -92,7 +92,9 @@ func (b *bridge) handle(body []byte) []byte {
   if signed{return rpcError(id,-32000,"Payment outcome unknown. Reconcile the original authorization before authorizing another payment.")}
   return rpcError(id,-32000,"Remote MCP transport unavailable or response invalid.")
  }
- status,kind,data,err:=b.send(body,b.version)
+ version:=b.version
+ if method=="initialize"{version=""}
+ status,kind,data,err:=b.send(body,version)
  if err!=nil{return fail()}
  if !hasID{if status!=202&&status!=204{return fail()};return nil}
  if status==http.StatusPaymentRequired&&method=="tools/call"&&!signed&&challengeObject(data) {
@@ -110,6 +112,7 @@ func (b *bridge) handle(body []byte) []byte {
  result,hasResult:=reply["result"];_,hasError:=reply["error"]
  if hasResult==hasError{return fail()}
  if method=="initialize"&&hasResult {
+  b.version=""
   var r struct{Version string `json:"protocolVersion"`}
   if json.Unmarshal(result,&r)==nil&&versionPattern.MatchString(r.Version){b.version=r.Version}
  }
