@@ -1,0 +1,45 @@
+name: Shim CI
+on:
+  push:
+    branches: [main]
+    paths: ['shims/**', 'SHIMS.md', '.github/workflows/shim-*.yml']
+  pull_request:
+    paths: ['shims/**', 'SHIMS.md', '.github/workflows/shim-*.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shims/npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm pack
+      - run: |
+          temp=$(mktemp -d)
+          npm install --prefix "$temp" --ignore-scripts "./igneos-mcp-0.1.0.tgz"
+          printf '%s\n' bad | "$temp/node_modules/.bin/igneos-mcp" | grep -- '-32700'
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shims/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: |
+          python -m venv "$RUNNER_TEMP/shim-venv"
+          "$RUNNER_TEMP/shim-venv/bin/pip" install --no-deps dist/*.whl
+          printf '%s\n' bad | "$RUNNER_TEMP/shim-venv/bin/igneos-mcp" | grep -- '-32700'

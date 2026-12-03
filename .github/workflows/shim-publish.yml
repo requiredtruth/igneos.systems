@@ -1,0 +1,77 @@
+name: Publish reviewed shim
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Registry with verified publisher configuration
+        required: true
+        type: choice
+        options: [npm, pypi]
+      version:
+        description: Exact reviewed package version
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  npm:
+    if: github.ref == 'refs/heads/main' && inputs.registry == 'npm' && vars.SHIM_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: shims/npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Validate version and reviewed license
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          node -e 'const p=require("./package.json");if(p.version!==process.env.EXPECTED||!p.license||p.license==="UNLICENSED")process.exit(1)'
+          npm test
+          npm pack --dry-run
+      - run: npm publish --access public --provenance
+      - name: Read public registry
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          test "$(npm view "igneos-mcp@$EXPECTED" version)" = "$EXPECTED"
+  pypi:
+    if: github.ref == 'refs/heads/main' && inputs.registry == 'pypi' && vars.SHIM_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: shims/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate version and reviewed license
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          python -c 'import tomllib,os; p=tomllib.load(open("pyproject.toml","rb"))["project"]; assert p["version"]==os.environ["EXPECTED"] and p.get("license")'
+          PYTHONPATH=src python -m unittest discover -s tests -v
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: shims/python/dist/
+      - name: Read public registry
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          python -c 'import urllib.request,json,os;v=os.environ["EXPECTED"];d=json.load(urllib.request.urlopen("https://pypi.org/pypi/igneos-mcp/"+v+"/json",timeout=20));assert d["info"]["version"]==v'
