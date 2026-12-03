@@ -78,3 +78,19 @@ func TestInvalidUTF8(t *testing.T) {
   t.Fatal("accepted invalid UTF-8 challenge")
  }
 }
+
+func TestReinitializationClearsProtocolVersion(t *testing.T) {
+ calls := 0
+ expected := []string{"", "2025-11-25", "", ""}
+ b := bridge{send: func(_ []byte, version string) (int, string, []byte, error) {
+  if version != expected[calls] { t.Fatalf("call %d used version %q", calls, version) }
+  calls++
+  result := "{}"
+  if calls == 1 { result = "{\"protocolVersion\":\"2025-11-25\"}" }
+  return 200, "application/json", []byte("{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":" + result + "}"), nil
+ }}
+ for _, method := range []string{"initialize", "ping", "initialize", "ping"} {
+  b.handle([]byte("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"" + method + "\"}"))
+ }
+ if calls != len(expected) { t.Fatalf("expected %d calls, got %d", len(expected), calls) }
+}
