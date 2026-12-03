@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 124 paid products across 33 categories, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 131 paid products across 34 categories, with prices and request examples in each skill.
 
 ## Get started
 
@@ -18,7 +18,7 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 
 ## Product categories
 
-Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Developer · Documents · Domain · Email · Evm · Finance · Health · Infra · Insurance · Jobs · Maps · Market · Media · Perp · Realestate · Research · Security · Seo · Social · Solana · Sports · Travel · Util · Validate · Weather
+Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Developer · Documents · Domain · Email · Evm · Finance · Health · Infra · Insurance · Jobs · Maps · Market · Media · Paper Trading · Perp · Realestate · Research · Security · Seo · Social · Solana · Sports · Travel · Util · Validate · Weather
 
 ## Product skills
 
@@ -156,3 +156,13 @@ Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Develop
 - [igneos-agent-workflow-critical-path](skills/igneos-agent-workflow-critical-path/SKILL.md) — Calculate critical path, earliest starts and slack for tasks with fixed durations in seconds. Costs 0.01 USDC per call via x402.
 - [igneos-security-permission-scope-diff](skills/igneos-security-permission-scope-diff/SKILL.md) — Compare explicit permission identifiers and flag additions on your sensitive-permission list. Costs 0.005 USDC per call via x402.
 - [igneos-security-prompt-injection-heuristic](skills/igneos-security-prompt-injection-heuristic/SKILL.md) — Flag recognized instruction overrides and extraction patterns in nonsecret text. Heuristic score, not a security guarantee. Costs 0.008 USDC per call via x402.
+
+## Paper trading, data bundles and Solana network status
+
+- [igneos-paper-trading-open](skills/igneos-paper-trading-open/SKILL.md) — Open one simulated long or short slot using an on-chain USD oracle. No real order. Costs 0.01 USDC per call via x402.
+- [igneos-paper-trading-positions](skills/igneos-paper-trading-positions/SKILL.md) — Read up to ten active paper positions belonging to the verified paying wallet, with P&L and ROI. Costs 0.002 USDC per call via x402.
+- [igneos-paper-trading-renew](skills/igneos-paper-trading-renew/SKILL.md) — Prepay one to thirty additional 24-hour days for an active paper position at 0.005 USDC per day. Costs 0.005 USDC per call via x402.
+- [igneos-evm-execution-context-bundle](skills/igneos-evm-execution-context-bundle/SKILL.md) — Base pool depth and fee-adjusted quote, finalized network state and Ethereum oracle reference prices. Costs 0.1 USDC per call via x402.
+- [igneos-evm-wallet-exposure-bundle](skills/igneos-evm-wallet-exposure-bundle/SKILL.md) — Base wallet balances, token holdings and spender allowances with the finalized block of each check. Costs 0.1 USDC per call via x402.
+- [igneos-market-reference-market-bundle](skills/igneos-market-reference-market-bundle/SKILL.md) — Ethereum oracle reference prices, stablecoin peg deviations and selected prior-price change, with source timestamps. Costs 0.1 USDC per call via x402.
+- [igneos-solana-network-performance](skills/igneos-solana-network-performance/SKILL.md) — Solana recent performance samples, transaction rate, non-vote transaction count and slot rate. Costs 0.005 USDC per call via x402.

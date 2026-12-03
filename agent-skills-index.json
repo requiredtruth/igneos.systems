@@ -1130,6 +1130,69 @@
       "mcp_tool": "security_prompt_injection_heuristic",
       "website_skill": "https://igneos.systems/skills/igneos-security-prompt-injection-heuristic/SKILL.md",
       "sha256": "5f45423358b74b173f100221ae4e034b0db328b394e0628da315c1879c561b4d"
+    },
+    {
+      "name": "igneos-paper-trading-open",
+      "path": "skills/igneos-paper-trading-open/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/paper-trading/open.php",
+      "price_usdc": "0.01",
+      "mcp_tool": "paper_trading_open",
+      "website_skill": "https://igneos.systems/skills/igneos-paper-trading-open/SKILL.md",
+      "sha256": "39155133ae60dbcd0bb5786a9db4b1fb2e9698c4f82da7b3108e743e174a3934"
+    },
+    {
+      "name": "igneos-paper-trading-positions",
+      "path": "skills/igneos-paper-trading-positions/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/paper-trading/positions.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "paper_trading_positions",
+      "website_skill": "https://igneos.systems/skills/igneos-paper-trading-positions/SKILL.md",
+      "sha256": "710b458130192bc97d5f6b67e72ee28391da3d111b1976a2ad100b85c4fdd647"
+    },
+    {
+      "name": "igneos-paper-trading-renew",
+      "path": "skills/igneos-paper-trading-renew/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/paper-trading/renew.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "paper_trading_renew",
+      "website_skill": "https://igneos.systems/skills/igneos-paper-trading-renew/SKILL.md",
+      "sha256": "47e95d861cefc2f75c006629e134eb1fbf9858b17a9bf1732de6b054e3d8c3fe"
+    },
+    {
+      "name": "igneos-evm-execution-context-bundle",
+      "path": "skills/igneos-evm-execution-context-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/execution-context-bundle.php",
+      "price_usdc": "0.1",
+      "mcp_tool": "evm_execution_context_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-execution-context-bundle/SKILL.md",
+      "sha256": "33faad1cbea6eedc4caef5483c6417637aff246ace261ea7c4f8a19610867b1c"
+    },
+    {
+      "name": "igneos-evm-wallet-exposure-bundle",
+      "path": "skills/igneos-evm-wallet-exposure-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/wallet-exposure-bundle.php",
+      "price_usdc": "0.1",
+      "mcp_tool": "evm_wallet_exposure_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-wallet-exposure-bundle/SKILL.md",
+      "sha256": "16c5d2e91f51040cfe0b803fd1f4ab1bd573bc8ccdeb39c3b06854413e5bd1c3"
+    },
+    {
+      "name": "igneos-market-reference-market-bundle",
+      "path": "skills/igneos-market-reference-market-bundle/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/market/reference-market-bundle.php",
+      "price_usdc": "0.1",
+      "mcp_tool": "market_reference_market_bundle",
+      "website_skill": "https://igneos.systems/skills/igneos-market-reference-market-bundle/SKILL.md",
+      "sha256": "59af3a013d92a22a00ca05247a2b7b833ab4a837c3dbfb196f0a538f61c4fb54"
+    },
+    {
+      "name": "igneos-solana-network-performance",
+      "path": "skills/igneos-solana-network-performance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/solana/network-performance.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "solana_network_performance",
+      "website_skill": "https://igneos.systems/skills/igneos-solana-network-performance/SKILL.md",
+      "sha256": "3ad488e687bbe4c7b80480871a097cd4e8549da8747662b4ef11514fba3d1ee3"
     }
   ],
   "category_skills": [

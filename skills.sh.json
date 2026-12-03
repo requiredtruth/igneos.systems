@@ -22,7 +22,17 @@
         "igneos-defi-lp-withdraw",
         "igneos-base-pre-trade-bundle",
         "igneos-base-arb-execution-bundle",
-        "igneos-base-wallet-due-diligence"
+        "igneos-base-wallet-due-diligence",
+        "igneos-evm-execution-context-bundle"
+      ]
+    },
+    {
+      "title": "Paper trading",
+      "description": "Simulated long and short positions marked to on-chain USD oracle prices. No real orders.",
+      "skills": [
+        "igneos-paper-trading-open",
+        "igneos-paper-trading-positions",
+        "igneos-paper-trading-renew"
       ]
     },
     {
@@ -58,7 +68,9 @@
         "igneos-evm-state-batch-12",
         "igneos-evm-state-batch-24",
         "igneos-evm-token-transfer-window",
-        "igneos-evm-wallet-transfer-window"
+        "igneos-evm-wallet-transfer-window",
+        "igneos-evm-wallet-exposure-bundle",
+        "igneos-solana-network-performance"
       ]
     },
     {
@@ -68,7 +80,8 @@
         "igneos-market-reference-prices",
         "igneos-market-stablecoin-peg",
         "igneos-market-oracle-price-change",
-        "igneos-market-treasury-valuation"
+        "igneos-market-treasury-valuation",
+        "igneos-market-reference-market-bundle"
       ]
     },
     {
