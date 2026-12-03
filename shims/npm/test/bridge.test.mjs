@@ -75,3 +75,21 @@ test('discovery follows cursors, never calls tools/call, reports price range', a
   assert.ok(!methods.includes('tools/call'));
   assert.deepEqual(priceRange(d.tools), {minUSDC:'0.002', maxUSDC:'0.020', priced:2});
 });
+
+test('temporary upstream HTTP failures retry discovery but never tool execution', async () => {
+  for (const [method, params, expected] of [
+    ['tools/list', {}, 2], ['tools/call', {name:'quote'}, 1],
+    ['tools/call', {name:'paid', _meta:{'x402/payment':'fixture'}}, 1]
+  ]) {
+    let attempts = 0;
+    const bridge = makeBridge(async () => {
+      attempts++;
+      if (attempts === 1) return {status:503, body:Buffer.alloc(0)};
+      return response({jsonrpc:'2.0', id:1, result:{tools:[]}});
+    }, {});
+    const reply = JSON.parse(await bridge(JSON.stringify({jsonrpc:'2.0', id:1, method, params})));
+    assert.equal(attempts, expected);
+    if (method === 'tools/list') assert.deepEqual(reply.result.tools, []);
+    else assert.equal(reply.error.code, -32000);
+  }
+});
