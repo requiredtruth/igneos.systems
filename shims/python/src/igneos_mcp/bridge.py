@@ -63,14 +63,15 @@ class Bridge:
             reply = json.loads(raw)
             if (not isinstance(reply, dict) or reply.get("jsonrpc") != "2.0"
                 or "id" not in reply or type(reply["id"]) is not type(rid) or reply["id"] != rid
-                or ("result" in reply) == ("error" in reply) or "\r" in raw or "\n" in raw):
+                or ("result" in reply) == ("error" in reply)):
                 raise ValueError("invalid JSON-RPC response")
             result = reply.get("result")
             if msg["method"] == "initialize" and isinstance(result, dict):
                 v = result.get("protocolVersion")
                 if isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
                     self.version = v
-            return raw
+            # MCP stdio requires one message per line, even when HTTP JSON is formatted.
+            return re.sub(r"[\r\n]", "", raw)
         except Exception:
             if notification:
                 print("Igneos MCP notification transport failed.", file=sys.stderr)
