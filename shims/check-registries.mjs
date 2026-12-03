@@ -25,10 +25,13 @@ async function check(target) {
   try {
     const res = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(15000),
       headers: {'User-Agent': 'igneos-shim-registry-check (+https://igneos.systems)', Accept: 'application/json'}});
-    if (res.status === 404 || res.status === 410) return {state: 'name_unclaimed', http: res.status, url};
+    if (res.status === 404) return {state: 'name_unclaimed', http: res.status, url};
     if (!res.ok) return {state: 'unknown', http: res.status, url};
-    const body = await res.json().catch(() => ({}));
-    return {state: 'name_exists', http: res.status, url, latestVersion: version(body) ?? null};
+    const body = await res.json().catch(() => null);
+    const latestVersion = body && typeof body === 'object' ? version(body) : null;
+    if (typeof latestVersion !== 'string' || !latestVersion.trim())
+      return {state: 'unknown', http: res.status, url, reason: 'missing_registry_version'};
+    return {state: 'name_exists', http: res.status, url, latestVersion};
   } catch (e) {
     return {state: 'unreachable', error: e.name, url};
   }
