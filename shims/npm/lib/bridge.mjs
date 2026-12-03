@@ -81,11 +81,16 @@ export function makeBridge(transport = send) {
       }
       if (!notification && !signed && message.method==='tools/call' && response.status===402) {
         let challenge;
-        try {
-          if (typeof response.paymentRequired==='string' && response.paymentRequired.length<=65536)
-            challenge=JSON.parse(Buffer.from(response.paymentRequired,'base64').toString('utf8'));
-          else if (response.body.length<=MAX_RESPONSE) challenge=JSON.parse(decoder.decode(response.body));
-        } catch {}
+        const parseChallenge = bytes => {
+          try {
+            const value = JSON.parse(decoder.decode(bytes));
+            if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+          } catch {}
+        };
+        if (typeof response.paymentRequired==='string' && response.paymentRequired.length<=65536)
+          challenge = parseChallenge(Buffer.from(response.paymentRequired,'base64'));
+        if (!challenge && response.body.length<=MAX_RESPONSE)
+          challenge = parseChallenge(response.body);
         return JSON.stringify({jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text:'Payment required; see structured onboarding.'}],structuredContent:challenge??{},_meta:{'igneos/onboarding':onboarding()}}});
       }
       if (notification) {
