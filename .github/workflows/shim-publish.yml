@@ -42,7 +42,7 @@ jobs:
         env:
           EXPECTED: ${{ inputs.version }}
         run: |
-          test "$(npm view "igneos-mcp@$EXPECTED" version)" = "$EXPECTED"
+          test "$(npm view "@igneos/mcp-server@$EXPECTED" version)" = "$EXPECTED"
   pypi:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'pypi' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest

@@ -6,7 +6,7 @@
       "registry": "npm",
       "runtime": "node",
       "path": "shims/npm",
-      "name": "igneos-mcp",
+      "name": "@igneos/mcp-server",
       "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
@@ -15,7 +15,7 @@
         "checkedAt": "2026-12-03T11:39:08.275Z",
         "state": "name_unclaimed",
         "http": 404,
-        "url": "https://registry.npmjs.org/igneos-mcp"
+        "url": "https://registry.npmjs.org/@igneos%2fmcp-server"
       }
     },
     {

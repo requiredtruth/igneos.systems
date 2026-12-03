@@ -23,7 +23,7 @@ jobs:
       - run: npm pack
       - run: |
           temp=$(mktemp -d)
-          npm install --prefix "$temp" --ignore-scripts "./igneos-mcp-0.1.0.tgz"
+          npm install --prefix "$temp" --ignore-scripts "./igneos-mcp-server-0.1.0.tgz"
           printf '%s\n' bad | "$temp/node_modules/.bin/igneos-mcp" | grep -- '-32700'
   python:
     runs-on: ubuntu-latest
@@ -43,6 +43,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/shim-venv"
           "$RUNNER_TEMP/shim-venv/bin/pip" install --no-deps dist/*.whl
           printf '%s\n' bad | "$RUNNER_TEMP/shim-venv/bin/igneos-mcp" | grep -- '-32700'
+          "$RUNNER_TEMP/shim-venv/bin/igneos-mcp" --check-wallet | grep -- '"transportSigns": false'
+          "$RUNNER_TEMP/shim-venv/bin/igneos-mcp" --doctor | grep -- '"paidProbe": false'
   go:
     runs-on: ubuntu-latest
     defaults:

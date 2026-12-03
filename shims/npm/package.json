@@ -1,10 +1,11 @@
 {
-  "name": "igneos-mcp",
+  "name": "@igneos/mcp-server",
   "version": "0.1.0",
   "description": "Local stdio transport for Igneos Systems paid MCP data tools",
   "type": "module",
   "bin": {
-    "igneos-mcp": "bin/igneos-mcp.mjs"
+    "igneos-mcp": "bin/igneos-mcp.mjs",
+    "mcp-server": "bin/igneos-mcp.mjs"
   },
   "files": [
     "bin",

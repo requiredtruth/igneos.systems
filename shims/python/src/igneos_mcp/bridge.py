@@ -4,6 +4,7 @@ import http.client
 import json
 import re
 import sys
+import time
 
 MAX_REQUEST = 65536
 MAX_RESPONSE = 8 * 1024 * 1024
@@ -83,6 +84,7 @@ class Bridge:
         self.transport = transport
         self.version = None
         self.session_id = None
+        self.sleep = time.sleep
 
     def handle(self, body):
         if len(body) > MAX_REQUEST:
@@ -106,8 +108,19 @@ class Bridge:
             initializing = msg["method"] == "initialize"
             version = None if initializing else self.version
             session_id = None if initializing else self.session_id
-            response = (send(body, version, session_id) if self.transport is None
-                        else self.transport(body, version))
+            # Only unsigned, idempotent discovery calls are retried. A signed call is never resent.
+            retryable = not signed and not notification and msg["method"] in ("ping", "tools/list")
+            attempt = 0
+            while True:
+                try:
+                    response = (send(body, version, session_id) if self.transport is None
+                                else self.transport(body, version))
+                    break
+                except Exception:
+                    if not retryable or attempt >= 2:
+                        raise
+                    self.sleep(0.15 * 2 ** attempt)
+                    attempt += 1
             status, kind, data, *headers = response
             if status == 404 and session_id:
                 self.version = self.session_id = None
