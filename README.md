@@ -16,6 +16,11 @@ npx skills add requiredtruth/igneos.systems
 
 Each API execution is paid in USDC via x402. Use the current payment-required response to select a supported network, price and recipient. A wallet with a configured spending limit is required. The skill documents themselves are free to read.
 
+
+## MCP client setup
+
+Connect a remote Streamable HTTP MCP client to `https://igneos.systems/mcp.php`, or follow the [client setup instructions](shims/CLIENTS.md) and [local stdio shim guide](shims/README.md). Discovery (`initialize` and `tools/list`) is available without payment; tool execution requires x402 payment in USDC. Use a payment-capable client and the returned payment requirements to authorize each paid call.
+
 ## Product categories
 
 Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Developer · Documents · Domain · Email · Evm · Finance · Health · Infra · Insurance · Jobs · Maps · Market · Media · Paper Trading · Perp · Realestate · Research · Security · Seo · Social · Solana · Sports · Travel · Util · Validate · Weather
