@@ -1,4 +1,5 @@
 """Stateless fixed-endpoint MCP transport."""
+import base64
 import http.client
 import json
 import re
@@ -24,9 +25,26 @@ def send(body, version):
         data = res.read(MAX_RESPONSE + 1)
         if len(data) > MAX_RESPONSE:
             raise ValueError("response too large")
-        return res.status, res.getheader("Content-Type", ""), data
+        return res.status, res.getheader("Content-Type", ""), data, res.getheader("Payment-Required")
     finally:
         conn.close()
+
+def payment_challenge(header, body):
+    if isinstance(header, str) and len(header) <= MAX_REQUEST:
+        try:
+            challenge = json.loads(base64.b64decode(header, validate=True).decode("utf-8"))
+            if isinstance(challenge, dict):
+                return challenge
+        except (ValueError, RecursionError):
+            pass
+    if len(body) <= MAX_RESPONSE:
+        try:
+            challenge = json.loads(body.decode("utf-8"))
+            if isinstance(challenge, dict):
+                return challenge
+        except (ValueError, RecursionError):
+            pass
+    return None
 
 class Bridge:
     def __init__(self, transport=send):
@@ -52,11 +70,20 @@ class Bridge:
         meta = params.get("_meta") if isinstance(params, dict) else None
         signed = msg["method"] == "tools/call" and isinstance(meta, dict) and meta.get("x402/payment") is not None
         try:
-            status, kind, data = self.transport(body, self.version)
+            status, kind, data, *headers = self.transport(body, self.version)
             if notification:
                 if status not in (202, 204):
                     raise ValueError("notification status")
                 return None
+            if status == 402 and msg["method"] == "tools/call" and not signed:
+                header = headers[0] if headers else None
+                challenge = payment_challenge(header, data)
+                if challenge is not None:
+                    return json.dumps({"jsonrpc": "2.0", "id": rid, "result": {
+                        "isError": True,
+                        "content": [{"type": "text", "text": "Payment required."}],
+                        "structuredContent": challenge,
+                    }}, separators=(",", ":"))
             if status != 200 or kind.split(";")[0].strip().lower() != "application/json" or len(data) > MAX_RESPONSE:
                 raise ValueError("invalid response")
             raw = data.decode("utf-8").strip()
