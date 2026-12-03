@@ -6,12 +6,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const FILE = new URL('./registry-targets.json', import.meta.url);
 const enc = encodeURIComponent;
+const goProxyPath = name => name.replace(/[A-Z]/g, letter => `!${letter.toLowerCase()}`);
 const LOOKUPS = {
   npm: n => [`https://registry.npmjs.org/${n.replace('/', '%2f')}`, d => d['dist-tags']?.latest],
   pypi: n => [`https://pypi.org/pypi/${enc(n)}/json`, d => d.info?.version],
   jsr: n => [`https://jsr.io/${n}/meta.json`, d => d.latest],
   'crates.io': n => [`https://crates.io/api/v1/crates/${enc(n)}`, d => d.crate?.max_stable_version],
-  go: n => [`https://proxy.golang.org/${n.toLowerCase()}/@latest`, d => d.Version],
+  go: n => [`https://proxy.golang.org/${goProxyPath(n)}/@latest`, d => d.Version],
   homebrew: n => [`https://formulae.brew.sh/api/formula/${enc(n)}.json`, d => d.versions?.stable],
   packagist: n => [`https://repo.packagist.org/p2/${n}.json`, d => Object.values(d.packages ?? {})[0]?.[0]?.version],
   rubygems: n => [`https://rubygems.org/api/v1/gems/${enc(n)}.json`, d => d.version],
