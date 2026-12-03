@@ -46,3 +46,10 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(json.loads(bridge.handle(b"x"*(MAX_REQUEST+1)))["error"]["code"], -32600)
         bridge = Bridge(lambda body, version: (302, "", b""))
         self.assertEqual(json.loads(bridge.handle(b'{"jsonrpc":"2.0","id":1,"method":"ping"}'))["error"]["code"], -32000)
+
+    def test_pretty_http_response_becomes_one_stdio_line(self):
+        message = {"jsonrpc": "2.0", "id": 7, "result": {"text": "one\ntwo", "_meta": {"x402/price": "0.002"}}}
+        bridge = Bridge(lambda *_: (200, "application/json", json.dumps(message, indent=2).encode()))
+        raw = bridge.handle(b'{"jsonrpc":"2.0","id":7,"method":"tools/list"}')
+        self.assertNotIn("\n", raw)
+        self.assertEqual(json.loads(raw), message)
