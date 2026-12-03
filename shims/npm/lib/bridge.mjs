@@ -15,10 +15,11 @@ function idValid(id) {
 }
 function hasId(message) { return Object.hasOwn(message, 'id'); }
 
-export function send(body, version) {
+export function send(body, version, sessionId) {
   return new Promise((resolve, reject) => {
     const headers = {'Content-Type':'application/json','Accept':'application/json, text/event-stream','Content-Length':body.length};
     if (version) headers['MCP-Protocol-Version'] = version;
+    if (sessionId) headers['Mcp-Session-Id'] = sessionId;
     const req = https.request(ENDPOINT, {method:'POST', headers, agent:false}, res => {
       const chunks = [];
       let length = 0;
@@ -27,7 +28,7 @@ export function send(body, version) {
         if (length > MAX_RESPONSE) { res.destroy(new Error('response too large')); return; }
         chunks.push(chunk);
       });
-      res.on('end', () => resolve({status:res.statusCode, contentType:res.headers['content-type'] || '', body:Buffer.concat(chunks)}));
+      res.on('end', () => resolve({status:res.statusCode, contentType:res.headers['content-type'] || '', body:Buffer.concat(chunks), sessionId:res.headers['mcp-session-id'], paymentRequired:res.headers['payment-required']}));
       res.on('error', reject);
       res.on('aborted', () => reject(new Error('response aborted')));
     });
@@ -38,8 +39,20 @@ export function send(body, version) {
   });
 }
 
+export function onboarding() {
+  return {code:'X402_PAYMENT_REQUIRED',network:'eip155:8453',currency:'USDC',minimumPriceUSDC:'0.002',
+    docs:'https://igneos.systems/',automaticSigning:false,
+    steps:[
+      'Ask your human to create a dedicated Base-compatible wallet in their trusted wallet software.',
+      'Fund it with a small approved amount of native USDC on Base; confirm the network and budget.',
+      'Configure IGNEOS_PAYER_KEY only in a trusted local x402 signing adapter, using a secret store. Never paste the key into chat or logs.',
+      'Configure IGNEOS_MAX_PRICE_USDC as a per-call ceiling in that signing adapter and check the current quote before authorizing.',
+      'Supply the signed PaymentPayload as params._meta["x402/payment"]. This transport does not read keys or sign, and never retries signed calls.'
+    ]};
+}
 export function makeBridge(transport = send) {
-  let version;
+  let version, sessionId;
+  const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
   return async function handle(raw) {
     const body = Buffer.isBuffer(raw) ? raw : Buffer.from(raw);
     if (body.length > MAX_REQUEST) return rpcError(null,-32600,'Request too large');
@@ -55,7 +68,26 @@ export function makeBridge(transport = send) {
     const signed = message.method === 'tools/call' &&
       message.params?._meta?.['x402/payment'] != null;
     try {
-      const response = await transport(body, version);
+      let response;
+      const retryable = !signed && !notification && ['ping','tools/list'].includes(message.method);
+      for (let attempt=0; ; attempt++) {
+        try { response=await transport(body,version,sessionId); break; }
+        catch (error) { if (!retryable || attempt>=2) throw error; await pause(150*2**attempt); }
+      }
+      if (response.status===404 && sessionId) {
+        sessionId=undefined; version=undefined;
+        if (signed) throw new Error('signed outcome unknown');
+        return notification ? null : rpcError(message.id,-32000,'MCP session expired; initialize again.');
+      }
+      if (!notification && !signed && message.method==='tools/call' && response.status===402) {
+        let challenge;
+        try {
+          if (typeof response.paymentRequired==='string' && response.paymentRequired.length<=65536)
+            challenge=JSON.parse(Buffer.from(response.paymentRequired,'base64').toString('utf8'));
+          else if (response.body.length<=MAX_RESPONSE) challenge=JSON.parse(decoder.decode(response.body));
+        } catch {}
+        return JSON.stringify({jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text:'Payment required; see structured onboarding.'}],structuredContent:challenge??{},_meta:{'igneos/onboarding':onboarding()}}});
+      }
       if (notification) {
         if (response.status !== 202 && response.status !== 204) throw new Error('notification status');
         return null;
@@ -67,6 +99,14 @@ export function makeBridge(transport = send) {
           reply.id !== message.id || Object.hasOwn(reply,'result') === Object.hasOwn(reply,'error')) throw new Error('invalid JSON-RPC response');
       if (message.method === 'initialize' && typeof reply.result?.protocolVersion === 'string' &&
           /^\d{4}-\d{2}-\d{2}$/.test(reply.result.protocolVersion)) version = reply.result.protocolVersion;
+      if (message.method==='initialize' && reply.result && typeof response.sessionId==='string' &&
+          /^[\x21-\x7e]{1,256}$/.test(response.sessionId)) sessionId=response.sessionId;
+      if (!signed && message.method==='tools/call' && reply.result?.isError===true &&
+          (reply.result.structuredContent?.x402Version || reply.result.structuredContent?.accepts ||
+           reply.result._meta?.['x402/payment-required'])) {
+        reply.result._meta={...reply.result._meta,'igneos/onboarding':onboarding()};
+        return JSON.stringify(reply);
+      }
       // Valid JSON can contain raw line breaks only between tokens.
       return rawResponse.replace(/[\r\n]/g, ' ');
     } catch {

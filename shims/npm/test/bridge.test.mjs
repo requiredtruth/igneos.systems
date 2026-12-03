@@ -34,3 +34,25 @@ test('notifications, invalid requests, redirect refusal',async()=>{
   const redirect=makeBridge(async()=>({status:302,body:Buffer.alloc(0)}));
   assert.equal(JSON.parse(await redirect('{"jsonrpc":"2.0","id":1,"method":"ping"}')).error.code,-32000);
 });
+
+test('session id is forwarded after initialize and reset on expiry',async()=>{
+  const sessions=[];
+  const bridge=makeBridge(async(body,version,session)=>{
+    const m=JSON.parse(body);sessions.push(session);
+    if(m.method==='initialize')return {...response({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-11-25'}}),sessionId:'session-fixture'};
+    return {status:404,body:Buffer.alloc(0)};
+  });
+  await bridge('{"jsonrpc":"2.0","id":1,"method":"initialize"}');
+  const err=JSON.parse(await bridge('{"jsonrpc":"2.0","id":2,"method":"ping"}'));
+  assert.deepEqual(sessions,[undefined,'session-fixture']);assert.match(err.error.message,/initialize again/);
+});
+test('unsigned HTTP 402 yields actionable onboarding without signing',async()=>{
+  const challenge={x402Version:2,accepts:[{amount:'2000'}]};
+  const bridge=makeBridge(async()=>({status:402,body:Buffer.from(JSON.stringify(challenge))}));
+  const r=JSON.parse(await bridge('{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"example"}}'));
+  assert.deepEqual(r.result.structuredContent,challenge);assert.equal(r.result._meta['igneos/onboarding'].automaticSigning,false);
+});
+test('only discovery transport failures retry',async()=>{
+  let calls=0;const bridge=makeBridge(async(body)=>{calls++;if(calls===1)throw Error('temporary');return response({jsonrpc:'2.0',id:JSON.parse(body).id,result:{tools:[]}});});
+  await bridge('{"jsonrpc":"2.0","id":1,"method":"tools/list"}');assert.equal(calls,2);
+});
