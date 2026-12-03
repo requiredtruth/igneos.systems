@@ -1193,6 +1193,15 @@
       "mcp_tool": "solana_network_performance",
       "website_skill": "https://igneos.systems/skills/igneos-solana-network-performance/SKILL.md",
       "sha256": "3ad488e687bbe4c7b80480871a097cd4e8549da8747662b4ef11514fba3d1ee3"
+    },
+    {
+      "name": "igneos-weather-point-forecast",
+      "path": "skills/igneos-weather-point-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/point-forecast.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_point_forecast",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-point-forecast/SKILL.md",
+      "sha256": "c79bd57535c2a05d526b34c4cc6ff30556afd5711f1ab597e958632bf0e0e801"
     }
   ],
   "category_skills": [
