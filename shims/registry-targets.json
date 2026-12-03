@@ -10,7 +10,13 @@
       "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
-      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371"
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371",
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://registry.npmjs.org/igneos-mcp"
+      }
     },
     {
       "registry": "pypi",
@@ -20,7 +26,13 @@
       "status": "ci_passed",
       "publishedVersion": null,
       "readback": null,
-      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371"
+      "ciRun": "https://github.com/requiredtruth/igneos.systems/actions/runs/47065337371",
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://pypi.org/pypi/igneos-mcp/json"
+      }
     },
     {
       "registry": "jsr",
@@ -29,7 +41,13 @@
       "name": "@igneos/mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://jsr.io/@igneos/mcp/meta.json"
+      }
     },
     {
       "registry": "crates.io",
@@ -38,7 +56,13 @@
       "name": "igneos-mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://crates.io/api/v1/crates/igneos-mcp"
+      }
     },
     {
       "registry": "go",
@@ -47,7 +71,14 @@
       "name": "github.com/requiredtruth/igneos.systems/shims/go",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_exists",
+        "http": 200,
+        "url": "https://proxy.golang.org/github.com/requiredtruth/igneos.systems/shims/go/@latest",
+        "latestVersion": "v0.0.0-20261203113759-c635ce25d3b2"
+      }
     },
     {
       "registry": "homebrew",
@@ -56,7 +87,13 @@
       "name": "igneos-mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "unreachable",
+        "error": "TypeError",
+        "url": "https://formulae.brew.sh/api/formula/igneos-mcp.json"
+      }
     },
     {
       "registry": "packagist",
@@ -65,7 +102,13 @@
       "name": "igneos/mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://repo.packagist.org/p2/igneos/mcp.json"
+      }
     },
     {
       "registry": "rubygems",
@@ -74,7 +117,13 @@
       "name": "igneos-mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://rubygems.org/api/v1/gems/igneos-mcp.json"
+      }
     },
     {
       "registry": "nuget",
@@ -83,7 +132,13 @@
       "name": "Igneos.Mcp",
       "status": "candidate",
       "publishedVersion": null,
-      "readback": null
+      "readback": null,
+      "registryCheck": {
+        "checkedAt": "2026-12-03T11:39:08.275Z",
+        "state": "name_unclaimed",
+        "http": 404,
+        "url": "https://api.nuget.org/v3-flatcontainer/igneos.mcp/index.json"
+      }
     }
   ]
 }
