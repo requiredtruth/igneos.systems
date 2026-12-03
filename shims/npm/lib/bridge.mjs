@@ -50,7 +50,32 @@ export function onboarding() {
       'Supply the signed PaymentPayload as params._meta["x402/payment"]. This transport does not read keys or sign, and never retries signed calls.'
     ]};
 }
-export function makeBridge(transport = send) {
+// USDC uses six decimal places. Use integer arithmetic, not floats.
+export function priceCeilingAtomic(raw) {
+  if (raw === undefined || raw === '') return null;
+  if (typeof raw !== 'string' || !/^\d{1,12}(?:\.\d{1,6})?$/.test(raw)) throw new Error('Invalid USDC ceiling');
+  const [whole, fraction = ''] = raw.split('.');
+  return BigInt(whole) * 1000000n + BigInt(fraction.padEnd(6, '0'));
+}
+export function authorizedAmount(payment) {
+  let value = payment;
+  if (typeof value === 'string') {
+    if (value.length > MAX_REQUEST || !/^[A-Za-z0-9+/_-]+={0,2}$/.test(value)) return null;
+    try { value = JSON.parse(decoder.decode(Buffer.from(value, 'base64'))); } catch { return null; }
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const candidates = [value.accepted?.amount, value.accepted?.maxAmountRequired, value.payload?.authorization?.value];
+  let highest = null;
+  for (const amount of candidates) {
+    if (amount === undefined) continue;
+    if (typeof amount !== 'string' || !/^\d{1,30}$/.test(amount)) return null;
+    const atomic = BigInt(amount);
+    if (highest === null || atomic > highest) highest = atomic;
+  }
+  return highest;
+}
+
+export function makeBridge(transport = send, env = process.env) {
   let version, sessionId;
   const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
   return async function handle(raw) {
@@ -67,6 +92,18 @@ export function makeBridge(transport = send) {
     const notification = !hasId(message);
     const signed = message.method === 'tools/call' &&
       message.params?._meta?.['x402/payment'] != null;
+    // Paid notifications cannot return a receipt to the caller; never forward them.
+    if (signed && notification) return null;
+    if (signed) {
+      let ceiling;
+      try { ceiling = priceCeilingAtomic(env.IGNEOS_MAX_PRICE_USDC); }
+      catch { return rpcError(message.id,-32000,'Invalid IGNEOS_MAX_PRICE_USDC; signed call was not sent.'); }
+      if (ceiling !== null) {
+        const amount = authorizedAmount(message.params._meta['x402/payment']);
+        if (amount === null) return rpcError(message.id,-32000,'Cannot read signed payment amount; call was not sent.');
+        if (amount > ceiling) return rpcError(message.id,-32000,'Signed payment exceeds IGNEOS_MAX_PRICE_USDC; call was not sent.');
+      }
+    }
     try {
       let response;
       const initializing = message.method === 'initialize';
