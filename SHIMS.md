@@ -4,8 +4,8 @@ Public source repository for local client integrations with the [paid Igneos Sys
 
 | Ecosystem | Public source | Release status |
 |---|---|---|
-| npm / Node.js | [shims/npm](shims/npm) | Source candidate |
-| PyPI / Python | [shims/python](shims/python) | Source candidate |
+| npm / Node.js | [shims/npm](shims/npm) | Build and install CI passed; registry release pending |
+| PyPI / Python | [shims/python](shims/python) | Build and install CI passed; registry release pending |
 | JSR / Deno | Planned | Not published |
 | crates.io / Rust | Planned | Not published |
 | Go Modules | Planned | Not published |
