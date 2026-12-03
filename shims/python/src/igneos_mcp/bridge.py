@@ -46,6 +46,31 @@ def payment_challenge(header, body):
             pass
     return None
 
+def onboarding():
+    """Public guidance only; never read or transmit wallet key material."""
+    return {
+        "protocol": "x402", "asset": "USDC", "network": "eip155:8453",
+        "minimumPriceUSDC": "0.002", "documentation": "https://igneos.systems/",
+        "automaticSigning": False,
+        "creatorSteps": [
+            "Create a dedicated Base EVM wallet in a trusted local wallet or signer.",
+            "Fund it with a limited amount of native USDC on Base.",
+            "Set IGNEOS_PAYER_KEY privately in the trusted local signer environment, never in chat or a remote request.",
+            "Set IGNEOS_MAX_PRICE_USDC to the approved per-call maximum in that signer.",
+            "Validate the exact challenge price, network and recipient; supply the signed PaymentPayload in params._meta['x402/payment'].",
+        ],
+    }
+
+
+def attach_onboarding(result):
+    metadata = result.get("_meta")
+    if metadata is None:
+        metadata = result["_meta"] = {}
+    if isinstance(metadata, dict):
+        metadata.setdefault("igneos/onboarding", onboarding())
+    return result
+
+
 class Bridge:
     def __init__(self, transport=send):
         self.transport = transport
@@ -83,6 +108,7 @@ class Bridge:
                         "isError": True,
                         "content": [{"type": "text", "text": "Payment required."}],
                         "structuredContent": challenge,
+                        "_meta": {"igneos/onboarding": onboarding()},
                     }}, separators=(",", ":"))
             if status != 200 or kind.split(";")[0].strip().lower() != "application/json" or len(data) > MAX_RESPONSE:
                 raise ValueError("invalid response")
@@ -97,8 +123,15 @@ class Bridge:
                 v = result.get("protocolVersion")
                 if isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
                     self.version = v
-            # MCP stdio requires one message per line, even when HTTP JSON is formatted.
-            return re.sub(r"[\r\n]", "", raw)
+            # A standard MCP tool error can also carry the x402 challenge.
+            if (msg["method"] == "tools/call" and not signed and isinstance(result, dict)
+                and result.get("isError") is True):
+                meta_result = result.get("_meta")
+                structured = result.get("structuredContent")
+                if ((isinstance(meta_result, dict) and "x402/payment-required" in meta_result)
+                    or (isinstance(structured, dict) and isinstance(structured.get("accepts"), list))):
+                    attach_onboarding(result)
+            return json.dumps(reply, separators=(",", ":"))
         except Exception:
             if notification:
                 print("Igneos MCP notification transport failed.", file=sys.stderr)
