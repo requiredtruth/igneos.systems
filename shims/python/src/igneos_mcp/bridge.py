@@ -1,4 +1,4 @@
-"""Stateless fixed-endpoint MCP transport."""
+"""Fixed-endpoint MCP transport."""
 import base64
 import http.client
 import json
@@ -13,11 +13,13 @@ def error(request_id, code, message):
                        "error": {"code": code, "message": message}},
                       separators=(",", ":"))
 
-def send(body, version):
+def send(body, version, session_id=None):
     headers = {"Content-Type": "application/json",
                "Accept": "application/json, text/event-stream"}
     if version:
         headers["MCP-Protocol-Version"] = version
+    if session_id:
+        headers["Mcp-Session-Id"] = session_id
     conn = http.client.HTTPSConnection("igneos.systems", 443, timeout=30)
     try:
         conn.request("POST", "/mcp.php", body=body, headers=headers)
@@ -25,7 +27,8 @@ def send(body, version):
         data = res.read(MAX_RESPONSE + 1)
         if len(data) > MAX_RESPONSE:
             raise ValueError("response too large")
-        return res.status, res.getheader("Content-Type", ""), data, res.getheader("Payment-Required")
+        return (res.status, res.getheader("Content-Type", ""), data,
+                res.getheader("Payment-Required"), res.getheader("Mcp-Session-Id"))
     finally:
         conn.close()
 
@@ -72,9 +75,10 @@ def attach_onboarding(result):
 
 
 class Bridge:
-    def __init__(self, transport=send):
+    def __init__(self, transport=None):
         self.transport = transport
         self.version = None
+        self.session_id = None
 
     def handle(self, body):
         if len(body) > MAX_REQUEST:
@@ -95,7 +99,16 @@ class Bridge:
         meta = params.get("_meta") if isinstance(params, dict) else None
         signed = msg["method"] == "tools/call" and isinstance(meta, dict) and meta.get("x402/payment") is not None
         try:
-            status, kind, data, *headers = self.transport(body, self.version)
+            initializing = msg["method"] == "initialize"
+            version = None if initializing else self.version
+            session_id = None if initializing else self.session_id
+            response = (send(body, version, session_id) if self.transport is None
+                        else self.transport(body, version))
+            status, kind, data, *headers = response
+            if status == 404 and session_id:
+                self.version = self.session_id = None
+                if not signed and not notification:
+                    return error(rid, -32000, "MCP session expired; initialize again.")
             if notification:
                 if status not in (202, 204):
                     raise ValueError("notification status")
@@ -121,8 +134,10 @@ class Bridge:
             result = reply.get("result")
             if msg["method"] == "initialize" and isinstance(result, dict):
                 v = result.get("protocolVersion")
-                if isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
-                    self.version = v
+                self.version = v if isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) else None
+                issued_session = headers[1] if len(headers) > 1 else None
+                self.session_id = (issued_session if isinstance(issued_session, str)
+                                   and re.fullmatch(r"[\x21-\x7e]{1,256}", issued_session) else None)
             # A standard MCP tool error can also carry the x402 challenge.
             if (msg["method"] == "tools/call" and not signed and isinstance(result, dict)
                 and result.get("isError") is True):
