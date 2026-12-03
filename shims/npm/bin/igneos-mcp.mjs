@@ -1,37 +1,85 @@
 #!/usr/bin/env node
-import { run, makeBridge, onboarding } from '../lib/bridge.mjs';
+import { run, onboarding } from '../lib/bridge.mjs';
+import { discover, priceRange, ENDPOINT } from '../lib/discovery.mjs';
 import { readFile, mkdir, writeFile, rename } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-const args=process.argv.slice(2);
-const cache=join(homedir(),'.cache','igneos-mcp');
-const file=join(cache,'tools.json');
-async function live(){
-  const handle=makeBridge();
-  const call=async(id,method,params={})=>JSON.parse(await handle(JSON.stringify({jsonrpc:'2.0',id,method,params})));
-  const init=await call(1,'initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'igneos-mcp-cli',version:'0.1.0'}});
-  if(!init.result)throw Error('Initialize failed');
-  await handle(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'}));
-  const list=await call(2,'tools/list');
-  if(!Array.isArray(list.result?.tools))throw Error('Tools list failed');
-  return {protocolVersion:init.result.protocolVersion,tools:list.result.tools,nextCursor:list.result.nextCursor??null,fetchedAt:Date.now()};
+
+const { version } = createRequire(import.meta.url)('../package.json');
+const args = process.argv.slice(2);
+const cacheDir = join(homedir(), '.cache', 'igneos-mcp');
+const cacheFile = join(cacheDir, 'tools.json');
+const CACHE_TTL = 300000;
+const ACTIONS = ['--doctor', '--list-tools', '--check-wallet', '--help', '--version'];
+const USAGE = `igneos-mcp ${version} - local stdio MCP transport for ${ENDPOINT}
+
+Usage:
+  igneos-mcp                      Run as an MCP stdio server (newline-delimited JSON-RPC 2.0)
+  igneos-mcp --doctor             Initialize and list tools; report health. Never purchases.
+  igneos-mcp --list-tools [--refresh]
+                                  Print all tools with x402 prices (cached 5 minutes)
+  igneos-mcp --check-wallet       Show payment configuration presence and onboarding steps
+  igneos-mcp --help | --version
+
+Tool calls are paid per call in USDC via x402 (from $0.002). This transport
+never reads keys or signs; a payment-capable client supplies the signed
+payload in params._meta["x402/payment"]. Docs: https://igneos.systems/
+`;
+
+async function readCache() {
+  try {
+    const c = JSON.parse(await readFile(cacheFile, 'utf8'));
+    if (Date.now() - c.fetchedAt < CACHE_TTL && Array.isArray(c.tools)) return c;
+  } catch {}
+  return null;
 }
-async function diagnostics(){
-  const action=args.find(a=>['--doctor','--list-tools','--check-wallet'].includes(a));
-  if(!action||args.some(a=>!['--doctor','--list-tools','--check-wallet','--refresh'].includes(a)))throw Error('Usage: igneos-mcp [--doctor|--list-tools|--check-wallet] [--refresh]');
-  if(action==='--check-wallet'){
-    console.log(JSON.stringify({configured:!!process.env.IGNEOS_PAYER_KEY,priceCeilingConfigured:!!process.env.IGNEOS_MAX_PRICE_USDC,balanceVerified:false,onboarding:onboarding()},null,2));return;
-  }
-  let data;
-  if(action==='--list-tools'&&!args.includes('--refresh')){
-    try{const c=JSON.parse(await readFile(file,'utf8'));if(Date.now()-c.fetchedAt<300000&&Array.isArray(c.tools))data=c;}catch{}
-  }
-  if(!data){
-    data=await live();
-    if(action==='--list-tools'){
-      try{await mkdir(cache,{recursive:true,mode:0o700});const tmp=file+'.'+process.pid;await writeFile(tmp,JSON.stringify(data),{mode:0o600,flag:'wx'});await rename(tmp,file);}catch{}
-    }
-  }
-  console.log(JSON.stringify(action==='--doctor'?{ok:true,protocolVersion:data.protocolVersion,toolCountFirstPage:data.tools.length,hasMore:!!data.nextCursor,paidProbe:false}:data,null,2));
+async function writeCache(data) {
+  try {
+    await mkdir(cacheDir, {recursive:true, mode:0o700});
+    const tmp = `${cacheFile}.${process.pid}`;
+    await writeFile(tmp, JSON.stringify(data), {mode:0o600, flag:'wx'});
+    await rename(tmp, cacheFile);
+  } catch {}
 }
-if(args.length){try{await diagnostics();}catch(e){process.stderr.write('Igneos diagnostics failed: '+e.message+'\n');process.exitCode=1;}}else await run();
+
+async function diagnostics() {
+  const action = args.find(a => ACTIONS.includes(a));
+  if (!action || args.some(a => ![...ACTIONS, '--refresh'].includes(a))) {
+    process.stderr.write(USAGE); process.exitCode = 2; return;
+  }
+  if (action === '--help') { process.stdout.write(USAGE); return; }
+  if (action === '--version') { process.stdout.write(version + '\n'); return; }
+  if (action === '--check-wallet') {
+    console.log(JSON.stringify({payerKeyConfigured: !!process.env.IGNEOS_PAYER_KEY,
+      priceCeilingConfigured: !!process.env.IGNEOS_MAX_PRICE_USDC,
+      priceCeilingUSDC: process.env.IGNEOS_MAX_PRICE_USDC ?? null,
+      balanceVerified: false, transportSigns: false, onboarding: onboarding()}, null, 2));
+    return;
+  }
+  let data = action === '--list-tools' && !args.includes('--refresh') ? await readCache() : null;
+  const cached = Boolean(data);
+  if (!data) {
+    data = await discover(undefined, version);
+    await writeCache(data);
+  }
+  if (action === '--list-tools') {
+    console.log(JSON.stringify({endpoint: data.endpoint, cached, truncated: data.truncated,
+      tools: data.tools.map(t => ({name: t.name, title: t.title ?? null, description: t.description ?? '',
+        priceUSDC: t._meta?.['x402/price']?.usd ?? null, network: t._meta?.['x402/price']?.network ?? null,
+        inputSchema: t.inputSchema}))}, null, 2));
+    return;
+  }
+  console.log(JSON.stringify({ok: true, version, node: process.version, endpoint: data.endpoint,
+    protocolVersion: data.protocolVersion, server: data.server?.name ?? null,
+    toolCount: data.tools.length, pages: data.pages, truncated: data.truncated,
+    prices: priceRange(data.tools), latencyMs: data.latencyMs,
+    paymentConfigured: !!process.env.IGNEOS_PAYER_KEY, paidProbe: false}, null, 2));
+}
+
+if (args.length) {
+  try { await diagnostics(); }
+  catch (e) { process.stderr.write('Igneos diagnostics failed: ' + e.message + '\n'); process.exitCode = 1; }
+} else {
+  await run();
+}

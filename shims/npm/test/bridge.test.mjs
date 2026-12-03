@@ -56,3 +56,22 @@ test('only discovery transport failures retry',async()=>{
   let calls=0;const bridge=makeBridge(async(body)=>{calls++;if(calls===1)throw Error('temporary');return response({jsonrpc:'2.0',id:JSON.parse(body).id,result:{tools:[]}});});
   await bridge('{"jsonrpc":"2.0","id":1,"method":"tools/list"}');assert.equal(calls,2);
 });
+
+test('discovery follows cursors, never calls tools/call, reports price range', async () => {
+  const { discover, priceRange } = await import('../lib/discovery.mjs');
+  const methods = [];
+  const bridge = makeBridge(async body => {
+    const m = JSON.parse(body); methods.push(m.method);
+    if (!Object.hasOwn(m, 'id')) return {status:202, body:Buffer.alloc(0)};
+    const page = m.params?.cursor === 'p2'
+      ? {tools:[{name:'b',_meta:{'x402/price':{usd:'0.020'}}}]}
+      : {tools:[{name:'a',_meta:{'x402/price':{usd:'0.002'}}}], nextCursor:'p2'};
+    const result = m.method === 'initialize' ? {protocolVersion:'2025-11-25', serverInfo:{name:'fixture'}} : page;
+    return response({jsonrpc:'2.0', id:m.id, result});
+  });
+  const d = await discover(bridge, 'test');
+  assert.deepEqual(d.tools.map(t => t.name), ['a','b']);
+  assert.equal(d.pages, 2); assert.equal(d.truncated, false);
+  assert.ok(!methods.includes('tools/call'));
+  assert.deepEqual(priceRange(d.tools), {minUSDC:'0.002', maxUSDC:'0.020', priced:2});
+});

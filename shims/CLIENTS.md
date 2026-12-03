@@ -1,0 +1,83 @@
+# MCP client compatibility
+
+Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js or Python transport in this folder.
+
+Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, the client must sign an x402 payment and place it in `params._meta["x402/payment"]`. None of the clients below sign x402 payments by default. If a call is made without a payment, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
+
+## Verified behaviour (2026-12-03)
+
+| Check | Node.js transport | Python transport |
+|---|---|---|
+| `initialize` against the live server | Pass (protocol 2025-06-18 and 2025-11-25) | Pass (2025-06-18) |
+| `tools/list` with every page | Pass, 124 tools | Pass, 124 tools |
+| Unsigned `tools/call` returns the x402 quote and onboarding | Pass | Covered by offline tests |
+| Signed call forwarded unchanged and never retried | Offline fixture tests | Offline fixture tests |
+| `--doctor`, `--list-tools`, `--check-wallet` | Pass | Not available |
+
+We ran these checks with a headless stdio harness. We have not tested them through each desktop app's interface. Payment support depends on the client or on an x402 signing adapter that you add. We do not claim payment support for any client until a signed call through that client has been verified.
+
+## Client configuration
+
+Replace `/absolute/path` with the location of your clone. These blocks use the source build because the npm and PyPI packages are not yet published.
+
+| Client | Settings file | Status |
+|---|---|---|
+| Claude Desktop | `claude_desktop_config.json` | Config format documented below; discovery works over stdio |
+| Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | Same `mcpServers` format; direct remote URL also supported |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` | Same `mcpServers` format |
+| Cline | `cline_mcp_settings.json` (MCP Servers, then Configure) | Same `mcpServers` format |
+| Roo Code | `mcp_settings.json` or `.roo/mcp.json` | Same `mcpServers` format |
+| Continue | `config.yaml` under `mcpServers` | YAML format below |
+| Zed | `settings.json` under `context_servers` | JSON format below |
+
+### Claude Desktop, Cursor, Windsurf, Cline, Roo Code
+
+```json
+{
+  "mcpServers": {
+    "igneos": {
+      "command": "node",
+      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"]
+    }
+  }
+}
+```
+
+Python alternative: `"command": "python3", "args": ["-m", "igneos_mcp"]` with `"env": {"PYTHONPATH": "/absolute/path/igneos.systems/shims/python/src"}`.
+
+Clients that accept remote servers can use the URL directly instead:
+
+```json
+{ "mcpServers": { "igneos": { "url": "https://igneos.systems/mcp.php" } } }
+```
+
+### Continue (`config.yaml`)
+
+```yaml
+mcpServers:
+  - name: igneos
+    command: node
+    args:
+      - /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs
+```
+
+### Zed (`settings.json`)
+
+```json
+{
+  "context_servers": {
+    "igneos": {
+      "command": "node",
+      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"]
+    }
+  }
+}
+```
+
+## Check your setup
+
+```sh
+node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs --doctor
+```
+
+`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything.

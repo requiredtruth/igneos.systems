@@ -12,11 +12,14 @@ From the npm shim directory (registry publication is still pending):
 node bin/igneos-mcp.mjs --doctor
 node bin/igneos-mcp.mjs --list-tools --refresh
 node bin/igneos-mcp.mjs --check-wallet
+node bin/igneos-mcp.mjs --help
 ```
 
-Doctor initializes MCP and reads the first tool page without purchasing anything. List-tools caches only public discovery data locally for five minutes; refresh bypasses it. Check-wallet reports configuration presence, never prints credentials or claims a verified balance. The transport supports JSON responses, session headers, bounded messages and discovery-only retries; no SSE stream support or automatic signing. Signed calls are never retried. An expired session requires reinitialization.
+Doctor initializes MCP, follows every tool page and reports the tool count, price range and latency without purchasing anything. List-tools caches only public discovery data locally for five minutes; refresh bypasses it. Check-wallet reports configuration presence, never prints credentials or claims a verified balance. The transport supports JSON responses, session headers, bounded messages and discovery-only retries; no SSE stream support or automatic signing. Signed calls are never retried. An expired session requires reinitialization.
 
 ## Configure your agent
+
+See [../CLIENTS.md](../CLIENTS.md) for Claude Desktop, Cursor, Windsurf, Cline, Roo Code, Continue and Zed configuration and the verified compatibility matrix.
 
 Claude Desktop, Cursor, Windsurf and Cline accept a local stdio server configuration of this form (choose the appropriate MCP settings file for your client). Use an absolute path to your local clone:
 
