@@ -8,6 +8,9 @@ import sys
 MAX_REQUEST = 65536
 MAX_RESPONSE = 8 * 1024 * 1024
 
+def reject_constant(token):
+    raise ValueError("Invalid JSON number: " + token)
+
 def error(request_id, code, message):
     return json.dumps({"jsonrpc": "2.0", "id": request_id,
                        "error": {"code": code, "message": message}},
@@ -35,14 +38,15 @@ def send(body, version, session_id=None):
 def payment_challenge(header, body):
     if isinstance(header, str) and len(header) <= MAX_REQUEST:
         try:
-            challenge = json.loads(base64.b64decode(header, validate=True).decode("utf-8"))
+            challenge = json.loads(base64.b64decode(header, validate=True).decode("utf-8"),
+                                   parse_constant=reject_constant)
             if isinstance(challenge, dict):
                 return challenge
         except (ValueError, RecursionError):
             pass
     if len(body) <= MAX_RESPONSE:
         try:
-            challenge = json.loads(body.decode("utf-8"))
+            challenge = json.loads(body.decode("utf-8"), parse_constant=reject_constant)
             if isinstance(challenge, dict):
                 return challenge
         except (ValueError, RecursionError):
@@ -84,7 +88,7 @@ class Bridge:
         if len(body) > MAX_REQUEST:
             return error(None, -32600, "Request too large")
         try:
-            msg = json.loads(body.decode("utf-8"))
+            msg = json.loads(body.decode("utf-8"), parse_constant=reject_constant)
         except (ValueError, UnicodeError, RecursionError):
             return error(None, -32700, "Parse error")
         if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0" or not isinstance(msg.get("method"), str):
@@ -126,7 +130,7 @@ class Bridge:
             if status != 200 or kind.split(";")[0].strip().lower() != "application/json" or len(data) > MAX_RESPONSE:
                 raise ValueError("invalid response")
             raw = data.decode("utf-8").strip()
-            reply = json.loads(raw)
+            reply = json.loads(raw, parse_constant=reject_constant)
             if (not isinstance(reply, dict) or reply.get("jsonrpc") != "2.0"
                 or "id" not in reply or type(reply["id"]) is not type(rid) or reply["id"] != rid
                 or ("result" in reply) == ("error" in reply)):
