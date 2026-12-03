@@ -2,6 +2,7 @@
 import base64
 import http.client
 import json
+import math
 import re
 import sys
 import time
@@ -36,18 +37,25 @@ def send(body, version, session_id=None):
     finally:
         conn.close()
 
+def finite_float(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("JSON number is outside the supported range")
+    return value
+
 def payment_challenge(header, body):
     if isinstance(header, str) and len(header) <= MAX_REQUEST:
         try:
             challenge = json.loads(base64.b64decode(header, validate=True).decode("utf-8"),
-                                   parse_constant=reject_constant)
+                                   parse_constant=reject_constant, parse_float=finite_float)
             if isinstance(challenge, dict):
                 return challenge
         except (ValueError, RecursionError):
             pass
     if len(body) <= MAX_RESPONSE:
         try:
-            challenge = json.loads(body.decode("utf-8"), parse_constant=reject_constant)
+            challenge = json.loads(body.decode("utf-8"), parse_constant=reject_constant,
+                                   parse_float=finite_float)
             if isinstance(challenge, dict):
                 return challenge
         except (ValueError, RecursionError):
@@ -163,7 +171,10 @@ class Bridge:
                 if ((isinstance(meta_result, dict) and "x402/payment-required" in meta_result)
                     or (isinstance(structured, dict) and isinstance(structured.get("accepts"), list))):
                     attach_onboarding(result)
-            return json.dumps(reply, separators=(",", ":"))
+            try:
+                return json.dumps(reply, separators=(",", ":"), allow_nan=False)
+            except ValueError:
+                return re.sub(r"[\r\n]", "", raw)
         except Exception:
             if notification:
                 print("Igneos MCP notification transport failed.", file=sys.stderr)
