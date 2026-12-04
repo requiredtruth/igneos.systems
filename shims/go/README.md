@@ -4,4 +4,4 @@ Dependency-free local stdio bridge for the fixed Igneos paid MCP endpoint. From 
 
 Tool execution stays remote and requires x402 USDC. Supply payment via MCP params._meta["x402/payment"] from a payment-capable client. The bridge does not sign or retry payments. A transport failure after a signed request requires reconciliation before another authorization.
 
-A future approved module release uses a nested module tag (for example shims/go/v0.1.0). Registry publication and licensing are not yet verified; do not advertise a version before independent installation readback.
+From a source checkout, install the CLI with `go install ./cmd/igneos-mcp` from `shims/go`. The versioned install path is `github.com/requiredtruth/igneos.systems/shims/go/cmd/igneos-mcp@VERSION`. Use an independently verified version. A tagged release uses a nested Git tag such as `shims/go/v0.1.0`. Tagged publication and licensing are pending.
