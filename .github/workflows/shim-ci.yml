@@ -20,11 +20,12 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
-      - run: npm pack
-      - run: |
+      - name: Install and smoke-test the packed npm shim
+        run: |
           temp=$(mktemp -d)
-          npm install --prefix "$temp" --ignore-scripts "./igneos-mcp-server-0.1.0.tgz"
-          printf '%s\n' bad | "$temp/node_modules/.bin/igneos-mcp" | grep -- '-32700'
+          npm pack --pack-destination "$temp"
+          npm install --prefix "$temp/install" --offline --ignore-scripts --no-audit --no-fund "$temp"/*.tgz
+          printf '%s\n' bad | "$temp/install/node_modules/.bin/igneos-mcp" | grep -- '-32700'
   python:
     runs-on: ubuntu-latest
     defaults:
