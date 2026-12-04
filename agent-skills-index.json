@@ -1258,6 +1258,17 @@
       "mcp_tool": "finance_treasury_exchange_rate",
       "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-exchange-rate/SKILL.md",
       "sha256": "313fadb589344a271399a95bfebc065c077863e000162520f2d73942b7c01184"
+    },
+    {
+      "name": "igneos-finance-treasury-cash-balance",
+      "description": "Use this skill when you need the latest US Treasury General Account closing balance, prior balance, and change. Costs 0.005 USDC per call via x402.",
+      "url": "https://igneos.systems/skills/igneos-finance-treasury-cash-balance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/treasury-cash-balance.php",
+      "mcp_tool": "finance_treasury_cash_balance",
+      "price_usdc": "0.005",
+      "sha256": "fefb2e2cb038f678fc93c58db099099c53745134b38b8e667576dc94d3615a2f",
+      "path": "skills/igneos-finance-treasury-cash-balance/SKILL.md",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-cash-balance/SKILL.md"
     }
   ],
   "category_skills": [
