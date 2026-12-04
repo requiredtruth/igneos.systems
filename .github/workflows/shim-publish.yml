@@ -11,6 +11,9 @@ on:
         description: Exact reviewed package version
         required: true
         type: string
+concurrency:
+  group: shim-publish-${{ inputs.registry }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
