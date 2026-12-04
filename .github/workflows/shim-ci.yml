@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - run: node --test ../check-registries.test.mjs
       - name: Install and smoke-test the packed npm shim
         run: |
           temp=$(mktemp -d)
