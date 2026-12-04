@@ -186,7 +186,8 @@
         "igneos-finance-payment-reconciliation",
         "igneos-finance-portfolio-concentration",
         "igneos-finance-treasury-planning-bundle",
-        "igneos-weather-point-forecast"
+        "igneos-weather-point-forecast",
+        "igneos-weather-point-active-alerts"
       ]
     },
     {
