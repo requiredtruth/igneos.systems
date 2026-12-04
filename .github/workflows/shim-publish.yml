@@ -59,6 +59,10 @@ jobs:
           mkdir "$RUNNER_TEMP/npm-readback"
           npm pack "$package" --registry=https://registry.npmjs.org --cache "$RUNNER_TEMP/npm-readback-cache" --prefer-online --ignore-scripts --pack-destination "$RUNNER_TEMP/npm-readback"
           cmp "$RUNNER_TEMP/npm-release/"*.tgz "$RUNNER_TEMP/npm-readback/"*.tgz
+          npm install --prefix "$RUNNER_TEMP/npm-readback-install" --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-readback/"*.tgz
+          for bin in igneos-mcp mcp-server; do
+            printf '%s\n' bad | "$RUNNER_TEMP/npm-readback-install/node_modules/.bin/$bin" | grep -- '-32700'
+          done
   pypi:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'pypi' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
