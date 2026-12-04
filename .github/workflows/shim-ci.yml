@@ -59,8 +59,12 @@ jobs:
           cache: false
       - run: go test ./...
       - run: go vet ./...
-      - run: go build -o "$RUNNER_TEMP/igneos-mcp" ./cmd/igneos-mcp
-      - run: printf '%s\n' bad | "$RUNNER_TEMP/igneos-mcp" | grep -- '-32700'
+      - name: Install and smoke-test the Go command
+        run: |
+          package=github.com/requiredtruth/igneos.systems/shims/go/cmd/igneos-mcp
+          GOBIN="$RUNNER_TEMP" GOPROXY=off go install "$package"
+          go version -m "$RUNNER_TEMP/igneos-mcp" | grep -F "$package"
+          printf '%s\n' bad | "$RUNNER_TEMP/igneos-mcp" | grep -- '-32700'
   rust:
     runs-on: ubuntu-latest
     defaults:
