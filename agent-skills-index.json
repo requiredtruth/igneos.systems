@@ -1238,6 +1238,15 @@
       "mcp_tool": "weather_point_hourly_forecast",
       "website_skill": "https://igneos.systems/skills/igneos-weather-point-hourly-forecast/SKILL.md",
       "sha256": "0e8e52d74ec202ee852cd65dcbb8b79bd4178ced93aa0d808fff0239528fe4c7"
+    },
+    {
+      "name": "igneos-finance-treasury-exchange-rate",
+      "path": "skills/igneos-finance-treasury-exchange-rate/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/treasury-exchange-rate.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_treasury_exchange_rate",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-exchange-rate/SKILL.md",
+      "sha256": "313fadb589344a271399a95bfebc065c077863e000162520f2d73942b7c01184"
     }
   ],
   "category_skills": [
