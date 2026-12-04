@@ -184,6 +184,17 @@ jobs:
               else:
                   raise SystemExit("Release version is missing from the public Cargo index")
           PY
+      - name: Install the exact public crate and smoke-test the CLI
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          cd "$RUNNER_TEMP"
+          CARGO_HOME="$RUNNER_TEMP/igneos-crate-readback-cache" cargo install \
+            --registry crates-io --locked --version "=$EXPECTED" \
+            --root "$RUNNER_TEMP/igneos-crate-readback" igneos-mcp
+          bin="$RUNNER_TEMP/igneos-crate-readback/bin/igneos-mcp"
+          "$bin" --version | grep -Fx -- "$EXPECTED"
+          printf '%s\n' bad | "$bin" | grep -- '-32700'
   jsr:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'jsr' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
