@@ -188,7 +188,8 @@
         "igneos-finance-treasury-planning-bundle",
         "igneos-weather-point-forecast",
         "igneos-weather-point-active-alerts",
-        "igneos-weather-point-current-conditions"
+        "igneos-weather-point-current-conditions",
+        "igneos-maps-significant-earthquakes"
       ]
     },
     {
