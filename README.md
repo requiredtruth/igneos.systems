@@ -21,6 +21,8 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 
 Connect a remote Streamable HTTP MCP client to `https://igneos.systems/mcp.php`, or follow the [client setup instructions](shims/CLIENTS.md) and [local stdio shim guide](shims/README.md). Discovery (`initialize` and `tools/list`) is available without payment; tool execution requires x402 payment in USDC. Use a payment-capable client and the returned payment requirements to authorize each paid call.
 
+See the [MCP client package status](SHIMS.md) for source builds and registry release availability.
+
 ## Product categories
 
 Agent · Aws · Base · Commerce · Convert · Crypto · Data · Defi · Developer · Documents · Domain · Email · Evm · Finance · Health · Infra · Insurance · Jobs · Maps · Market · Media · Paper Trading · Perp · Realestate · Research · Security · Seo · Social · Solana · Sports · Travel · Util · Validate · Weather
