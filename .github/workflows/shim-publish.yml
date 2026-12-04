@@ -47,7 +47,15 @@ jobs:
         env:
           EXPECTED: ${{ inputs.version }}
         run: |
-          test "$(npm view "@igneos/mcp-server@$EXPECTED" version)" = "$EXPECTED"
+          package="@igneos/mcp-server@$EXPECTED"
+          version=$(npm view "$package" version --registry=https://registry.npmjs.org)
+          test "$version" = "$EXPECTED"
+          local_integrity=$(node -e 'const {createHash}=require("node:crypto");const {readFileSync}=require("node:fs");process.stdout.write("sha512-"+createHash("sha512").update(readFileSync(process.argv[1])).digest("base64"))' "$RUNNER_TEMP/npm-release"/*.tgz)
+          registry_integrity=$(npm view "$package" dist.integrity --registry=https://registry.npmjs.org)
+          if [ "$local_integrity" != "$registry_integrity" ]; then
+            echo "Registry integrity differs from the tested archive" >&2
+            exit 1
+          fi
   pypi:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'pypi' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
