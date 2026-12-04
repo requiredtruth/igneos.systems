@@ -189,7 +189,8 @@
         "igneos-weather-point-forecast",
         "igneos-weather-point-active-alerts",
         "igneos-weather-point-current-conditions",
-        "igneos-maps-significant-earthquakes"
+        "igneos-maps-significant-earthquakes",
+        "igneos-weather-point-hourly-forecast"
       ]
     },
     {
