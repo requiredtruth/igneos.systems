@@ -227,4 +227,7 @@ jobs:
         run: |
           deno eval 'const v=Deno.env.get("EXPECTED");const m=await (await fetch("https://jsr.io/@igneos/mcp/meta.json")).json();if(!m.versions||!m.versions[v]||m.versions[v].yanked)Deno.exit(1)'
           cd "$RUNNER_TEMP"
-          deno run --no-prompt --reload --allow-net=igneos.systems "jsr:@igneos/mcp@$EXPECTED/cli" --doctor
+          export DENO_DIR="$RUNNER_TEMP/jsr-readback-cache"
+          package="jsr:@igneos/mcp@$EXPECTED/cli"
+          printf '%s\n' bad | deno run --no-prompt "$package" | grep -- '-32700'
+          deno run --cached-only --no-prompt --allow-net=igneos.systems "$package" --doctor
