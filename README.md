@@ -1,6 +1,6 @@
 # Igneos Systems — paid agent skills
 
-Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 136 paid products across 34 categories, with prices and request examples in each skill.
+Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring, domain intelligence and utility tools. Discover 137 paid products across 34 categories, with prices and request examples in each skill.
 
 ## Get started
 
