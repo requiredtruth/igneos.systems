@@ -1202,6 +1202,15 @@
       "mcp_tool": "weather_point_forecast",
       "website_skill": "https://igneos.systems/skills/igneos-weather-point-forecast/SKILL.md",
       "sha256": "c79bd57535c2a05d526b34c4cc6ff30556afd5711f1ab597e958632bf0e0e801"
+    },
+    {
+      "name": "igneos-weather-point-active-alerts",
+      "path": "skills/igneos-weather-point-active-alerts/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/point-active-alerts.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_point_active_alerts",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-point-active-alerts/SKILL.md",
+      "sha256": "6a117557da8d73c87d29342765b175d7dc5a1170fa842966f426df64f04dfbc0"
     }
   ],
   "category_skills": [
