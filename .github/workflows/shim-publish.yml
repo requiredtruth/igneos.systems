@@ -72,6 +72,11 @@ jobs:
           python -m pip install build twine
           python -m build
           python -m twine check dist/*
+      - name: Install and smoke-test the release wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/pypi-release-smoke"
+          "$RUNNER_TEMP/pypi-release-smoke/bin/python" -m pip install --no-index --no-deps dist/*.whl
+          printf '%s\n' bad | "$RUNNER_TEMP/pypi-release-smoke/bin/igneos-mcp" | grep -- '-32700'
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: shims/python/dist/
