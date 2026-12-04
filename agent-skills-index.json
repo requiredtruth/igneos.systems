@@ -1269,6 +1269,16 @@
       "sha256": "fefb2e2cb038f678fc93c58db099099c53745134b38b8e667576dc94d3615a2f",
       "path": "skills/igneos-finance-treasury-cash-balance/SKILL.md",
       "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-cash-balance/SKILL.md"
+    },
+    {
+      "name": "igneos-finance-treasury-average-interest-rate",
+      "description": "Use this skill when you need the US Treasury's reported monthly average interest rate for a Treasury security category. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-finance-treasury-average-interest-rate/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/treasury-average-interest-rate.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_treasury_average_interest_rate",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-average-interest-rate/SKILL.md",
+      "sha256": "920d5d31c87f23992fde240c5712cde5af485eb4b9e6999a9c9a991d2fb93057"
     }
   ],
   "category_skills": [

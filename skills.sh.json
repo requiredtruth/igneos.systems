@@ -192,7 +192,8 @@
         "igneos-maps-significant-earthquakes",
         "igneos-weather-point-hourly-forecast",
         "igneos-finance-treasury-exchange-rate",
-        "igneos-finance-treasury-cash-balance"
+        "igneos-finance-treasury-cash-balance",
+        "igneos-finance-treasury-average-interest-rate"
       ]
     },
     {
