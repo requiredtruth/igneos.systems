@@ -33,6 +33,17 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+      - name: Verify npm trusted publishing support
+        run: |
+          node - "$(npm --version)" <<'JS'
+          const version = process.argv[2];
+          const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+          const [major, minor, patch] = match ? match.slice(1).map(Number) : [0, 0, 0];
+          if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) {
+            console.error(`npm ${version} cannot publish with OIDC. Use npm 11.5.1 or newer.`);
+            process.exit(1);
+          }
+          JS
       - name: Validate version and reviewed license
         env:
           EXPECTED: ${{ inputs.version }}
