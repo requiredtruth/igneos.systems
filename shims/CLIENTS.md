@@ -1,6 +1,6 @@
 # MCP client compatibility
 
-Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js, Python or Deno transport in this folder.
+Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js, Python or Deno transport in this folder. For additional source-built local clients, see the [Go transport](go/README.md) and [Rust transport](rust/README.md).
 
 Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, the client must sign an x402 payment and place it in `params._meta["x402/payment"]`. None of the clients below sign x402 payments by default. If a call is made without a payment, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
 
