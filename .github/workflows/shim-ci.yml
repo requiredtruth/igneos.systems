@@ -26,7 +26,9 @@ jobs:
           temp=$(mktemp -d)
           npm pack --pack-destination "$temp"
           npm install --prefix "$temp/install" --offline --ignore-scripts --no-audit --no-fund "$temp"/*.tgz
-          printf '%s\n' bad | "$temp/install/node_modules/.bin/igneos-mcp" | grep -- '-32700'
+          for bin in igneos-mcp mcp-server; do
+            printf '%s\n' bad | "$temp/install/node_modules/.bin/$bin" | grep -- '-32700'
+          done
   python:
     runs-on: ubuntu-latest
     defaults:
