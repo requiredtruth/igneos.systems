@@ -113,6 +113,14 @@ jobs:
           if release["info"]["version"] != version or not local or local != remote:
               raise SystemExit("PyPI files differ from the tested release artifacts")
           PY
+          mkdir "$RUNNER_TEMP/pypi-readback"
+          PIP_CONFIG_FILE=/dev/null python -m pip --isolated --no-cache-dir download \
+            --index-url https://pypi.org/simple/ --only-binary=:all: --no-deps \
+            --dest "$RUNNER_TEMP/pypi-readback" "igneos-mcp==$EXPECTED"
+          cmp dist/*.whl "$RUNNER_TEMP/pypi-readback/"*.whl
+          python -m venv "$RUNNER_TEMP/pypi-readback-venv"
+          "$RUNNER_TEMP/pypi-readback-venv/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP/pypi-readback/"*.whl
+          printf '%s\n' bad | "$RUNNER_TEMP/pypi-readback-venv/bin/igneos-mcp" | grep -- '-32700'
   crates:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'crates' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
