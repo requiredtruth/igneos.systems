@@ -34,10 +34,15 @@ jobs:
         env:
           EXPECTED: ${{ inputs.version }}
         run: |
-          node -e 'const p=require("./package.json");if(p.version!==process.env.EXPECTED||!p.license||p.license==="UNLICENSED")process.exit(1)'
+          node -e 'const p=require("./package.json");if(p.name!=="@igneos/mcp-server"||p.version!==process.env.EXPECTED||!p.license||p.license==="UNLICENSED")process.exit(1)'
           npm test
-          npm pack --dry-run
-      - run: npm publish --access public --provenance
+      - name: Pack and smoke-test the release artifact
+        run: |
+          mkdir "$RUNNER_TEMP/npm-release"
+          npm pack --pack-destination "$RUNNER_TEMP/npm-release"
+          npm install --prefix "$RUNNER_TEMP/npm-release-smoke" --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-release"/*.tgz
+          printf '%s\n' bad | "$RUNNER_TEMP/npm-release-smoke/node_modules/.bin/igneos-mcp" | grep -- '-32700'
+      - run: npm publish "$RUNNER_TEMP/npm-release"/*.tgz --access public --provenance
       - name: Read public registry
         env:
           EXPECTED: ${{ inputs.version }}
