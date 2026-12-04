@@ -24,7 +24,7 @@ We ran these checks with a headless stdio harness. We have not tested them throu
 
 ## Client configuration
 
-Replace `/absolute/path` with the location of your clone. These blocks use the source build because the npm and PyPI packages are not yet published.
+Replace `/absolute/path` with the location of your clone. These blocks use the source build because the npm and PyPI packages are not yet published. See [MCP client package status](../SHIMS.md) for current release availability.
 
 | Client | Settings file | Status |
 |---|---|---|
