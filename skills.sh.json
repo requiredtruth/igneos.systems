@@ -190,7 +190,8 @@
         "igneos-weather-point-active-alerts",
         "igneos-weather-point-current-conditions",
         "igneos-maps-significant-earthquakes",
-        "igneos-weather-point-hourly-forecast"
+        "igneos-weather-point-hourly-forecast",
+        "igneos-finance-treasury-exchange-rate"
       ]
     },
     {
