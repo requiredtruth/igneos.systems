@@ -92,7 +92,24 @@ jobs:
         env:
           EXPECTED: ${{ inputs.version }}
         run: |
-          python -c 'import urllib.request,json,os;v=os.environ["EXPECTED"];d=json.load(urllib.request.urlopen("https://pypi.org/pypi/igneos-mcp/"+v+"/json",timeout=20));assert d["info"]["version"]==v'
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import urlopen
+          
+          version = os.environ["EXPECTED"]
+          with urlopen("https://pypi.org/pypi/igneos-mcp/" + quote(version, safe="") + "/json", timeout=20) as response:
+              release = json.load(response)
+          
+          artifacts = [path for path in Path("dist").iterdir() if path.is_file()]
+          local = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in artifacts}
+          remote = {entry["filename"]: entry["digests"]["sha256"] for entry in release["urls"]}
+          if release["info"]["version"] != version or not local or local != remote:
+              raise SystemExit("PyPI files differ from the tested release artifacts")
+          PY
   crates:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'crates' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
