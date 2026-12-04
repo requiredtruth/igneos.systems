@@ -114,6 +114,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'crates' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
     environment: crates
+    env:
+      CARGO_TARGET_DIR: ${{ runner.temp }}/igneos-crate-release
     permissions:
       contents: read
       id-token: write
@@ -142,7 +144,28 @@ jobs:
           EXPECTED: ${{ inputs.version }}
         run: |
           sleep 20
-          curl -fsS -A "igneos-mcp-release-check" "https://crates.io/api/v1/crates/igneos-mcp/$EXPECTED" | grep -q "\"num\":\"$EXPECTED\""
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import urlopen
+          
+          name = "igneos-mcp"
+          version = os.environ["EXPECTED"]
+          archive = Path(os.environ["CARGO_TARGET_DIR"], "package", f"{name}-{version}.crate")
+          with archive.open("rb") as package:
+              checksum = hashlib.file_digest(package, "sha256").hexdigest()
+          with urlopen("https://index.crates.io/ig/ne/igneos-mcp", timeout=20) as response:
+              for line in response:
+                  entry = json.loads(line)
+                  if entry["name"] == name and entry["vers"] == version:
+                      if entry["yanked"] or entry["cksum"] != checksum:
+                          raise SystemExit("Registry crate is yanked or does not match the release archive")
+                      break
+              else:
+                  raise SystemExit("Release version is missing from the public Cargo index")
+          PY
   jsr:
     if: github.ref == 'refs/heads/main' && inputs.registry == 'jsr' && vars.SHIM_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-latest
