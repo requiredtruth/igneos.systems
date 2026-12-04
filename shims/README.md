@@ -8,6 +8,7 @@ Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.sy
 - Rust 1.74+: `cd shims/rust && cargo test && cargo build --release && ./target/release/igneos-mcp --doctor`
 - Python 3.10+: `cd shims/python && PYTHONPATH=src python -m unittest discover -s tests && PYTHONPATH=src python -m igneos_mcp`
 - Deno 2: `cd shims/jsr && deno test --allow-read --allow-write --allow-env && deno run --allow-net=igneos.systems --allow-env cli.ts`
+- Go: `cd shims/go && go test ./... && go install ./cmd/igneos-mcp` ([Go guide](go/README.md)).
 
 Configure an MCP client with the local executable as its command and stdio as the transport. Use absolute paths when configuring desktop applications. Client-by-client configuration and verified checks: [CLIENTS.md](CLIENTS.md). The registry packages are not advertised until their releases are verified.
 
