@@ -1211,6 +1211,15 @@
       "mcp_tool": "weather_point_active_alerts",
       "website_skill": "https://igneos.systems/skills/igneos-weather-point-active-alerts/SKILL.md",
       "sha256": "6a117557da8d73c87d29342765b175d7dc5a1170fa842966f426df64f04dfbc0"
+    },
+    {
+      "name": "igneos-weather-point-current-conditions",
+      "path": "skills/igneos-weather-point-current-conditions/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/point-current-conditions.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_point_current_conditions",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-point-current-conditions/SKILL.md",
+      "sha256": "6793be0d38dd2fd127e37f53c15f4ead4fe9a64a72b9db080e8943ae5219207b"
     }
   ],
   "category_skills": [
