@@ -1229,6 +1229,15 @@
       "mcp_tool": "maps_significant_earthquakes",
       "website_skill": "https://igneos.systems/skills/igneos-maps-significant-earthquakes/SKILL.md",
       "sha256": "0d93b84e04551cfee74b6039b05a23f3613f5dc98cd107a46a459053492924c9"
+    },
+    {
+      "name": "igneos-weather-point-hourly-forecast",
+      "path": "skills/igneos-weather-point-hourly-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/point-hourly-forecast.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "weather_point_hourly_forecast",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-point-hourly-forecast/SKILL.md",
+      "sha256": "0e8e52d74ec202ee852cd65dcbb8b79bd4178ced93aa0d808fff0239528fe4c7"
     }
   ],
   "category_skills": [
