@@ -187,7 +187,8 @@
         "igneos-finance-portfolio-concentration",
         "igneos-finance-treasury-planning-bundle",
         "igneos-weather-point-forecast",
-        "igneos-weather-point-active-alerts"
+        "igneos-weather-point-active-alerts",
+        "igneos-weather-point-current-conditions"
       ]
     },
     {
