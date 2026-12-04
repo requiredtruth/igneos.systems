@@ -4,6 +4,8 @@ Local stdio transport for the paid Igneos Systems MCP catalog. Node.js 22 or new
 
 Package name/version is a release candidate; registry availability is not yet verified.
 
+See [package release status](../../SHIMS.md) for current availability.
+
 ## Local diagnostic commands
 
 From the npm shim directory (registry publication is still pending):
