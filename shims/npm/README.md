@@ -20,6 +20,8 @@ npx -y github:requiredtruth/igneos.systems --buy crypto_hash_hmac '{"input":"hel
 
 `--buy` makes one paid call (0.002 USDC for this tool) and prints the payment, the settlement receipt and the result.
 
+No terminal is needed if you would rather let your agent do it. The server adds two local tools that cost nothing and never run a product: `igneos_wallet_create` makes the wallet and returns its public address, and `igneos_wallet` shows the address, limits, balance and what the session has spent. Ask your agent to "set up the Igneos wallet", send USDC to the address it shows, and paid tools work as soon as the USDC arrives. No restart is needed.
+
 From a clone the same commands are `node shims/npm/bin/igneos-mcp.mjs <option>`.
 
 ## Add it to your agent
@@ -62,7 +64,7 @@ A signed call is never repeated. If the connection drops after the payment was s
 
 ## Your key
 
-`--wallet-new` writes the key to a file only your user can read. It is used to sign on this machine and is never sent to Igneos, to the agent or anywhere else; it never appears in tool results, logs or the payment record. Use a dedicated wallet holding only what you are willing to spend, not a wallet you use for anything else. Back up the key file if the balance matters to you: nobody can recover it for you.
+`--wallet-new` and the `igneos_wallet_create` tool write the key to a file only your user can read. Neither returns the key, and an existing wallet is never replaced. It is used to sign on this machine and is never sent to Igneos, to the agent or anywhere else; it never appears in tool results, logs or the payment record. Use a dedicated wallet holding only what you are willing to spend, not a wallet you use for anything else. Back up the key file if the balance matters to you: nobody can recover it for you.
 
 Without a payer wallet nothing changes for clients that sign themselves: the server returns quotes, and forwards a payment your own client places in `params._meta["x402/payment"]`, subject to `IGNEOS_MAX_PRICE_USDC` if you set it.
 

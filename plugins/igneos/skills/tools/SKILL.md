@@ -27,7 +27,9 @@ Read the tool's description and input schema before calling. The description sta
 
 1. Call the tool with its arguments. Do not add payment fields.
 2. If a payer wallet is set up on this machine, the server pays the quoted price and returns the result. `result._meta["igneos/payment"]` shows the amount, the transaction and what this session has spent.
-3. If no wallet is set up, the result is a price quote marked as an error, with setup steps in `result._meta["igneos/onboarding"]`. Tell the user the price and point them to the `wallet` skill. Do not retry in a loop.
+3. If no wallet is set up, the result is a price quote marked as an error, with setup steps in `result._meta["igneos/onboarding"]`. Tell the user the price and offer to set the wallet up with the `wallet` skill (`igneos_wallet_create`). Do not retry in a loop.
+
+`igneos_wallet` and `igneos_wallet_create` are local and cost nothing. Every other tool is a paid product.
 
 ## Spending rules
 

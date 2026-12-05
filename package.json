@@ -1,6 +1,6 @@
 {
   "name": "igneos-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Local MCP server for the Igneos Systems pay-per-call data tools; pays in USDC within limits you set",
   "type": "module",

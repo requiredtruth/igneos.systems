@@ -1,6 +1,6 @@
 import https from 'node:https';
 import { once } from 'node:events';
-import { PaymentRefused, selectTerms, buildPayment, fromAtomic, journal, loadPayer,
+import { PaymentRefused, selectTerms, buildPayment, fromAtomic, journal, loadPayer, createWallet, walletStatus,
   DEFAULT_MAX_PRICE_USDC, DEFAULT_SESSION_BUDGET_USDC } from './payer.mjs';
 
 export const MAX_REQUEST = 65536;
@@ -45,9 +45,9 @@ export function onboarding() {
   return {code:'X402_PAYMENT_REQUIRED',network:'eip155:8453',currency:'USDC',minimumPriceUSDC:'0.002',
     docs:'https://igneos.systems/',automaticSigning:false,
     steps:[
-      'Ask your human to run `igneos-mcp --wallet-new` on this machine. It creates a dedicated payer wallet here and prints its public address.',
+      'With your human\'s agreement call the local tool igneos_wallet_create (or have them run `igneos-mcp --wallet-new`). It creates a dedicated payer wallet on this machine and returns its public address.',
       'Have them send a small amount of native USDC on Base to that address. No ETH is needed; the settlement fee is not charged to the payer.',
-      `Restart this MCP server. Paid calls are then signed locally within the limits IGNEOS_MAX_PRICE_USDC (default ${DEFAULT_MAX_PRICE_USDC} per call) and IGNEOS_SESSION_BUDGET_USDC (default ${DEFAULT_SESSION_BUDGET_USDC} per session).`,
+      `Call the tool again once the USDC has arrived; no restart is needed. Paid calls are signed locally within the limits IGNEOS_MAX_PRICE_USDC (default ${DEFAULT_MAX_PRICE_USDC} per call) and IGNEOS_SESSION_BUDGET_USDC (default ${DEFAULT_SESSION_BUDGET_USDC} per session). igneos_wallet shows the balance and what was spent.`,
       'The key stays in a local file readable only by this user. Never paste it into chat or logs.',
       'Alternatively supply your own signed x402 PaymentPayload as params._meta["x402/payment"].'
     ]};
@@ -85,13 +85,31 @@ export function toolFilter(raw) {
   return name => typeof name === 'string' && wanted.some(part => name === part || name.startsWith(part + '_'));
 }
 
-export function makeBridge(transport = send, env = process.env, payer = null, record = entry => journal(entry, env)) {
+// Two local tools that manage the payer wallet. They never run a product and are never forwarded.
+const NO_INPUT = {type:'object', properties:{}, additionalProperties:false};
+export const WALLET_TOOLS = [
+  {name:'igneos_wallet', title:'Igneos payer wallet status', inputSchema:NO_INPUT, annotations:{readOnlyHint:true},
+    description:'Local, no charge. Shows whether this machine has a payer wallet for the Igneos tools: its public address, spending limits, USDC balance and what this session has spent. Never returns the key and never buys anything.'},
+  {name:'igneos_wallet_create', title:'Create the Igneos payer wallet', inputSchema:NO_INPUT,
+    description:'Local, no charge. Ask the user first. Creates a dedicated payer wallet on this machine if none exists and returns only its public address. The user then sends a small amount of native USDC on Base to that address, and paid tools work as soon as it arrives. Never returns the key; an existing wallet is never replaced.'},
+];
+
+// `payer` is a payer, null, or a function returning one of those (so a wallet created while the server
+// runs is picked up without a restart). `wallet` enables the two local tools: {status(payer), create()}.
+export function makeBridge(transport = send, env = process.env, payer = null, record = entry => journal(entry, env), wallet = null) {
   let version, sessionId, keep = null;
   try { keep = toolFilter(env.IGNEOS_TOOLS); } catch {}
   const text = value => ({type:'text', text:value});
-  const spendState = () => ({sessionSpentUSDC: fromAtomic(payer.spent), sessionBudgetUSDC: fromAtomic(payer.budget)});
+  const currentPayer = () => typeof payer === 'function' ? payer() : payer;
+  async function walletCall(message) {
+    let facts;
+    try { facts = message.params.name === 'igneos_wallet_create' ? await wallet.create() : await wallet.status(currentPayer()); }
+    catch { return JSON.stringify({jsonrpc:'2.0', id:message.id, result:{isError:true, content:[text('The payer wallet could not be read or created on this machine.')]}}); }
+    return JSON.stringify({jsonrpc:'2.0', id:message.id, result:{content:[text(JSON.stringify(facts))], structuredContent:facts}});
+  }
   // Quote in hand and a local payer configured: sign within limits, send once, never retry.
-  async function pay(message, challenge, quoteReply) {
+  async function pay(payer, message, challenge, quoteReply) {
+    const spendState = () => ({sessionSpentUSDC: fromAtomic(payer.spent), sessionBudgetUSDC: fromAtomic(payer.budget)});
     let terms;
     try { terms = selectTerms(challenge, payer); }
     catch (error) {
@@ -158,6 +176,8 @@ export function makeBridge(transport = send, env = process.env, payer = null, re
       return rpcError(null,-32600,'Invalid request');
     }
     const notification = !hasId(message);
+    if (wallet && !notification && message.method === 'tools/call' && WALLET_TOOLS.some(tool => tool.name === message.params?.name))
+      return walletCall(message);
     const signed = message.method === 'tools/call' &&
       message.params?._meta?.['x402/payment'] != null;
     // Paid notifications cannot return a receipt to the caller; never forward them.
@@ -203,7 +223,8 @@ export function makeBridge(transport = send, env = process.env, payer = null, re
         if (!challenge && response.body.length<=MAX_RESPONSE)
           challenge = parseChallenge(response.body);
         const quoteReply = {jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text:'Payment required.'}],structuredContent:challenge??{}}};
-        if (payer) return await pay(message, challenge, quoteReply);
+        const httpPayer = currentPayer();
+        if (httpPayer) return await pay(httpPayer, message, challenge, quoteReply);
         quoteReply.result.content=[{type:'text',text:'Payment required; see structured onboarding.'}];
         quoteReply.result._meta={'igneos/onboarding':onboarding()};
         return JSON.stringify(quoteReply);
@@ -228,12 +249,19 @@ export function makeBridge(transport = send, env = process.env, payer = null, re
       if (!signed && message.method==='tools/call' && reply.result?.isError===true &&
           (reply.result.structuredContent?.x402Version || reply.result.structuredContent?.accepts ||
            reply.result._meta?.['x402/payment-required'])) {
-        if (payer) return await pay(message, reply.result.structuredContent, reply);
+        const quotePayer = currentPayer();
+        if (quotePayer) return await pay(quotePayer, message, reply.result.structuredContent, reply);
         reply.result._meta={...reply.result._meta,'igneos/onboarding':onboarding()};
         return JSON.stringify(reply);
       }
       if (message.method==='tools/list' && Array.isArray(reply.result?.tools)) {
-        if (keep) { reply.result.tools = reply.result.tools.filter(tool => keep(tool?.name)); return JSON.stringify(reply); }
+        if (keep) reply.result.tools = reply.result.tools.filter(tool => keep(tool?.name));
+        // Only the last page carries the local tools, so they are listed exactly once.
+        if (wallet && !reply.result.nextCursor) {
+          const local = WALLET_TOOLS.map(tool => tool.name);
+          reply.result.tools = [...reply.result.tools.filter(tool => !local.includes(tool?.name)), ...WALLET_TOOLS];
+        }
+        if (keep || wallet) return JSON.stringify(reply);
       }
       // Valid JSON can contain raw line breaks only between tokens.
       return rawResponse.replace(/[\r\n]/g, ' ');
@@ -247,12 +275,25 @@ export function makeBridge(transport = send, env = process.env, payer = null, re
 }
 
 export async function run(input = process.stdin, output = process.stdout) {
-  let payer = null;
-  try { payer = loadPayer(); }
-  catch (error) { process.stderr.write(`Igneos MCP: local payer disabled (${error.message}).\n`); }
+  // Loaded on first use and again while absent, so a wallet created mid-session works without a restart.
+  let payer = null, warned = null;
+  const getPayer = () => {
+    if (!payer) {
+      try { payer = loadPayer(); }
+      catch (error) {
+        if (warned !== error.message) process.stderr.write(`Igneos MCP: local payer disabled (${error.message}).\n`);
+        warned = error.message;
+      }
+    }
+    return payer;
+  };
+  getPayer();
   try { toolFilter(process.env.IGNEOS_TOOLS); }
   catch { process.stderr.write('Igneos MCP: IGNEOS_TOOLS ignored (use comma-separated families such as base,solana,domain).\n'); }
-  const handle = makeBridge(send, process.env, payer);
+  const autopay = (process.env.IGNEOS_AUTOPAY || '').toLowerCase() !== 'off';
+  const wallet = {status: current => walletStatus(current),
+    create: async () => autopay ? createWallet() : {created:false, note:'IGNEOS_AUTOPAY is off, so no wallet was created.'}};
+  const handle = makeBridge(send, process.env, getPayer, undefined, wallet);
   let pending = Buffer.alloc(0), oversized = false;
   async function write(value) {
     if (value !== null && !output.write(value+'\n')) await once(output,'drain');

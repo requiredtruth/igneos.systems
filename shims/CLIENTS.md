@@ -28,6 +28,7 @@ The Rust transport ([rust/](rust)) passed the same live checks on 2026-12-03: `i
 | Quote refused before signing when it is not an Igneos resource, not native USDC, over the per-call ceiling or over the session budget | Pass (offline) |
 | Signed call sent once and never repeated; an uncertain outcome stays counted against the budget | Pass (offline) |
 | Live service verdict on a payment signed from an empty wallet | Refused for `insufficient_funds`; the same payment with one signature byte changed is refused for an invalid signature |
+| Wallet created from inside a running server (`igneos_wallet_create`) and used on the next call without a restart | Pass (offline tests and a live stdio session; the call was refused only for `insufficient_funds`) |
 | Funded call settled end to end | Not recorded yet |
 
 We ran these checks with a headless stdio harness. We have not tested them through each desktop app's interface. Payment support depends on the client or on an x402 signing adapter that you add. We do not claim payment support for any client until a signed call through that client has been verified.

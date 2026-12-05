@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 import { run, onboarding, makeBridge, send } from '../lib/bridge.mjs';
-import { loadPayer, keyFile, journalFile, NETWORKS, usdcBalance, fromAtomic,
+import { loadPayer, keyFile, journalFile, usdcBalance, fromAtomic, createWallet,
   DEFAULT_MAX_PRICE_USDC, DEFAULT_SESSION_BUDGET_USDC } from '../lib/payer.mjs';
-import { newKey, keyHex, addressOf } from '../lib/signer.mjs';
 import { discover, priceRange, ENDPOINT } from '../lib/discovery.mjs';
 import { readFile, mkdir, writeFile, rename } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -65,21 +63,12 @@ async function diagnostics() {
   if (action === '--help') { process.stdout.write(USAGE); return; }
   if (action === '--version') { process.stdout.write(version + '\n'); return; }
   if (action === '--wallet-new') {
-    const file = keyFile();
-    const key = newKey();
-    await mkdir(dirname(file), {recursive:true, mode:0o700});
-    try { await writeFile(file, keyHex(key) + '\n', {mode:0o600, flag:'wx'}); }
-    catch (e) {
-      if (e.code !== 'EEXIST') throw e;
-      process.stderr.write(`A payer wallet already exists at ${file}. Run --check-wallet to see its address.\n`);
+    const made = createWallet();
+    if (!made.created) {
+      process.stderr.write(`${made.note} Address: ${made.address}. Run --check-wallet to see its balance.\n`);
       process.exitCode = 1; return;
     }
-    console.log(JSON.stringify({created: true, address: addressOf(key), keyFile: file,
-      fund: 'Send a small amount of native USDC on Base to this address. No ETH is needed.',
-      limits: {perCallUSDC: process.env.IGNEOS_MAX_PRICE_USDC ?? DEFAULT_MAX_PRICE_USDC,
-        perSessionUSDC: process.env.IGNEOS_SESSION_BUDGET_USDC ?? DEFAULT_SESSION_BUDGET_USDC},
-      next: 'Run --check-wallet to confirm the balance, then restart your MCP client.',
-      warning: 'Anyone who can read the key file can spend this wallet. Keep only small amounts in it.'}, null, 2));
+    console.log(JSON.stringify({...made, next: 'Run --check-wallet to confirm the balance. A running MCP server picks the wallet up without a restart.'}, null, 2));
     return;
   }
   if (action === '--check-wallet') {

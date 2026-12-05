@@ -1,10 +1,10 @@
 // Optional local payer: turns an Igneos x402 quote into a signed USDC authorization,
 // inside limits the user sets. Off unless a payer key is configured on this machine.
 
-import { readFileSync, appendFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
-import { parseKey, addressOf, signTransfer, freshNonce } from './signer.mjs';
+import { join, dirname } from 'node:path';
+import { parseKey, addressOf, signTransfer, freshNonce, newKey, keyHex } from './signer.mjs';
 
 export const ORIGIN = 'https://igneos.systems/';
 export const NETWORKS = {
@@ -52,6 +52,38 @@ export function loadPayer(env = process.env, read = path => readFileSync(path, '
   try { budget = toAtomic(env.IGNEOS_SESSION_BUDGET_USDC || DEFAULT_SESSION_BUDGET_USDC); }
   catch { throw new Error('IGNEOS_SESSION_BUDGET_USDC must be a plain USDC amount such as 0.50'); }
   return { key, address: addressOf(key), network, ceiling, budget, spent: 0n };
+}
+
+// Create the dedicated payer wallet unless one exists. Returns only public facts, never the key.
+export function createWallet(env = process.env) {
+  const file = keyFile(env);
+  const fund = 'Send a small amount of native USDC on Base to this address. No ETH is needed.';
+  if (env.IGNEOS_PAYER_KEY) return { created: false, address: addressOf(parseKey(env.IGNEOS_PAYER_KEY)), note: 'A payer key is already set in IGNEOS_PAYER_KEY.' };
+  const key = newKey();
+  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+  try { writeFileSync(file, keyHex(key) + '\n', { mode: 0o600, flag: 'wx' }); }
+  catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    return { created: false, address: addressOf(parseKey(readFileSync(file, 'utf8'))), keyFile: file, fund, note: 'A payer wallet already exists; it was not changed.' };
+  }
+  return { created: true, address: addressOf(key), keyFile: file, fund,
+    limits: { perCallUSDC: env.IGNEOS_MAX_PRICE_USDC || DEFAULT_MAX_PRICE_USDC, perSessionUSDC: env.IGNEOS_SESSION_BUDGET_USDC || DEFAULT_SESSION_BUDGET_USDC },
+    warning: 'Anyone who can read the key file can spend this wallet. Keep only small amounts in it.' };
+}
+
+// Public facts about the payer for the user or the agent. Never includes the key.
+export async function walletStatus(payer, env = process.env, fetchImpl = fetch) {
+  if (!payer) return { configured: false, autopay: (env.IGNEOS_AUTOPAY || '').toLowerCase() === 'off' ? 'off' : 'on',
+    next: 'No payer wallet on this machine. With the user\'s agreement call igneos_wallet_create, then have them send a little native USDC on Base to the address it returns.' };
+  const status = { configured: true, address: payer.address, network: payer.network.caip2,
+    perCallLimitUSDC: fromAtomic(payer.ceiling), sessionBudgetUSDC: fromAtomic(payer.budget), sessionSpentUSDC: fromAtomic(payer.spent),
+    usdcBalance: null, callsAtMinimumPrice: null };
+  try {
+    const balance = await usdcBalance(payer.address, payer.network, fetchImpl);
+    status.usdcBalance = fromAtomic(balance); status.callsAtMinimumPrice = String(balance / 2000n);
+    if (balance < 2000n) status.next = `Send native USDC on ${payer.network.label} to ${payer.address}. One dollar covers up to 500 calls at the lowest price.`;
+  } catch (error) { status.balanceNote = 'Balance not read: ' + error.message; }
+  return status;
 }
 
 // Pick and check the terms this payer may sign. Throws PaymentRefused; never signs.

@@ -198,3 +198,76 @@ test('IGNEOS_TOOLS narrows tools/list to whole product families', async () => {
   assert.throws(() => toolFilter('bad value!'));
   assert.equal(toolFilter(''), null);
 });
+
+test('the two local wallet tools are listed once, answered locally and never forwarded', async () => {
+  const { WALLET_TOOLS } = await import('../lib/bridge.mjs');
+  const remote = [{ name: 'base_gas_priority' }, { name: 'crypto_hash_hmac' }];
+  let page = 0, calls = 0, created = 0;
+  const transport = async body => {
+    const message = JSON.parse(body); calls++;
+    if (message.method === 'tools/list') return reply({ jsonrpc: '2.0', id: message.id, result: page++ === 0 ? { tools: [remote[0]], nextCursor: 'p2' } : { tools: [remote[1]] } });
+    throw new Error('a wallet tool must not reach the network');
+  };
+  const wallet = { status: async payer => ({ configured: !!payer, address: payer?.address ?? null }), create: async () => { created++; return { created: true, address: ADDRESS }; } };
+  const payer = payerFor();
+  const bridge = makeBridge(transport, {}, payer, () => {}, wallet);
+  const list = async () => JSON.parse(await bridge(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }))).result.tools.map(t => t.name);
+  assert.deepEqual(await list(), ['base_gas_priority']);
+  assert.deepEqual(await list(), ['crypto_hash_hmac', 'igneos_wallet', 'igneos_wallet_create']);
+  assert.equal(calls, 2);
+  const tool = name => bridge(JSON.stringify({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name, arguments: {} } })).then(JSON.parse);
+  const status = await tool('igneos_wallet');
+  assert.deepEqual(status.result.structuredContent, { configured: true, address: ADDRESS }); assert.equal(status.id, 5);
+  assert.equal((await tool('igneos_wallet_create')).result.structuredContent.created, true);
+  assert.equal(created, 1); assert.equal(calls, 2); assert.equal(payer.spent, 0n);
+  assert.equal(JSON.stringify([status, WALLET_TOOLS]).includes(KEY), false);
+  for (const t of WALLET_TOOLS) assert.match(t.description, /^Local, no charge\./);
+  // Without the wallet option nothing is added and the names are ordinary remote tool names.
+  const plain = makeBridge(async body => reply({ jsonrpc: '2.0', id: JSON.parse(body).id, result: { tools: remote } }), {});
+  assert.equal(JSON.parse(await plain(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }))).result.tools.length, 2);
+  const broken = makeBridge(transport, {}, null, () => {}, { status: async () => { throw new Error('disk'); }, create: async () => ({}) });
+  assert.equal(JSON.parse(await broken(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'igneos_wallet' } }))).result.isError, true);
+});
+
+test('a wallet that appears while the server runs is used on the next call without a restart', async () => {
+  const { seen, transport } = shop(message => reply({ jsonrpc: '2.0', id: message.id, result: { content: [], structuredContent: { ok: true } } }));
+  let payer = null;
+  const bridge = makeBridge(transport, {}, () => payer, () => {});
+  const first = await call(bridge, 1);
+  assert.equal(first.result.isError, true); assert.equal(first.result._meta['igneos/onboarding'].code, 'X402_PAYMENT_REQUIRED');
+  assert.match(first.result._meta['igneos/onboarding'].steps.join(' '), /igneos_wallet_create/);
+  payer = payerFor();
+  const second = await call(bridge, 2);
+  assert.equal(second.result._meta['igneos/payment'].state, 'paid'); assert.equal(payer.spent, 2000n);
+  assert.equal(seen.length, 3);
+});
+
+test('creating a wallet writes a private key file once and reports only public facts', async () => {
+  const { createWallet, walletStatus } = await import('../lib/payer.mjs');
+  const { mkdtempSync, statSync, readFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'igneos-wallet-'));
+  try {
+    const env = { IGNEOS_CONFIG_DIR: join(dir, 'cfg') };
+    const made = createWallet(env);
+    assert.equal(made.created, true); assert.match(made.address, /^0x[0-9a-fA-F]{40}$/);
+    const stored = readFileSync(made.keyFile, 'utf8').trim();
+    assert.equal(statSync(made.keyFile).mode & 0o777, 0o600);
+    assert.equal(JSON.stringify(made).includes(stored.slice(2)), false);
+    const again = createWallet(env);
+    assert.equal(again.created, false); assert.equal(again.address, made.address);
+    assert.equal(readFileSync(made.keyFile, 'utf8').trim(), stored);
+    const loaded = loadPayer(env);
+    assert.equal(loaded.address, made.address);
+    const status = await walletStatus(loaded, env, async () => ({ status: 200, text: async () => JSON.stringify({ jsonrpc: '2.0', id: 1, result: '0x' + (5000).toString(16) }) }));
+    assert.equal(status.usdcBalance, '0.005'); assert.equal(status.callsAtMinimumPrice, '2'); assert.equal(status.next, undefined);
+    const empty = await walletStatus(loaded, env, async () => ({ status: 200, text: async () => '{"result":"0x0"}' }));
+    assert.match(empty.next, /Send native USDC on Base/);
+    const offline = await walletStatus(loaded, env, async () => { throw new Error('offline'); });
+    assert.equal(offline.usdcBalance, null); assert.match(offline.balanceNote, /offline/);
+    assert.equal(JSON.stringify([status, empty, offline]).includes(stored.slice(2)), false);
+    assert.equal((await walletStatus(null, env)).configured, false);
+    assert.equal(createWallet({ IGNEOS_PAYER_KEY: KEY }).created, false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

@@ -1,6 +1,6 @@
 {
   "name": "igneos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pay-per-call data tools from Igneos Systems over MCP, paid in USDC from a local wallet within limits you set.",
   "author": {
     "name": "Igneos Systems",

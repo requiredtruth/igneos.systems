@@ -1,6 +1,6 @@
 {
   "name": "@igneos/mcp-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Local stdio transport for Igneos Systems paid MCP data tools",
   "type": "module",
   "bin": {

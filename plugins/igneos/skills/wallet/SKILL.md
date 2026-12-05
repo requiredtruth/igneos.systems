@@ -7,19 +7,18 @@ description: Set up or check the local payer wallet that pays for Igneos tool ca
 
 Paid calls are signed on the user's machine from a dedicated wallet. The key stays in a local file. Never ask the user to paste a key, and never print the key file.
 
-## Set up (the user runs these in a terminal)
+## Set up
+
+1. Ask the user whether they want a payer wallet for Igneos tools. If yes, call the local tool `igneos_wallet_create`. It costs nothing, creates the wallet on their machine and returns only its public address.
+2. Show the address. The user sends a small amount of native USDC on Base to it. One dollar covers up to 500 calls at the lowest price. No ETH is needed.
+3. Call `igneos_wallet` to see the balance, the limits and what this session has spent. Once the balance is there, paid tools work on the next call. No restart is needed.
+
+The same steps from a terminal, if the user prefers:
 
 ```sh
 npx -y github:requiredtruth/igneos.systems --wallet-new
-```
-
-This creates the wallet and prints its public address. The user then sends a small amount of native USDC on Base to that address. One dollar covers up to 500 calls at the lowest price. No ETH is needed.
-
-```sh
 npx -y github:requiredtruth/igneos.systems --check-wallet
 ```
-
-This shows the address, the limits and the USDC balance. It never buys anything. After funding, restart the MCP server (in Claude Code: `/mcp`, then reconnect `igneos`).
 
 ## Try one call
 
