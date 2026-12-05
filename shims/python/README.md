@@ -2,6 +2,8 @@
 
 Local stdio transport that connects any MCP client to the paid Igneos Systems tool catalog at `https://igneos.systems/mcp.php`. Python 3.10 or newer, no dependencies. Tools are paid per call in USDC through x402, from $0.002. Discovery (listing tools and prices) costs nothing.
 
+Browse the [machine-readable paid product index](../../agent-skills-index.json) for tool names and prices.
+
 Registry publication is pending. Until `igneos-mcp` is on PyPI, run it from a clone of this repository. See [package release status](../../SHIMS.md) for current availability.
 
 ## Run
