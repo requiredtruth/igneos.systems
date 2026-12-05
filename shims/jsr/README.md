@@ -12,8 +12,7 @@ Desktop, Cursor, Windsurf, Cline and others) use the remote service at `https://
 - The remote endpoint is fixed in the code. There is no option to point the transport at another host, and redirects are refused.
 
 Written in TypeScript with no third-party dependencies. Checked on Deno 2.9 and Node.js 22.23. Node.js needs a version that runs TypeScript files directly
-(22.18 or newer).
-Browse the [machine-readable paid product index](../../agent-skills-index.json) for tool names and prices.
+(22.18 or newer). Browse the [machine-readable paid product index](../../agent-skills-index.json) for tool names and prices.
 
 ## Run it
 
