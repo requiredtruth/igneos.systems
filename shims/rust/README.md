@@ -2,6 +2,8 @@
 
 A small native binary that lets any MCP client that runs local stdio servers use the [Igneos Systems](https://igneos.systems) paid tool catalog. It forwards JSON-RPC 2.0 messages to the fixed remote server at `https://igneos.systems/mcp.php` and returns the replies unchanged.
 
+Browse the [machine-readable paid product index](../../agent-skills-index.json) for tool names and prices.
+
 - **Listing tools costs nothing.** `initialize` and `tools/list` never spend.
 - **Running a tool is paid per call** in USDC on Base through x402. Prices start at 0.002 USDC and each tool shows its exact price.
 - **This program never holds a wallet.** It does not read keys, sign, or retry a signed call.
