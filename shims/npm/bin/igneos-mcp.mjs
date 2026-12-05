@@ -13,7 +13,7 @@ const args = process.argv.slice(2);
 const cacheDir = join(homedir(), '.cache', 'igneos-mcp');
 const cacheFile = join(cacheDir, 'tools.json');
 const CACHE_TTL = 300000;
-const ACTIONS = ['--doctor', '--list-tools', '--check-wallet', '--wallet-new', '--buy', '--help', '--version'];
+const ACTIONS = ['--doctor', '--list-tools', '--check-wallet', '--wallet-new', '--buy', '--quote', '--help', '--version'];
 const USAGE = `igneos-mcp ${version} - local stdio MCP server for ${ENDPOINT}
 
 Usage:
@@ -23,6 +23,8 @@ Usage:
                                   Print all tools with x402 prices (cached 5 minutes)
   igneos-mcp --wallet-new         Create a dedicated payer wallet on this machine; print its address
   igneos-mcp --check-wallet       Show the payer address, limits and USDC balance. Never purchases.
+  igneos-mcp --quote <tool> '<json arguments>'
+                                  Get exact live payment terms; never reads a payer key or signs
   igneos-mcp --buy <tool> '<json arguments>'
                                   Make one paid call from the payer wallet and print the result
   igneos-mcp --help | --version
@@ -58,7 +60,7 @@ async function writeCache(data) {
 async function diagnostics() {
   const action = args[0];
   // Fail closed on mixed actions or extra arguments before opening a wallet or a connection.
-  const valid = ACTIONS.includes(action) && (action === '--buy'
+  const valid = ACTIONS.includes(action) && ((action === '--buy' || action === '--quote')
     ? (args.length === 2 || args.length === 3)
     : action === '--list-tools'
       ? (args.length === 1 || (args.length === 2 && args[1] === '--refresh'))
@@ -95,15 +97,17 @@ async function diagnostics() {
     console.log(JSON.stringify(report, null, 2));
     return;
   }
-  if (action === '--buy') {
+  if (action === '--buy' || action === '--quote') {
     const [tool, rawArgs = '{}'] = args.slice(1);
     let toolArgs;
     try { toolArgs = JSON.parse(rawArgs); } catch { toolArgs = null; }
     if (!tool || !/^[a-z0-9_]{1,96}$/.test(tool) || !toolArgs || typeof toolArgs !== 'object' || Array.isArray(toolArgs)) {
       process.stderr.write(USAGE); process.exitCode = 2; return;
     }
-    const payer = loadPayer();
-    if (!payer) { process.stderr.write('No payer wallet on this machine. Run: igneos-mcp --wallet-new\n'); process.exitCode = 1; return; }
+    const quoteOnly = action === '--quote';
+    // Explicit quote mode must work even with a funded or malformed payer key.
+    const payer = quoteOnly ? null : loadPayer();
+    if (!quoteOnly && !payer) { process.stderr.write('No payer wallet on this machine. Run: igneos-mcp --wallet-new\n'); process.exitCode = 1; return; }
     const handle = makeBridge(send, process.env, payer);
     const call = async (id, method, params) => JSON.parse(await handle(JSON.stringify({jsonrpc:'2.0', id, method, params})));
     const init = await call(1, 'initialize', {protocolVersion:'2025-11-25', capabilities:{}, clientInfo:{name:'igneos-mcp-cli', version}});
@@ -111,6 +115,15 @@ async function diagnostics() {
     await handle(JSON.stringify({jsonrpc:'2.0', method:'notifications/initialized'}));
     const reply = await call(2, 'tools/call', {name: tool, arguments: toolArgs});
     const result = reply.result ?? {};
+    if (quoteOnly) {
+      const quote = result.structuredContent;
+      const validQuote = !reply.error && result.isError === true && quote?.x402Version === 2 &&
+        Array.isArray(quote.accepts) && quote.accepts.length > 0;
+      console.log(JSON.stringify({ok: validQuote, paid: false, quote: validQuote ? quote : null,
+        error: validQuote ? null : (reply.error?.message ?? 'No valid x402 V2 quote returned')}, null, 2));
+      if (!validQuote) process.exitCode = 1;
+      return;
+    }
     console.log(JSON.stringify({ok: result.isError !== true && !reply.error, payment: result._meta?.['igneos/payment'] ?? null,
       receipt: result._meta?.['x402/payment-response'] ?? null,
       result: result.structuredContent ?? result.content ?? reply.error ?? null}, null, 2));
