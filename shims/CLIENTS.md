@@ -104,4 +104,4 @@ mcpServers:
 node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs --doctor
 ```
 
-`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything. `--check-wallet` shows the payer address, limits and USDC balance, and `--buy <tool> '<json arguments>'` makes one paid call and prints the receipt. With Deno: `deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write /absolute/path/igneos.systems/shims/jsr/cli.ts --doctor`.
+`--doctor` checks connectivity and reports the tool count and price range. It never buys anything. `--check-wallet` shows the payer address, limits and USDC balance, and `--buy <tool> '<json arguments>'` makes one paid call and prints the receipt. With Deno: `deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write /absolute/path/igneos.systems/shims/jsr/cli.ts --doctor`.
