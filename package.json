@@ -1,0 +1,27 @@
+{
+  "name": "igneos-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local MCP server for the Igneos Systems pay-per-call data tools; pays in USDC within limits you set",
+  "type": "module",
+  "bin": {
+    "igneos-mcp": "shims/npm/bin/igneos-mcp.mjs"
+  },
+  "files": [
+    "shims/npm/bin",
+    "shims/npm/lib",
+    "shims/npm/package.json",
+    "shims/npm/README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test shims/npm/test/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/requiredtruth/igneos.systems.git"
+  },
+  "homepage": "https://igneos.systems"
+}
