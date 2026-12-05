@@ -31,6 +31,18 @@ On success, expect **HTTP 200**, a `PAYMENT-RESPONSE` settlement header, and thi
 
 If the signed call times out, check the original settlement before authorizing another payment. If you need help, email [principal@igneos.systems](mailto:principal@igneos.systems) with the route, time and HTTP status; leave out wallet keys and payment signatures.
 
+## If a payment is refused for insufficient funds
+
+If the response explicitly says `insufficient_funds` and you have no settlement receipt, get a fresh unsigned quote. Check the **paying wallet’s** balance for the exact USDC asset on the network you chose from that quote. A USDC balance on another network, or in a different wallet, does not cover this call. Once the paying wallet has enough, confirm the previous attempt did not settle before authorizing one new call. If its status is uncertain, check it with support before retrying.
+
+For a no-argument example, try [U.S. Public Debt Change](skills/igneos-finance-us-public-debt-change/SKILL.md). This quote-only command does not sign or spend:
+
+```sh
+npx -y github:requiredtruth/igneos.systems --quote finance_us_public_debt_change '{}'
+```
+
+The unsigned endpoint returned **0.005 USDC** on Base, Polygon and Solana when checked on 2026-12-05. Use the current quote to confirm the price, network and asset before paying.
+
 ## Use the Igneos Node.js connector
 
 Before creating or funding a wallet, run `npx -y github:requiredtruth/igneos.systems --doctor` to check connectivity, tool count and price range. To see individual tools and prices, use `npx -y github:requiredtruth/igneos.systems --list-tools --refresh`. Neither command makes a purchase.
