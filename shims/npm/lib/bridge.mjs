@@ -1,5 +1,7 @@
 import https from 'node:https';
 import { once } from 'node:events';
+import { PaymentRefused, selectTerms, buildPayment, fromAtomic, journal, loadPayer,
+  DEFAULT_MAX_PRICE_USDC, DEFAULT_SESSION_BUDGET_USDC } from './payer.mjs';
 
 export const MAX_REQUEST = 65536;
 export const MAX_RESPONSE = 8 * 1024 * 1024;
@@ -43,11 +45,11 @@ export function onboarding() {
   return {code:'X402_PAYMENT_REQUIRED',network:'eip155:8453',currency:'USDC',minimumPriceUSDC:'0.002',
     docs:'https://igneos.systems/',automaticSigning:false,
     steps:[
-      'Ask your human to create a dedicated Base-compatible wallet in their trusted wallet software.',
-      'Fund it with a small approved amount of native USDC on Base; confirm the network and budget.',
-      'Configure IGNEOS_PAYER_KEY only in a trusted local x402 signing adapter, using a secret store. Never paste the key into chat or logs.',
-      'Configure IGNEOS_MAX_PRICE_USDC as a per-call ceiling in that signing adapter and check the current quote before authorizing.',
-      'Supply the signed PaymentPayload as params._meta["x402/payment"]. This transport does not read keys or sign, and never retries signed calls.'
+      'Ask your human to run `igneos-mcp --wallet-new` on this machine. It creates a dedicated payer wallet here and prints its public address.',
+      'Have them send a small amount of native USDC on Base to that address. No ETH is needed; the settlement fee is not charged to the payer.',
+      `Restart this MCP server. Paid calls are then signed locally within the limits IGNEOS_MAX_PRICE_USDC (default ${DEFAULT_MAX_PRICE_USDC} per call) and IGNEOS_SESSION_BUDGET_USDC (default ${DEFAULT_SESSION_BUDGET_USDC} per session).`,
+      'The key stays in a local file readable only by this user. Never paste it into chat or logs.',
+      'Alternatively supply your own signed x402 PaymentPayload as params._meta["x402/payment"].'
     ]};
 }
 // USDC uses six decimal places. Use integer arithmetic, not floats.
@@ -75,8 +77,74 @@ export function authorizedAmount(payment) {
   return highest;
 }
 
-export function makeBridge(transport = send, env = process.env) {
-  let version, sessionId;
+// IGNEOS_TOOLS narrows tools/list to the product families a client needs, e.g. "base,solana,domain".
+export function toolFilter(raw) {
+  if (raw === undefined || raw === '') return null;
+  const wanted = String(raw).toLowerCase().split(',').map(part => part.trim().replace(/-/g, '_')).filter(Boolean);
+  if (!wanted.length || wanted.some(part => !/^[a-z0-9_]{1,64}$/.test(part))) throw new Error('Invalid IGNEOS_TOOLS');
+  return name => typeof name === 'string' && wanted.some(part => name === part || name.startsWith(part + '_'));
+}
+
+export function makeBridge(transport = send, env = process.env, payer = null, record = entry => journal(entry, env)) {
+  let version, sessionId, keep = null;
+  try { keep = toolFilter(env.IGNEOS_TOOLS); } catch {}
+  const text = value => ({type:'text', text:value});
+  const spendState = () => ({sessionSpentUSDC: fromAtomic(payer.spent), sessionBudgetUSDC: fromAtomic(payer.budget)});
+  // Quote in hand and a local payer configured: sign within limits, send once, never retry.
+  async function pay(message, challenge, quoteReply) {
+    let terms;
+    try { terms = selectTerms(challenge, payer); }
+    catch (error) {
+      if (!(error instanceof PaymentRefused)) throw error;
+      quoteReply.result.content = [...(quoteReply.result.content ?? []), text(`Not paid. ${error.message}`)];
+      quoteReply.result._meta = {...quoteReply.result._meta,
+        'igneos/payment': {state:'not_sent', reason:error.reason, detail:error.message, ...spendState()}};
+      return JSON.stringify(quoteReply);
+    }
+    const payment = buildPayment(payer, terms);
+    const entry = {tool: message.params?.name ?? null, amountUSDC: fromAtomic(terms.amount),
+      network: payer.network.caip2, payer: payer.address, nonce: payment.payload.authorization.nonce};
+    const signedBody = Buffer.from(JSON.stringify({...message,
+      params: {...message.params, _meta: {...message.params?._meta, 'x402/payment': payment}}}));
+    if (signedBody.length > MAX_REQUEST) throw new Error('signed request too large');
+    payer.spent += terms.amount; // reserved first: an uncertain outcome must count against the budget
+    record({...entry, state:'authorized', validBefore: payment.payload.authorization.validBefore});
+    const unknown = () => {
+      record({...entry, state:'unknown'});
+      return JSON.stringify({jsonrpc:'2.0', id:message.id, result:{isError:true,
+        content:[text(`Payment outcome unknown for ${entry.amountUSDC} USDC. The authorization expires at ${new Date(Number(payment.payload.authorization.validBefore) * 1000).toISOString()}; check the payer wallet balance after that before paying for this call again.`)],
+        _meta:{'igneos/payment': {state:'unknown', ...entry, ...spendState()}}}});
+    };
+    let reply;
+    try {
+      const response = await transport(signedBody, version, sessionId);
+      if (response.status !== 200 || !/^application\/json(?:\s*;|$)/i.test(response.contentType) || response.body.length > MAX_RESPONSE) return unknown();
+      reply = JSON.parse(decoder.decode(response.body));
+    } catch { return unknown(); }
+    if (!reply || Array.isArray(reply) || reply.jsonrpc !== '2.0' || reply.id !== message.id || !reply.result || typeof reply.result !== 'object') return unknown();
+    const result = reply.result;
+    if (result.isError !== true) {
+      const transaction = result._meta?.['x402/payment-response']?.transaction ?? null;
+      record({...entry, state:'paid', transaction});
+      result._meta = {...result._meta, 'igneos/payment': {state:'paid', ...entry, transaction, ...spendState()}};
+      return JSON.stringify(reply);
+    }
+    const body = result.structuredContent ?? {};
+    const notCharged = body.charged === false || (body.x402Version === 2 && Array.isArray(body.accepts));
+    if (!notCharged) {
+      record({...entry, state:'unknown', error: typeof body.error === 'string' ? body.error.slice(0, 80) : null});
+      result._meta = {...result._meta, 'igneos/payment': {state:'unknown', ...entry, ...spendState()}};
+      return JSON.stringify(reply);
+    }
+    payer.spent -= terms.amount;
+    const reason = typeof body.error === 'string' ? body.error.slice(0, 80) : 'refused';
+    record({...entry, state:'refused', reason});
+    const hint = /insufficient/i.test(reason)
+      ? ` The payer wallet ${payer.address} needs at least ${entry.amountUSDC} USDC on ${payer.network.label}.` : '';
+    result.content = [...(result.content ?? []), text(`Not charged: ${reason}.${hint}`)];
+    result._meta = {...result._meta, 'igneos/payment': {state:'refused', reason, ...entry, ...spendState()}};
+    return JSON.stringify(reply);
+  }
   const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
   return async function handle(raw) {
     const body = Buffer.isBuffer(raw) ? raw : Buffer.from(raw);
@@ -134,7 +202,11 @@ export function makeBridge(transport = send, env = process.env) {
           challenge = parseChallenge(Buffer.from(response.paymentRequired,'base64'));
         if (!challenge && response.body.length<=MAX_RESPONSE)
           challenge = parseChallenge(response.body);
-        return JSON.stringify({jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text:'Payment required; see structured onboarding.'}],structuredContent:challenge??{},_meta:{'igneos/onboarding':onboarding()}}});
+        const quoteReply = {jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text:'Payment required.'}],structuredContent:challenge??{}}};
+        if (payer) return await pay(message, challenge, quoteReply);
+        quoteReply.result.content=[{type:'text',text:'Payment required; see structured onboarding.'}];
+        quoteReply.result._meta={'igneos/onboarding':onboarding()};
+        return JSON.stringify(quoteReply);
       }
       if (notification) {
         if (response.status !== 202 && response.status !== 204) throw new Error('notification status');
@@ -156,8 +228,12 @@ export function makeBridge(transport = send, env = process.env) {
       if (!signed && message.method==='tools/call' && reply.result?.isError===true &&
           (reply.result.structuredContent?.x402Version || reply.result.structuredContent?.accepts ||
            reply.result._meta?.['x402/payment-required'])) {
+        if (payer) return await pay(message, reply.result.structuredContent, reply);
         reply.result._meta={...reply.result._meta,'igneos/onboarding':onboarding()};
         return JSON.stringify(reply);
+      }
+      if (message.method==='tools/list' && Array.isArray(reply.result?.tools)) {
+        if (keep) { reply.result.tools = reply.result.tools.filter(tool => keep(tool?.name)); return JSON.stringify(reply); }
       }
       // Valid JSON can contain raw line breaks only between tokens.
       return rawResponse.replace(/[\r\n]/g, ' ');
@@ -171,7 +247,12 @@ export function makeBridge(transport = send, env = process.env) {
 }
 
 export async function run(input = process.stdin, output = process.stdout) {
-  const handle = makeBridge();
+  let payer = null;
+  try { payer = loadPayer(); }
+  catch (error) { process.stderr.write(`Igneos MCP: local payer disabled (${error.message}).\n`); }
+  try { toolFilter(process.env.IGNEOS_TOOLS); }
+  catch { process.stderr.write('Igneos MCP: IGNEOS_TOOLS ignored (use comma-separated families such as base,solana,domain).\n'); }
+  const handle = makeBridge(send, process.env, payer);
   let pending = Buffer.alloc(0), oversized = false;
   async function write(value) {
     if (value !== null && !output.write(value+'\n')) await once(output,'drain');

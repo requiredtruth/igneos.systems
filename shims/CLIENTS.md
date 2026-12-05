@@ -2,7 +2,7 @@
 
 Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`. Clients that support remote HTTP MCP servers can connect to that URL directly. Clients that only run local stdio servers can use the Node.js, Python or Deno transport in this folder. For additional source-built local clients, see the [Go transport](go/README.md) and [Rust transport](rust/README.md).
 
-Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, the client must sign an x402 payment and place it in `params._meta["x402/payment"]`. None of the clients below sign x402 payments by default. If a call is made without a payment, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
+Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, an x402 payment must be signed and placed in `params._meta["x402/payment"]`. None of the clients below sign x402 payments themselves, so the Node.js transport can do it for them: run `--wallet-new` once, fund the printed address with a little native USDC on Base, and calls are then signed on your machine inside a per-call ceiling and a session budget ([how paying works](npm/README.md#how-paying-works)). The Python, Deno, Go and Rust transports do not sign; they forward a payment your own client supplies. If a call is made without a payment and no payer wallet is set up, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
 
 ## Verified behaviour (2026-12-03)
 
@@ -19,6 +19,16 @@ Each tool call costs a fixed amount of USDC, paid through x402. Prices start at 
 The tool count is the size of the catalog when each transport was checked; the live service is the reference. Browse the [machine-readable paid product index](../agent-skills-index.json) for tool names and prices.
 
 The Rust transport ([rust/](rust)) passed the same live checks on 2026-12-03: `initialize` (2025-06-18), `tools/list` with 127 tools, an unsigned `tools/call` returning the exact 0.002 USDC quote with onboarding, and `--doctor`, `--list-tools`, `--check-wallet`. Signed calls are covered by offline fixture tests only.
+
+### Local payer in the Node.js transport (2026-12-05)
+
+| Check | Result |
+|---|---|
+| Signatures equal those of an independent implementation whose payments settle on Base and Polygon | Pass (fixed vectors, offline) |
+| Quote refused before signing when it is not an Igneos resource, not native USDC, over the per-call ceiling or over the session budget | Pass (offline) |
+| Signed call sent once and never repeated; an uncertain outcome stays counted against the budget | Pass (offline) |
+| Live service verdict on a payment signed from an empty wallet | Refused for `insufficient_funds`; the same payment with one signature byte changed is refused for an invalid signature |
+| Funded call settled end to end | Not recorded yet |
 
 We ran these checks with a headless stdio harness. We have not tested them through each desktop app's interface. Payment support depends on the client or on an x402 signing adapter that you add. We do not claim payment support for any client until a signed call through that client has been verified.
 
@@ -43,11 +53,14 @@ Replace `/absolute/path` with the location of your clone. These blocks use the s
   "mcpServers": {
     "igneos": {
       "command": "node",
-      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"]
+      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"],
+      "env": { "IGNEOS_MAX_PRICE_USDC": "0.05", "IGNEOS_SESSION_BUDGET_USDC": "0.50" }
     }
   }
 }
 ```
+
+The `env` block is optional and shows the default spending limits. Claude Code: `claude mcp add igneos -- node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs`.
 
 Python alternative: `"command": "python3", "args": ["-m", "igneos_mcp"]` with `"env": {"PYTHONPATH": "/absolute/path/igneos.systems/shims/python/src"}`.
 
@@ -88,4 +101,4 @@ mcpServers:
 node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs --doctor
 ```
 
-`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything. With Deno: `deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write /absolute/path/igneos.systems/shims/jsr/cli.ts --doctor`.
+`--doctor` connects, lists every tool and reports the tool count and price range. It never buys anything. `--check-wallet` shows the payer address, limits and USDC balance, and `--buy <tool> '<json arguments>'` makes one paid call and prints the receipt. With Deno: `deno run --allow-net=igneos.systems --allow-env --allow-read --allow-write /absolute/path/igneos.systems/shims/jsr/cli.ts --doctor`.

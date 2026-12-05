@@ -1,10 +1,10 @@
 # Igneos MCP client shims
 
-Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.systems). The remote service remains at https://igneos.systems/mcp.php. Discovery uses MCP initialize and tools/list; actual tool execution requires x402 USDC payment. A payment-capable client supplies the x402 PaymentPayload in `params._meta["x402/payment"]` and receives the receipt in `result._meta["x402/payment-response"]`. An unsigned call returns the payment challenge. The local transport does not sign payments.
+Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.systems). The remote service remains at https://igneos.systems/mcp.php. Discovery uses MCP initialize and tools/list; actual tool execution requires x402 USDC payment. A payment-capable client supplies the x402 PaymentPayload in `params._meta["x402/payment"]` and receives the receipt in `result._meta["x402/payment-response"]`. An unsigned call returns the payment challenge. The Node.js transport can also sign payments itself from a dedicated wallet on your machine, inside a per-call ceiling and a session budget: see [npm/README.md](npm/README.md). The other transports do not sign.
 
 ## Source builds
 
-- Node.js 22+: `cd shims/npm && npm test && node bin/igneos-mcp.mjs`
+- Node.js 22+: `cd shims/npm && npm test && node bin/igneos-mcp.mjs` (`--wallet-new`, `--check-wallet` and `--buy` set up and try local payment)
 - Rust 1.74+: `cd shims/rust && cargo test && cargo build --release && ./target/release/igneos-mcp --doctor`
 - Python 3.10+: `cd shims/python && PYTHONPATH=src python -m unittest discover -s tests && PYTHONPATH=src python -m igneos_mcp`
 - Deno 2: `cd shims/jsr && deno test --allow-read --allow-write --allow-env && deno run --allow-net=igneos.systems --allow-env cli.ts`

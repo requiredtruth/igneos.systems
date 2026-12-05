@@ -20,7 +20,7 @@ Each API execution is paid in USDC via x402. Use the current payment-required re
 
 ## MCP client setup
 
-Connect a remote Streamable HTTP MCP client to `https://igneos.systems/mcp.php`, or follow the [client setup instructions](shims/CLIENTS.md) and [local stdio shim guide](shims/README.md). Discovery (`initialize` and `tools/list`) is available without payment; tool execution requires x402 payment in USDC. Use a payment-capable client and the returned payment requirements to authorize each paid call.
+Connect a remote Streamable HTTP MCP client to `https://igneos.systems/mcp.php`, or follow the [client setup instructions](shims/CLIENTS.md) and [local stdio shim guide](shims/README.md). Discovery (`initialize` and `tools/list`) is available without payment; tool execution requires x402 payment in USDC. The [Node.js transport](shims/npm/README.md) pays for calls from a dedicated wallet on your machine, inside spending limits you set; with any other client, use the returned payment requirements to authorize each paid call.
 
 See the [MCP client package status](SHIMS.md) for source builds and registry release availability.
 

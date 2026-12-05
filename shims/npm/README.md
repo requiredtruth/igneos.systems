@@ -1,39 +1,87 @@
 # Igneos MCP (Node.js)
 
-Local stdio transport for the paid Igneos Systems MCP catalog. Node.js 22 or newer. From source: `node bin/igneos-mcp.mjs`. The remote server is https://igneos.systems/mcp.php. Discovery is available; tool calls use x402 USDC and require a payment-capable client. See https://igneos.systems for product prices and usage.
+Local stdio MCP server for the paid [Igneos Systems](https://igneos.systems) catalog: market data, blockchain analytics, wallet risk, domain intelligence and utility tools, each priced per call in USDC (from $0.002). It forwards to the fixed remote service at `https://igneos.systems/mcp.php` and can pay for calls from a dedicated wallet on your machine, inside limits you set. Node.js 22 or newer, no dependencies.
 
-Package name/version is a release candidate; registry availability is not yet verified.
+The package is not on the npm registry yet; run it from a clone. See [package release status](../../SHIMS.md).
 
-See [package release status](../../SHIMS.md) for current availability.
-
-## Local diagnostic commands
-
-From the npm shim directory (registry publication is still pending):
+## Set up
 
 ```sh
-node bin/igneos-mcp.mjs --doctor
-node bin/igneos-mcp.mjs --list-tools --refresh
-node bin/igneos-mcp.mjs --check-wallet
-node bin/igneos-mcp.mjs --help
+git clone https://github.com/requiredtruth/igneos.systems
+cd igneos.systems/shims/npm
+node bin/igneos-mcp.mjs --doctor          # connects, lists every tool and price; never buys
+node bin/igneos-mcp.mjs --wallet-new      # creates a dedicated payer wallet here and prints its address
 ```
 
-Doctor initializes MCP, follows every tool page and reports the tool count, price range and latency without purchasing anything. List-tools caches only public discovery data locally for five minutes; refresh bypasses it. Check-wallet reports configuration presence, never prints credentials or claims a verified balance. The transport supports JSON responses, session headers, bounded messages and discovery-only retries; no SSE stream support or automatic signing. Signed calls are never retried. Set `IGNEOS_MAX_PRICE_USDC` in the transport environment to enforce a decimal per-call ceiling against the amounts declared in a v2 payment payload; malformed or unreadable amounts are refused before any request. This is a local preflight, not cryptographic verification of the payment. Paid notifications without a JSON-RPC ID are not forwarded. An expired session requires reinitialization.
+Send a small amount of native USDC on Base to the printed address (one dollar covers up to 500 calls at the lowest price). No ETH is needed: payments are signed authorizations and the service pays the network fee. Then:
 
-## Configure your agent
+```sh
+node bin/igneos-mcp.mjs --check-wallet    # address, limits and USDC balance; never buys
+node bin/igneos-mcp.mjs --buy crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
+```
 
-See [../CLIENTS.md](../CLIENTS.md) for Claude Desktop, Cursor, Windsurf, Cline, Roo Code, Continue and Zed configuration and the verified compatibility matrix.
+`--buy` makes one paid call (0.002 USDC for this tool) and prints the payment, the settlement receipt and the result.
 
-Claude Desktop, Cursor, Windsurf and Cline accept a local stdio server configuration of this form (choose the appropriate MCP settings file for your client). Use an absolute path to your local clone:
+## Add it to your agent
+
+Claude Desktop, Cursor, Windsurf, Cline and Roo Code accept this block in their MCP settings file. Use the absolute path of your clone:
 
 ```json
 {
   "mcpServers": {
     "igneos": {
       "command": "node",
-      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"]
+      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"],
+      "env": { "IGNEOS_MAX_PRICE_USDC": "0.05", "IGNEOS_SESSION_BUDGET_USDC": "0.50" }
     }
   }
 }
 ```
 
-For payment, use a trusted local x402 signer adapter: create a dedicated Base wallet, fund native USDC within an approved budget, store IGNEOS_PAYER_KEY privately in the signer environment, and configure IGNEOS_MAX_PRICE_USDC there. The transport itself does not read the key to sign or spend. A paid call must provide the signed PaymentPayload in params._meta["x402/payment"]. The server's exact quote, network and recipient are authoritative; see https://igneos.systems/. If an unsigned call returns a payment challenge, the bridge retains the challenge and attaches structured onboarding in result._meta["igneos/onboarding"]. Never send wallet keys to the server or assistant.
+Claude Code: `claude mcp add igneos -- node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs`. Continue and Zed formats are in [../CLIENTS.md](../CLIENTS.md).
+
+## How paying works
+
+1. Your agent calls a tool. The service answers with an exact quote: price, network and recipient.
+2. If a payer wallet exists on this machine, the server checks the quote against your limits, signs a USDC authorization for exactly that amount and recipient (valid for about a minute) and sends the call once more with it attached.
+3. The result comes back with the settlement receipt in `result._meta["x402/payment-response"]` and a summary in `result._meta["igneos/payment"]`: amount, network, transaction and what the session has spent so far.
+
+The server refuses to sign unless the quote is for an `https://igneos.systems/` product, in native USDC on your chosen network, at or under your per-call ceiling and inside your session budget. A refusal returns the quote unchanged with the reason; nothing is sent.
+
+A signed call is never repeated. If the connection drops after the payment was sent, the result is reported as `unknown`, the amount stays counted against the session budget, and the entry in `payments.jsonl` holds the nonce to reconcile with support.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `IGNEOS_MAX_PRICE_USDC` | `0.05` | Highest price the server will pay for one call |
+| `IGNEOS_SESSION_BUDGET_USDC` | `0.50` | Total the server may spend per run; restart to reset |
+| `IGNEOS_NETWORK` | `base` | `base` or `polygon` (native USDC on either) |
+| `IGNEOS_TOOLS` | all | List only some families, for example `base,solana,domain` |
+| `IGNEOS_AUTOPAY` | on when a wallet exists | `off` returns quotes only and never signs |
+| `IGNEOS_PAYER_KEY_FILE` | `~/.config/igneos-mcp/payer.key` | Where the payer key is read from |
+| `IGNEOS_CONFIG_DIR` | `~/.config/igneos-mcp` | Holds the key file and the `payments.jsonl` record |
+
+## Your key
+
+`--wallet-new` writes the key to a file only your user can read. It is used to sign on this machine and is never sent to Igneos, to the agent or anywhere else; it never appears in tool results, logs or the payment record. Use a dedicated wallet holding only what you are willing to spend, not a wallet you use for anything else. Back up the key file if the balance matters to you: nobody can recover it for you.
+
+Without a payer wallet nothing changes for clients that sign themselves: the server returns quotes, and forwards a payment your own client places in `params._meta["x402/payment"]`, subject to `IGNEOS_MAX_PRICE_USDC` if you set it.
+
+## Verification status
+
+Checked on 2026-12-05 against the live service:
+
+- Signatures match an independent implementation whose payments settle on Base and Polygon mainnet (fixed vectors in `test/signer.test.mjs`).
+- A payment signed by this server from an empty wallet is refused by the live service for `insufficient_funds`; the same payment with one signature byte changed is refused for an invalid signature. The signature is therefore accepted and only the balance was missing.
+- A funded call settled end to end through this server has not been recorded yet. Until it is, treat your first `--buy` as the test and start with a small balance.
+
+## Other commands
+
+```sh
+node bin/igneos-mcp.mjs --list-tools --refresh   # every tool with its price
+node bin/igneos-mcp.mjs --help
+npm test                                         # offline tests, no network
+```
+
+Discovery data is cached locally for five minutes. The transport supports JSON responses, session headers and bounded messages; it has no SSE stream support. Paid notifications without a JSON-RPC ID are not forwarded. An expired session requires reinitialization.
+
+Support: principal@igneos.systems. Leave wallet keys and payment signatures out of any message.

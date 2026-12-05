@@ -25,4 +25,16 @@ If the signed call times out, check the original settlement before authorizing a
 
 ## Use MCP instead
 
-Connect to `https://igneos.systems/mcp.php`. Listing tools is free. Call `crypto_hash_hmac` with `{"input":"hello","algorithms":"sha256,keccak256"}` to get the quote. For execution, use a payment-capable MCP client that supports Igneos's x402 metadata; the local transports don't sign for you. See the [client setup and payment guidance](shims/CLIENTS.md) and [product schema](https://igneos.systems/openapi.json).
+Connect to `https://igneos.systems/mcp.php`. Listing tools is free. Call `crypto_hash_hmac` with `{"input":"hello","algorithms":"sha256,keccak256"}` to get the quote.
+
+To pay from your own machine without writing any signing code, use the Node.js transport in this repository (Node.js 22 or newer, no dependencies):
+
+```sh
+git clone https://github.com/requiredtruth/igneos.systems
+cd igneos.systems/shims/npm
+node bin/igneos-mcp.mjs --wallet-new     # dedicated payer wallet; prints its address
+# send a little native USDC on Base to that address, then:
+node bin/igneos-mcp.mjs --buy crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
+```
+
+It signs one authorization for the quoted 0.002 USDC, sends the call once and prints the receipt and the digest above. The same program is the MCP server you add to Claude Desktop, Claude Code, Cursor and other clients; it pays inside a per-call ceiling and a session budget. See [how paying works](shims/npm/README.md#how-paying-works), the [client setup guide](shims/CLIENTS.md) and the [product schema](https://igneos.systems/openapi.json). The Python, Deno, Go and Rust transports forward a payment your own client signs.
