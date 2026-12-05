@@ -56,8 +56,14 @@ async function writeCache(data) {
 }
 
 async function diagnostics() {
-  const action = args.find(a => ACTIONS.includes(a));
-  if (!action || (action !== '--buy' && args.some(a => ![...ACTIONS, '--refresh'].includes(a)))) {
+  const action = args[0];
+  // Fail closed on mixed actions or extra arguments before opening a wallet or a connection.
+  const valid = ACTIONS.includes(action) && (action === '--buy'
+    ? (args.length === 2 || args.length === 3)
+    : action === '--list-tools'
+      ? (args.length === 1 || (args.length === 2 && args[1] === '--refresh'))
+      : args.length === 1);
+  if (!valid) {
     process.stderr.write(USAGE); process.exitCode = 2; return;
   }
   if (action === '--help') { process.stdout.write(USAGE); return; }
@@ -90,7 +96,7 @@ async function diagnostics() {
     return;
   }
   if (action === '--buy') {
-    const [tool, rawArgs = '{}'] = args.filter(a => a !== '--buy');
+    const [tool, rawArgs = '{}'] = args.slice(1);
     let toolArgs;
     try { toolArgs = JSON.parse(rawArgs); } catch { toolArgs = null; }
     if (!tool || !/^[a-z0-9_]{1,96}$/.test(tool) || !toolArgs || typeof toolArgs !== 'object' || Array.isArray(toolArgs)) {
