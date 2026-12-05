@@ -1279,6 +1279,206 @@
       "mcp_tool": "finance_treasury_average_interest_rate",
       "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-average-interest-rate/SKILL.md",
       "sha256": "920d5d31c87f23992fde240c5712cde5af485eb4b9e6999a9c9a991d2fb93057"
+    },
+    {
+      "name": "igneos-finance-treasury-auction-result",
+      "description": "Treasury auction result: Returns the latest completed US Treasury auction for a bill, note or bond term, with the high rate, bid-to-cover ratio, CUSIP, and auction, issue and maturity dates. Send a term such as 13-Week, 2-Year or 10-Year. Use it for bond desks, rate research and market reports. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-finance-treasury-auction-result/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/treasury-auction-result.php",
+      "mcp_tool": "finance_treasury_auction_result",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-treasury-auction-result/SKILL.md",
+      "sha256": "2fc8c0e65d6ecf70040a1908549717cd1a8f13feeb0030628e80efa4e8dd41d6"
+    },
+    {
+      "name": "igneos-travel-airport-terminal-forecast",
+      "description": "Airport terminal forecast (TAF): Returns the current official TAF forecast for an airport, with its valid-from and valid-to times and the raw forecast text. Send a four-letter ICAO station code such as KDTW. Use it for flight planning, travel delay checks and pilot briefings. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-terminal-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-terminal-forecast.php",
+      "mcp_tool": "travel_airport_terminal_forecast",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-terminal-forecast/SKILL.md",
+      "sha256": "2b53c6e06d7406a0ac6c2e6592fdacffe37780bd25bf32f6ecc78a7346e47aed"
+    },
+    {
+      "name": "igneos-travel-airport-flight-category",
+      "description": "Airport flight category: Returns the current FAA flight category (VFR, MVFR, IFR or LIFR) for an airport, with ceiling in feet and visibility in miles, worked out from its latest official METAR. Send a four-letter ICAO station code such as KDTW. Use it for go/no-go checks, flight planning and delay alerts. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-flight-category/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-flight-category.php",
+      "mcp_tool": "travel_airport_flight_category",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-flight-category/SKILL.md",
+      "sha256": "0c5c34f2950273cf51386a8af16e90e11b890b6e25b63f1cc44141ec2edf6168"
+    },
+    {
+      "name": "igneos-travel-airport-runway-wind",
+      "description": "Live runway wind: Returns the current headwind, crosswind and gust crosswind in knots for an airport runway, from the airport's latest official METAR. Send a four-letter ICAO code and a runway such as 22L; the runway heading is the runway number times ten degrees. Use it for takeoff and landing checks and pilot briefings. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-runway-wind/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-runway-wind.php",
+      "mcp_tool": "travel_airport_runway_wind",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-runway-wind/SKILL.md",
+      "sha256": "64c4be618eb3c04fe41f4c68f8d4ee46563ba2857c15734295bf25257d019cf6"
+    },
+    {
+      "name": "igneos-travel-airport-forecast-flight-category",
+      "description": "Airport forecast flight category: Returns the FAA flight category (VFR, MVFR, IFR or LIFR) for each change period in an airport's current official TAF, with ceiling, visibility and the worst category still ahead. Temporary and probability groups are not included. Send a four-letter ICAO code such as KDTW. Use it for arrival planning and delay risk checks. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-forecast-flight-category/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-forecast-flight-category.php",
+      "mcp_tool": "travel_airport_forecast_flight_category",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-forecast-flight-category/SKILL.md",
+      "sha256": "d239ccd097b702dbd05a4c1fd7b070ca327aeacb0d15a6291b9001dedaa4ca8f"
+    },
+    {
+      "name": "igneos-travel-airport-weather-hazards",
+      "description": "Airport weather hazards: Returns current weather at an airport in plain words, such as light rain and mist, with flags for thunderstorm, freezing precipitation, snow, hail, fog, low visibility, low ceiling and strong gusts, from its latest official METAR. Send a four-letter ICAO code such as KDTW. Use it for delay alerts and travel risk checks. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-weather-hazards/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-weather-hazards.php",
+      "mcp_tool": "travel_airport_weather_hazards",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-weather-hazards/SKILL.md",
+      "sha256": "3a84ea8b14627ca0cb8b2d858725174ccd7af2c8365ed8cbd98c010bdeaf8d8f"
+    },
+    {
+      "name": "igneos-travel-airport-surface-conditions",
+      "description": "Airport surface conditions: Returns the current temperature and dew point in Celsius and Fahrenheit, relative humidity, altimeter pressure in inHg and hPa, and a fog risk rating for an airport, from its latest official METAR. Send a four-letter ICAO code such as KDTW. Use it for flight planning, travel apps and weather checks. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-travel-airport-surface-conditions/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/travel/airport-surface-conditions.php",
+      "mcp_tool": "travel_airport_surface_conditions",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-travel-airport-surface-conditions/SKILL.md",
+      "sha256": "8030e2c4d41a867f9a7392145c7435b198b0e9f5cb8d183ee56e1e0ad87479ff"
+    },
+    {
+      "name": "igneos-agent-payment-self-test",
+      "description": "Payment self-test for agent wallets: Make one small paid call to confirm your pay-per-call client works end to end. Returns your echo text, the server time and the price paid, and the response header carries the settlement transaction. Use it to check a new wallet, a new SDK setup or a spending policy before real work. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-agent-payment-self-test/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/agent/payment-self-test.php",
+      "mcp_tool": "agent_payment_self_test",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-agent-payment-self-test/SKILL.md",
+      "sha256": "8cf7a549059674fee246bec8372c5595f4b6af65af15f40a8e4507b38ee1e965"
+    },
+    {
+      "name": "igneos-crypto-price",
+      "description": "Crypto price by symbol: Send a ticker such as BTC, ETH, SOL, XRP, DOGE or LINK and get the current USD price with its last update time and age in seconds. Prices come from Chainlink price feeds read on Ethereum, the same source DeFi protocols settle on. Use it for portfolio values, alerts, trading bots and price checks. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-crypto-price/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/crypto/price.php",
+      "mcp_tool": "crypto_price",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-crypto-price/SKILL.md",
+      "sha256": "d2adbe249e5890db5fab77c7fa6fffb8cab3fd7a8140b23429d7ae185a710734"
+    },
+    {
+      "name": "igneos-finance-currency-convert",
+      "description": "Currency converter: Send an amount with a from and to currency, such as 100 USD to EUR, and get the converted amount, the rate used and its date. Covers 31 currencies using the ECB euro reference rates, which the ECB publishes free of charge at www.ecb.europa.eu. For information, not for transactions. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-finance-currency-convert/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/currency-convert.php",
+      "mcp_tool": "finance_currency_convert",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-currency-convert/SKILL.md",
+      "sha256": "afdf186c8175484a270d9650b42672ac13891a33991af6821248eb63606cf9c5"
+    },
+    {
+      "name": "igneos-finance-exchange-rates",
+      "description": "Currency exchange rates: Send a base currency such as USD, EUR, GBP or JPY and get the latest daily rates for 30 other currencies with the rate date. Built on the ECB euro reference rates, which the ECB publishes free of charge at www.ecb.europa.eu. Use it for invoices, pricing, travel budgets and reports. For information, not for transactions. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-finance-exchange-rates/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/exchange-rates.php",
+      "mcp_tool": "finance_exchange_rates",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-exchange-rates/SKILL.md",
+      "sha256": "778a742a49cefbac33a2776a1aff53fe0be58135256c57ccfd5e7669ff149c79"
+    },
+    {
+      "name": "igneos-weather-city-forecast",
+      "description": "Weather forecast by city: Send a city name such as Paris, Tokyo or Portland, OR and get current temperature in C and F, conditions, wind, humidity and pressure, the next six hours and a three-day outlook. Covers 34,000 cities worldwide with data from MET Norway. Add a two-letter country code to pick between cities that share a name. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-weather-city-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/city-forecast.php",
+      "mcp_tool": "weather_city_forecast",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-city-forecast/SKILL.md",
+      "sha256": "d69395ea0dc485a7f6d6922e155ae347f69ad71d5ab5440fe616550d37f9dfde"
+    },
+    {
+      "name": "igneos-x402-category-demand",
+      "description": "Paid API category demand report: Pick a category (AI, Data, Finance, Blockchain, Verification, Content, Compute, Other or all) and get seller count, sellers with paying buyers, 30-day payments and volume, how concentrated the spend is, and the leaders by buyers and by volume. Use it for market research and product planning. Costs 0.01 USDC per call via x402.",
+      "path": "skills/igneos-x402-category-demand/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/x402/category-demand.php",
+      "mcp_tool": "x402_category_demand",
+      "price_usdc": "0.01",
+      "website_skill": "https://igneos.systems/skills/igneos-x402-category-demand/SKILL.md",
+      "sha256": "786fcb4c5b14791aa512a0b6d712b271030bc8b63daca5b1e0a975a0ed3ae57b"
+    },
+    {
+      "name": "igneos-x402-market-report",
+      "description": "Agent payments market report: One call returns the whole pay-per-call API market, with total sellers, paying buyers and 30-day volume, how concentrated the spend is, a table by category, the top ten services by volume and the ten with the broadest buyer base. Use it for research, investor updates and product decisions. Costs 0.05 USDC per call via x402.",
+      "path": "skills/igneos-x402-market-report/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/x402/market-report.php",
+      "mcp_tool": "x402_market_report",
+      "price_usdc": "0.05",
+      "website_skill": "https://igneos.systems/skills/igneos-x402-market-report/SKILL.md",
+      "sha256": "67cfb0707bd2294889149c8d4fca154780dbea90d1e37e105cbc39add59577d9"
+    },
+    {
+      "name": "igneos-x402-new-listings",
+      "description": "New paid API listings: See the pay-per-call API services listed in the last 1 to 30 days, how many already have paying buyers, a breakdown by category and the newcomers with the most buyers. Use it to track new competitors, spot rising products early and find fresh APIs for your agent to use. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-x402-new-listings/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/x402/new-listings.php",
+      "mcp_tool": "x402_new_listings",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-x402-new-listings/SKILL.md",
+      "sha256": "1ceefd65a19b5f7d4422c1df6d2b16d9c47691dd48d65036a334d2d863faa23a"
+    },
+    {
+      "name": "igneos-x402-service-search",
+      "description": "Paid API search with demand data: Search 1,500 pay-per-call API services by keyword. Returns how many sellers match, how many have paying buyers, 30-day payments and volume, and the top matches with price, endpoints and buyer counts. Use it to find an API your agent can pay for, or to check demand before building one. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-x402-service-search/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/x402/service-search.php",
+      "mcp_tool": "x402_service_search",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-x402-service-search/SKILL.md",
+      "sha256": "4231e2829e7d5fd149b6650f4c6b4247d132c418f211a70f6c0c18613fe14f16"
+    },
+    {
+      "name": "igneos-ethereum-balance",
+      "description": "Ethereum balance: Returns the native ETH balance of any Ethereum mainnet address at the latest block, in wei and ETH, with the block number and the checksummed address. Send a 0x address. Use it for wallet checks, payment confirmation and portfolio tools. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-ethereum-balance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/ethereum/balance.php",
+      "mcp_tool": "ethereum_balance",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-ethereum-balance/SKILL.md",
+      "sha256": "59049e232d1274ff9a4991426fe6e10f638c626727a583cba9aded2de84c0d31"
+    },
+    {
+      "name": "igneos-ethereum-transaction",
+      "description": "Ethereum transaction lookup: Returns a recent Ethereum mainnet transaction by hash (about the last year) with its status (success, failed or pending), sender, recipient, ETH value, block, confirmations, gas used and fee. Send a 0x transaction hash. Use it for payment confirmation, wallet tools and support bots. Costs 0.002 USDC per call via x402.",
+      "path": "skills/igneos-ethereum-transaction/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/ethereum/transaction.php",
+      "mcp_tool": "ethereum_transaction",
+      "price_usdc": "0.002",
+      "website_skill": "https://igneos.systems/skills/igneos-ethereum-transaction/SKILL.md",
+      "sha256": "480c4e8e285bbb35d5f45d95720a720669a042446dcd28b586993f8137c1a699"
+    },
+    {
+      "name": "igneos-dns-lookup",
+      "description": "DNS lookup: Returns the A, AAAA, CNAME, MX, NS, TXT, CAA or SOA records of any domain name with their TTLs, plus NOERROR or NXDOMAIN status, from public DNS resolvers. Send a domain and a record type. Use it for email setup checks, domain verification and uptime tools. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-dns-lookup/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/dns/lookup.php",
+      "mcp_tool": "dns_lookup",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-dns-lookup/SKILL.md",
+      "sha256": "4826be93273107a2d88a9c5017573539a1f2b14eb9138163856a28b0d647bcc4"
+    },
+    {
+      "name": "igneos-domain-whois",
+      "description": "Domain WHOIS lookup: Returns whether a domain is registered, its registrar and IANA ID, creation, expiry and last-update dates, age in days, days to expiry, status codes, name servers, DNSSEC and the registrar's abuse email, straight from the registry's RDAP service. Send a domain name. Use it for domain research, brand protection and expiry alerts. Costs 0.005 USDC per call via x402.",
+      "path": "skills/igneos-domain-whois/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/domain/whois.php",
+      "mcp_tool": "domain_whois",
+      "price_usdc": "0.005",
+      "website_skill": "https://igneos.systems/skills/igneos-domain-whois/SKILL.md",
+      "sha256": "3699f2a9db92ac131d6378be2ac57dd3c1172a9a6cfd9c08b600bc8ac5bcd787"
     }
   ],
   "category_skills": [

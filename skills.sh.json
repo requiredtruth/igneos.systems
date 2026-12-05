@@ -70,7 +70,9 @@
         "igneos-evm-token-transfer-window",
         "igneos-evm-wallet-transfer-window",
         "igneos-evm-wallet-exposure-bundle",
-        "igneos-solana-network-performance"
+        "igneos-solana-network-performance",
+        "igneos-ethereum-balance",
+        "igneos-ethereum-transaction"
       ]
     },
     {
@@ -81,7 +83,8 @@
         "igneos-market-stablecoin-peg",
         "igneos-market-oracle-price-change",
         "igneos-market-treasury-valuation",
-        "igneos-market-reference-market-bundle"
+        "igneos-market-reference-market-bundle",
+        "igneos-crypto-price"
       ]
     },
     {
@@ -89,7 +92,9 @@
       "description": "Domain and email security posture.",
       "skills": [
         "igneos-domain-security-audit",
-        "igneos-domain-batch-risk"
+        "igneos-domain-batch-risk",
+        "igneos-dns-lookup",
+        "igneos-domain-whois"
       ]
     },
     {
@@ -117,7 +122,8 @@
         "igneos-validate-sql-regex-lint",
         "igneos-developer-availability-budget",
         "igneos-infra-cidr-overlap-check",
-        "igneos-infra-http-retry-policy"
+        "igneos-infra-http-retry-policy",
+        "igneos-agent-payment-self-test"
       ]
     },
     {
@@ -193,7 +199,17 @@
         "igneos-weather-point-hourly-forecast",
         "igneos-finance-treasury-exchange-rate",
         "igneos-finance-treasury-cash-balance",
-        "igneos-finance-treasury-average-interest-rate"
+        "igneos-finance-treasury-average-interest-rate",
+        "igneos-finance-treasury-auction-result",
+        "igneos-travel-airport-terminal-forecast",
+        "igneos-travel-airport-flight-category",
+        "igneos-travel-airport-runway-wind",
+        "igneos-travel-airport-forecast-flight-category",
+        "igneos-travel-airport-weather-hazards",
+        "igneos-travel-airport-surface-conditions",
+        "igneos-finance-currency-convert",
+        "igneos-finance-exchange-rates",
+        "igneos-weather-city-forecast"
       ]
     },
     {
@@ -210,6 +226,16 @@
         "igneos-agent-workflow-critical-path",
         "igneos-security-permission-scope-diff",
         "igneos-security-prompt-injection-heuristic"
+      ]
+    },
+    {
+      "title": "x402 marketplace intelligence",
+      "description": "Paid marketplace discovery and demand analytics.",
+      "skills": [
+        "igneos-x402-category-demand",
+        "igneos-x402-market-report",
+        "igneos-x402-new-listings",
+        "igneos-x402-service-search"
       ]
     }
   ]
