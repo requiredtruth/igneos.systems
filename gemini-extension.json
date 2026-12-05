@@ -1,0 +1,18 @@
+{
+  "name": "igneos-systems",
+  "version": "0.3.0",
+  "description": "Igneos paid x402 data tools for agents; quote-only by default, USDC payment required for execution.",
+  "mcpServers": {
+    "igneos": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}shims${/}npm${/}bin${/}igneos-mcp.mjs"
+      ],
+      "cwd": "${extensionPath}",
+      "env": {
+        "IGNEOS_AUTOPAY": "off"
+      }
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
