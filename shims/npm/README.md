@@ -7,7 +7,7 @@ The package is not on the npm registry yet; `npx` runs it straight from this Git
 ## Set up
 
 ```sh
-npx -y github:requiredtruth/igneos.systems --doctor       # connects, lists every tool and price; never buys
+npx -y github:requiredtruth/igneos.systems --doctor       # checks connectivity and reports tool count and price range; never buys
 npx -y github:requiredtruth/igneos.systems --quote crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}' # live quote only; never signs
 npx -y github:requiredtruth/igneos.systems --wallet-new   # creates a dedicated payer wallet here and prints its address
 ```
