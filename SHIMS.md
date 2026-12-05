@@ -1,6 +1,6 @@
 # Igneos Systems — MCP client packages
 
-Public source repository for local client integrations with the [paid Igneos Systems product catalog](https://igneos.systems). The fixed remote MCP service is https://igneos.systems/mcp.php.
+Public source repository for local client integrations with the [paid Igneos Systems product catalog](https://igneos.systems). The fixed remote MCP service is https://igneos.systems/mcp.php. Browse the [machine-readable paid product index](agent-skills-index.json) for tool names and prices.
 
 | Ecosystem | Public source | Release status |
 |---|---|---|
