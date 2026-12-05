@@ -4,6 +4,8 @@ Igneos tools are served over Streamable HTTP at `https://igneos.systems/mcp.php`
 
 Each tool call costs a fixed amount of USDC, paid through x402. Prices start at $0.002. A client can discover and list tools without paying. To run a paid tool, an x402 payment must be signed and placed in `params._meta["x402/payment"]`. None of the clients below sign x402 payments themselves, so the Node.js transport can do it for them: run `--wallet-new` once, fund the printed address with a little native USDC on Base, and calls are then signed on your machine inside a per-call ceiling and a session budget ([how paying works](npm/README.md#how-paying-works)). The Python, Deno, Go and Rust transports do not sign; they forward a payment your own client supplies. If a call is made without a payment and no payer wallet is set up, the server returns the exact price and payment terms, and the local transport adds onboarding steps in `result._meta["igneos/onboarding"]`.
 
+Want to check a quote before funding a wallet? Follow the [first paid call guide](../FIRST-PAID-CALL.md).
+
 ## Verified behaviour (2026-12-03)
 
 | Check | Node.js transport | Python transport | Deno transport |
