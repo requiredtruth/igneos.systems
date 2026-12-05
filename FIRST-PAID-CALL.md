@@ -23,7 +23,13 @@ On success, expect **HTTP 200**, a `PAYMENT-RESPONSE` settlement header, and thi
 
 If the signed call times out, check the original settlement before authorizing another payment. If you need help, email [principal@igneos.systems](mailto:principal@igneos.systems) with the route, time and HTTP status; leave out wallet keys and payment signatures.
 
-## Use MCP instead
+## Use the Igneos Node.js connector
+
+The [connector setup](shims/npm/README.md#how-paying-works) also supports the same checksum example. It can create a dedicated payer on your machine with `igneos_wallet_create` and show its public address, balance and limits with `igneos_wallet`. Before enabling payments, set a per-call ceiling and a session budget; use only a dedicated wallet, not your regular wallet. The connector can sign on your machine when configured; the transport-only clients do not.
+
+The connector has been exercised against the live gateway through signature validation, but a funded settlement through it has not yet been independently verified. See its [current verification status](shims/npm/README.md#verification-status).
+
+## Use another MCP client
 
 Connect to `https://igneos.systems/mcp.php`. Listing tools is free. Call `crypto_hash_hmac` with `{"input":"hello","algorithms":"sha256,keccak256"}` to get the quote.
 
