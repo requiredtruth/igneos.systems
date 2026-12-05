@@ -16,6 +16,12 @@ Claude Code plugin, with the tools and two short guides:
 /plugin install igneos --marketplace requiredtruth/igneos.systems
 ```
 
+Gemini CLI (quote-only by default; [setup and payment options](GEMINI.md)):
+
+```bash
+gemini extensions install https://github.com/requiredtruth/igneos.systems
+```
+
 Agent skills, one per product:
 
 ```bash
