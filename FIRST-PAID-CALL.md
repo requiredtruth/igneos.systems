@@ -35,6 +35,8 @@ If the signed call times out, check the original settlement before authorizing a
 
 If the response explicitly says `insufficient_funds` and you have no settlement receipt, get a fresh unsigned quote. Check the **paying wallet’s** balance for the exact USDC asset on the network you chose from that quote. A USDC balance on another network, or in a different wallet, does not cover this call. Once the paying wallet has enough, confirm the previous attempt did not settle before authorizing one new call. If its status is uncertain, check it with support before retrying.
 
+If you use the Node.js connector, run `npx -y github:requiredtruth/igneos.systems --check-wallet` to check the configured address, network and USDC balance without buying anything. Compare its network to the quote. If `balanceVerified` is false, the command did not verify the balance; check it in your wallet before retrying.
+
 For a no-argument example, try [U.S. Public Debt Change](skills/igneos-finance-us-public-debt-change/SKILL.md). This quote-only command does not sign or spend:
 
 ```sh
