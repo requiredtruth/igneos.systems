@@ -11,6 +11,14 @@ curl --silent --show-error --include \
 
 Expect **HTTP 402** and a `PAYMENT-REQUIRED` header. This is the normal quote, not a failed purchase. Decode the header locally as Base64 JSON, or open it in an x402-capable client. Check x402 version 2, the Igneos resource, the recipient, the asset and the selected network. For Base (`eip155:8453`), an amount of `2000` for native USDC is 0.002 USDC. If anything differs from what you intended to authorize, stop before signing.
 
+For Node.js 22 or newer, the public connector also offers an explicit quote-only command. It never reads a payer key or signs, even if a funded wallet is configured:
+
+```sh
+npx -y github:requiredtruth/igneos.systems --quote crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
+```
+
+A successful quote reports `ok: true`, `paid: false` and the live payment terms. A missing or invalid x402 V2 quote returns a nonzero exit status. Review the terms before using `--buy`.
+
 ## 2. Authorize one call, then check the result
 
 Use a funded wallet on the offered network and a payment-capable client you trust. If you're setting up a client, use the [x402 buyer quickstart](https://docs.cdp.coinbase.com/x402/buyer/quickstart). Set a spend limit before using the client. Use the identical GET URL with the client. In x402 V2, the client retries that GET with `PAYMENT-SIGNATURE`. Never paste a wallet key or signed payment into an issue, chat or support message.
