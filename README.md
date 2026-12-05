@@ -13,6 +13,7 @@ npx skills add requiredtruth/igneos.systems
 - [x402 catalog](https://igneos.systems/x402.json)
 - [OpenAPI](https://igneos.systems/openapi.json)
 - [Agent skill index](agent-skills-index.json)
+- [Make your first paid call](FIRST-PAID-CALL.md)
 
 Each API execution is paid in USDC via x402. Use the current payment-required response to select a supported network, price and recipient. A wallet with a configured spending limit is required. The skill documents themselves are free to read.
 
