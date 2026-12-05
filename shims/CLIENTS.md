@@ -34,7 +34,7 @@ We ran these checks with a headless stdio harness. We have not tested them throu
 
 ## Client configuration
 
-Replace `/absolute/path` with the location of your clone. These blocks use the source build because the npm and PyPI packages are not yet published. See [MCP client package status](../SHIMS.md) for current release availability.
+The quickest setup needs no clone: use `"command": "npx", "args": ["-y", "github:requiredtruth/igneos.systems"]` in any block below (Node.js 22 or newer; verified 2026-12-05 with `--doctor` and a stdio session). The blocks below show the equivalent source build; replace `/absolute/path` with the location of your clone. The npm and PyPI registry packages are not yet published. See [MCP client package status](../SHIMS.md) for current release availability.
 
 | Client | Settings file | Status |
 |---|---|---|
@@ -60,7 +60,7 @@ Replace `/absolute/path` with the location of your clone. These blocks use the s
 }
 ```
 
-The `env` block is optional and shows the default spending limits. Claude Code: `claude mcp add igneos -- node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs`.
+The `env` block is optional and shows the default spending limits. Claude Code: `claude mcp add igneos -- npx -y github:requiredtruth/igneos.systems`, or the plugin: `/plugin install igneos --marketplace requiredtruth/igneos.systems`.
 
 Python alternative: `"command": "python3", "args": ["-m", "igneos_mcp"]` with `"env": {"PYTHONPATH": "/absolute/path/igneos.systems/shims/python/src"}`.
 

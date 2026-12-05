@@ -2,43 +2,43 @@
 
 Local stdio MCP server for the paid [Igneos Systems](https://igneos.systems) catalog: market data, blockchain analytics, wallet risk, domain intelligence and utility tools, each priced per call in USDC (from $0.002). It forwards to the fixed remote service at `https://igneos.systems/mcp.php` and can pay for calls from a dedicated wallet on your machine, inside limits you set. Node.js 22 or newer, no dependencies.
 
-The package is not on the npm registry yet; run it from a clone. See [package release status](../../SHIMS.md).
+The package is not on the npm registry yet; `npx` runs it straight from this GitHub repository. See [package release status](../../SHIMS.md).
 
 ## Set up
 
 ```sh
-git clone https://github.com/requiredtruth/igneos.systems
-cd igneos.systems/shims/npm
-node bin/igneos-mcp.mjs --doctor          # connects, lists every tool and price; never buys
-node bin/igneos-mcp.mjs --wallet-new      # creates a dedicated payer wallet here and prints its address
+npx -y github:requiredtruth/igneos.systems --doctor       # connects, lists every tool and price; never buys
+npx -y github:requiredtruth/igneos.systems --wallet-new   # creates a dedicated payer wallet here and prints its address
 ```
 
 Send a small amount of native USDC on Base to the printed address (one dollar covers up to 500 calls at the lowest price). No ETH is needed: payments are signed authorizations and the service pays the network fee. Then:
 
 ```sh
-node bin/igneos-mcp.mjs --check-wallet    # address, limits and USDC balance; never buys
-node bin/igneos-mcp.mjs --buy crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
+npx -y github:requiredtruth/igneos.systems --check-wallet # address, limits and USDC balance; never buys
+npx -y github:requiredtruth/igneos.systems --buy crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
 ```
 
 `--buy` makes one paid call (0.002 USDC for this tool) and prints the payment, the settlement receipt and the result.
 
+From a clone the same commands are `node shims/npm/bin/igneos-mcp.mjs <option>`.
+
 ## Add it to your agent
 
-Claude Desktop, Cursor, Windsurf, Cline and Roo Code accept this block in their MCP settings file. Use the absolute path of your clone:
+Claude Desktop, Cursor, Windsurf, Cline and Roo Code accept this block in their MCP settings file:
 
 ```json
 {
   "mcpServers": {
     "igneos": {
-      "command": "node",
-      "args": ["/absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "github:requiredtruth/igneos.systems"],
       "env": { "IGNEOS_MAX_PRICE_USDC": "0.05", "IGNEOS_SESSION_BUDGET_USDC": "0.50" }
     }
   }
 }
 ```
 
-Claude Code: `claude mcp add igneos -- node /absolute/path/igneos.systems/shims/npm/bin/igneos-mcp.mjs`. Continue and Zed formats are in [../CLIENTS.md](../CLIENTS.md).
+The `env` block is optional and shows the default limits. Claude Code: `claude mcp add igneos -- npx -y github:requiredtruth/igneos.systems`, or install the plugin with `/plugin install igneos --marketplace requiredtruth/igneos.systems`. Continue and Zed formats are in [../CLIENTS.md](../CLIENTS.md). To pin a version, add a commit after `#`, for example `github:requiredtruth/igneos.systems#<commit>`.
 
 ## How paying works
 
@@ -77,9 +77,9 @@ Checked on 2026-12-05 against the live service:
 ## Other commands
 
 ```sh
-node bin/igneos-mcp.mjs --list-tools --refresh   # every tool with its price
-node bin/igneos-mcp.mjs --help
-npm test                                         # offline tests, no network
+npx -y github:requiredtruth/igneos.systems --list-tools --refresh   # every tool with its price
+npx -y github:requiredtruth/igneos.systems --help
+npm test                                                            # in shims/npm of a clone: offline tests, no network
 ```
 
 Discovery data is cached locally for five minutes. The transport supports JSON responses, session headers and bounded messages; it has no SSE stream support. Paid notifications without a JSON-RPC ID are not forwarded. An expired session requires reinitialization.

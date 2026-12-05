@@ -4,9 +4,25 @@ Pay-per-call market data, blockchain analytics, wallet risk, treasury monitoring
 
 ## Get started
 
+Add the tools to any MCP client (Claude Desktop, Claude Code, Cursor, Windsurf, Cline and others). Needs Node.js 22 or newer; nothing to clone:
+
+```json
+{ "mcpServers": { "igneos": { "command": "npx", "args": ["-y", "github:requiredtruth/igneos.systems"] } } }
+```
+
+Claude Code plugin, with the tools and two short guides:
+
+```text
+/plugin install igneos --marketplace requiredtruth/igneos.systems
+```
+
+Agent skills, one per product:
+
 ```bash
 npx skills add requiredtruth/igneos.systems
 ```
+
+Listing tools and prices is free. To let the server pay for calls, create a dedicated wallet with `npx -y github:requiredtruth/igneos.systems --wallet-new`, send it a little native USDC on Base, and it pays each quoted price inside a per-call ceiling and a session budget you control ([how paying works](shims/npm/README.md#how-paying-works)).
 
 - [Live service](https://igneos.systems)
 - [MCP endpoint](https://igneos.systems/mcp.php) (Streamable HTTP)

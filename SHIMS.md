@@ -4,7 +4,8 @@ Public source repository for local client integrations with the [paid Igneos Sys
 
 | Ecosystem | Public source | Release status |
 |---|---|---|
-| npm / Node.js | [shims/npm](shims/npm) | Pays for calls from a local wallet within set limits. Build and install CI passed; registry release pending |
+| npm / Node.js | [shims/npm](shims/npm) | Pays for calls from a local wallet within set limits. Runs today with `npx -y github:requiredtruth/igneos.systems`; registry release pending |
+| Claude Code plugin | [plugins/igneos](plugins/igneos) | `/plugin install igneos --marketplace requiredtruth/igneos.systems`; installs the MCP server and two guides |
 | PyPI / Python | [shims/python](shims/python) | Build and install CI passed; registry release pending |
 | JSR / Deno | [shims/jsr](shims/jsr) | Test, publish dry-run and live readback CI passed; registry release pending |
 | crates.io / Rust | [shims/rust](shims/rust) | Source and 19 offline tests pass; live discovery read 127 tools; registry release pending |

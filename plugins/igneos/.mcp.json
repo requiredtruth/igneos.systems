@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "igneos": {
+      "command": "npx",
+      "args": ["-y", "github:requiredtruth/igneos.systems"]
+    }
+  }
+}
