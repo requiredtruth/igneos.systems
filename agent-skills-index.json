@@ -1479,6 +1479,231 @@
       "price_usdc": "0.005",
       "website_skill": "https://igneos.systems/skills/igneos-domain-whois/SKILL.md",
       "sha256": "3699f2a9db92ac131d6378be2ac57dd3c1172a9a6cfd9c08b600bc8ac5bcd787"
+    },
+    {
+      "name": "igneos-solana-balance",
+      "path": "skills/igneos-solana-balance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/solana/balance.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "solana_balance",
+      "website_skill": "https://igneos.systems/skills/igneos-solana-balance/SKILL.md",
+      "sha256": "5f29ee06183032bc9375d6cce5b1905f1d71f895f809e31666235fb3aaefa033"
+    },
+    {
+      "name": "igneos-weather-forecast",
+      "path": "skills/igneos-weather-forecast/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/weather/forecast.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "weather_forecast",
+      "website_skill": "https://igneos.systems/skills/igneos-weather-forecast/SKILL.md",
+      "sha256": "aa680b26009101f299e94ab79a5c4d73ada65e8e4fe6902b34376f3813acd425"
+    },
+    {
+      "name": "igneos-base-balance",
+      "path": "skills/igneos-base-balance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/base/balance.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "base_balance",
+      "website_skill": "https://igneos.systems/skills/igneos-base-balance/SKILL.md",
+      "sha256": "b9c9fd46a1e9eeb088088d2164afc0df7bfc8db6f74eda6985e744de7cac84f7"
+    },
+    {
+      "name": "igneos-polygon-balance",
+      "path": "skills/igneos-polygon-balance/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/polygon/balance.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "polygon_balance",
+      "website_skill": "https://igneos.systems/skills/igneos-polygon-balance/SKILL.md",
+      "sha256": "a0a7d4429af8e52fb0730d8c55ac2bfe12fc0a42b521febc4e3ad05f621627fb"
+    },
+    {
+      "name": "igneos-usdc-balance-multichain",
+      "path": "skills/igneos-usdc-balance-multichain/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/usdc/balance-multichain.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "usdc_balance_multichain",
+      "website_skill": "https://igneos.systems/skills/igneos-usdc-balance-multichain/SKILL.md",
+      "sha256": "5190e277abee415468e898707894ada3d5221c1aeb546de0f5dee331624240e4"
+    },
+    {
+      "name": "igneos-evm-native-balance-multichain",
+      "path": "skills/igneos-evm-native-balance-multichain/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/native-balance-multichain.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "evm_native_balance_multichain",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-native-balance-multichain/SKILL.md",
+      "sha256": "9c26c9c701903f6e82572165ec95c8ef0d4f7ea93cb283da23c5d81855cceb62"
+    },
+    {
+      "name": "igneos-evm-contract-abi",
+      "path": "skills/igneos-evm-contract-abi/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/contract-abi.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "evm_contract_abi",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-contract-abi/SKILL.md",
+      "sha256": "ba6dde601f3becf888dd044d50879a8d2757eae0b8ea86513df6eb6c2af0d0b4"
+    },
+    {
+      "name": "igneos-ethereum-block",
+      "path": "skills/igneos-ethereum-block/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/ethereum/block.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "ethereum_block",
+      "website_skill": "https://igneos.systems/skills/igneos-ethereum-block/SKILL.md",
+      "sha256": "660839bb90ac9ae6f4ac66b88d8f10445fb7798e91977b74f612de47d4971993"
+    },
+    {
+      "name": "igneos-bitcoin-fees",
+      "path": "skills/igneos-bitcoin-fees/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/bitcoin/fees.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "bitcoin_fees",
+      "website_skill": "https://igneos.systems/skills/igneos-bitcoin-fees/SKILL.md",
+      "sha256": "1a5883a0ca02fcdf5e205b9c9f6d9634a0d476ff9f77d04536d90e7c697c5fd1"
+    },
+    {
+      "name": "igneos-bitcoin-transaction",
+      "path": "skills/igneos-bitcoin-transaction/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/bitcoin/transaction.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "bitcoin_transaction",
+      "website_skill": "https://igneos.systems/skills/igneos-bitcoin-transaction/SKILL.md",
+      "sha256": "e94811083cadbe94cbce6899e7f2a8c1605dd1f08cd974046cf19bb7a525fea4"
+    },
+    {
+      "name": "igneos-calendar-public-holidays",
+      "path": "skills/igneos-calendar-public-holidays/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/calendar/public-holidays.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "calendar_public_holidays",
+      "website_skill": "https://igneos.systems/skills/igneos-calendar-public-holidays/SKILL.md",
+      "sha256": "dc6c1ca19773a005436a9704bc263a7d27b0dff5b8c82eb8fe057296df98c5aa"
+    },
+    {
+      "name": "igneos-geo-country",
+      "path": "skills/igneos-geo-country/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/geo/country.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "geo_country",
+      "website_skill": "https://igneos.systems/skills/igneos-geo-country/SKILL.md",
+      "sha256": "74b0578da27e625dddadb00a5d76d5e198da5771f6685e2d30cc94411732e06f"
+    },
+    {
+      "name": "igneos-defi-aave-rates",
+      "path": "skills/igneos-defi-aave-rates/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/defi/aave-rates.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "defi_aave_rates",
+      "website_skill": "https://igneos.systems/skills/igneos-defi-aave-rates/SKILL.md",
+      "sha256": "0dbdf2ae0ff06e3c3ab0cf4222f016acbf2bd458e0a9f850e5d5ecae7b7d5a38"
+    },
+    {
+      "name": "igneos-defi-tvl",
+      "path": "skills/igneos-defi-tvl/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/defi/tvl.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "defi_tvl",
+      "website_skill": "https://igneos.systems/skills/igneos-defi-tvl/SKILL.md",
+      "sha256": "63a95141f9c130eac25dad6ca87389bd04abba49ec3a8e47870f517e29ac6291"
+    },
+    {
+      "name": "igneos-finance-company-financials",
+      "path": "skills/igneos-finance-company-financials/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/company-financials.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_company_financials",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-company-financials/SKILL.md",
+      "sha256": "4f28a5fc543b97d0ffc0c975ea8f0559fd238f80402439bec989007331c25b75"
+    },
+    {
+      "name": "igneos-finance-insider-trades",
+      "path": "skills/igneos-finance-insider-trades/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/insider-trades.php",
+      "price_usdc": "0.01",
+      "mcp_tool": "finance_insider_trades",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-insider-trades/SKILL.md",
+      "sha256": "4fda6a3efc1b14037f2c19d4c62c170d31ee5aa55dd6e5b4aa479873080638ad"
+    },
+    {
+      "name": "igneos-finance-13f-holdings",
+      "path": "skills/igneos-finance-13f-holdings/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/13f-holdings.php",
+      "price_usdc": "0.01",
+      "mcp_tool": "finance_13f_holdings",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-13f-holdings/SKILL.md",
+      "sha256": "202ab1571c92eed543194eecbc195005b2f1b9b4a9ce03989b007aa94504bf80"
+    },
+    {
+      "name": "igneos-compliance-sanctions-check",
+      "path": "skills/igneos-compliance-sanctions-check/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/compliance/sanctions-check.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "compliance_sanctions_check",
+      "website_skill": "https://igneos.systems/skills/igneos-compliance-sanctions-check/SKILL.md",
+      "sha256": "832e37475a0b30477f2e0a6c68ec3d603291a6eb394f837babc9c33536290634"
+    },
+    {
+      "name": "igneos-compliance-lei-lookup",
+      "path": "skills/igneos-compliance-lei-lookup/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/compliance/lei-lookup.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "compliance_lei_lookup",
+      "website_skill": "https://igneos.systems/skills/igneos-compliance-lei-lookup/SKILL.md",
+      "sha256": "be462f1371d15bc69bf178903b1bc149c307ceb76d9793b0e68d58ac90dbf9b1"
+    },
+    {
+      "name": "igneos-defi-stablecoin",
+      "path": "skills/igneos-defi-stablecoin/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/defi/stablecoin.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "defi_stablecoin",
+      "website_skill": "https://igneos.systems/skills/igneos-defi-stablecoin/SKILL.md",
+      "sha256": "2a96cf3b31a48d81f3c24525865d0c751627e45f4a4d014a3285bcf89dac8a0b"
+    },
+    {
+      "name": "igneos-evm-gas-price",
+      "path": "skills/igneos-evm-gas-price/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/gas-price.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "evm_gas_price",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-gas-price/SKILL.md",
+      "sha256": "2772bc983bc87a2eb33f2c1629ef01fbf97f86ee0edd77ef24676b5f5b908a0e"
+    },
+    {
+      "name": "igneos-evm-wallet-age",
+      "path": "skills/igneos-evm-wallet-age/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/evm/wallet-age.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "evm_wallet_age",
+      "website_skill": "https://igneos.systems/skills/igneos-evm-wallet-age/SKILL.md",
+      "sha256": "b02873cafe6784b09d38b238485e343929719d5df6fac57deba50db482eec4b6"
+    },
+    {
+      "name": "igneos-tools-qr-code",
+      "path": "skills/igneos-tools-qr-code/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/tools/qr-code.php",
+      "price_usdc": "0.002",
+      "mcp_tool": "tools_qr_code",
+      "website_skill": "https://igneos.systems/skills/igneos-tools-qr-code/SKILL.md",
+      "sha256": "80e5f25741a01dcad55a4644ad641e183d6cca4ccd658fda9948efabdcea6d4d"
+    },
+    {
+      "name": "igneos-finance-sec-filings",
+      "path": "skills/igneos-finance-sec-filings/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/sec-filings.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_sec_filings",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-sec-filings/SKILL.md",
+      "sha256": "c1598be6bf0b83a20e9133a00cfbae9856cb2ffaab9a0ff5609c9dc47168196d"
+    },
+    {
+      "name": "igneos-defi-aave-account",
+      "path": "skills/igneos-defi-aave-account/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/defi/aave-account.php",
+      "price_usdc": "0.003",
+      "mcp_tool": "defi_aave_account",
+      "website_skill": "https://igneos.systems/skills/igneos-defi-aave-account/SKILL.md",
+      "sha256": "1ce5204bbab15682d34073d21445b083e935dc7df752359935365e0ddd0c21df"
     }
   ],
   "category_skills": [

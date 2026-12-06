@@ -5,7 +5,7 @@ description: Choose and call an Igneos paid data tool. Use when the task needs l
 
 # Igneos paid data tools
 
-The `igneos` MCP server lists about 144 tools. Each one is a fixed-price call, paid in USDC through x402. Prices run from 0.002 to 0.1 USDC; most are 0.005 or less. Listing tools and reading their schemas is free.
+The `igneos` MCP server lists more than 180 tools. Each one is a fixed-price call, paid in USDC through x402. Prices run from 0.002 to 0.1 USDC; most are 0.005 or less. Listing tools and reading their schemas is free.
 
 ## Pick a tool
 

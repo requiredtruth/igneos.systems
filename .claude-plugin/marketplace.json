@@ -12,7 +12,7 @@
     {
       "name": "igneos",
       "source": "./plugins/igneos",
-      "description": "144 pay-per-call data tools over MCP: Base, EVM and Solana on-chain data, market and finance figures, domain and email checks, weather, travel and utilities. From $0.002 a call in USDC, paid from a local wallet within limits you set.",
+      "description": "180+ pay-per-call data tools over MCP: Base, EVM and Solana on-chain data, market and finance figures, domain and email checks, weather, travel and utilities. From $0.002 a call in USDC, paid from a local wallet within limits you set.",
       "version": "0.3.0",
       "category": "data",
       "tags": ["mcp", "x402", "usdc", "blockchain", "market-data", "pay-per-call"],
