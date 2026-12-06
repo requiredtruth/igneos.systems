@@ -46,6 +46,8 @@ More clients and the compatibility matrix: [../CLIENTS.md](../CLIENTS.md).
 
 ## Paying for calls
 
+See the [first paid call guide](../../FIRST-PAID-CALL.md) for an unsigned quote and an example receipt.
+
 An unsigned tool call returns the server's x402 payment challenge (exact price, network and recipient) together with setup steps in `result._meta["igneos/onboarding"]`, so an assistant can explain to its operator what is needed:
 
 1. Create a dedicated Base wallet in trusted wallet software.
