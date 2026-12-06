@@ -59,6 +59,8 @@ The server refuses to sign unless the quote is for an `https://igneos.systems/` 
 
 A signed call is never repeated. If the connection drops after the payment was sent, the result is reported as `unknown`, the amount stays counted against the session budget, and the entry in `payments.jsonl` holds the nonce to reconcile with support.
 
+If the result is unknown, do not run `--buy` again or restart just to reset the budget. Keep the pending `payments.jsonl` entry. If you cannot confirm what happened, contact principal@igneos.systems with the product, approximate UTC time, amount, network and authorization nonce. Do not send the key or signed payment.
+
 If the gateway explicitly reports `insufficient_funds`, see [how to check the paying wallet and network before retrying](../../FIRST-PAID-CALL.md#if-a-payment-is-refused-for-insufficient-funds).
 
 | Setting | Default | Meaning |
