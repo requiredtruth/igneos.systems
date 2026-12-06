@@ -98,6 +98,10 @@ mcpServers:
 }
 ```
 
+## Amazon Bedrock AgentCore Gateway
+
+For an external MCP target in your own authenticated AWS gateway, see the [AgentCore setup and payment compatibility checklist](AGENTCORE.md). Paid gateway compatibility has not yet been verified.
+
 ## Check your setup
 
 ```sh
