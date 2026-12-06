@@ -27,6 +27,7 @@ https.request = (url, options, callback) => {
       if (process.env.QUOTE_TEST_RPC_ERROR === '1') value = { jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: 'checkout unavailable' } };
       else value = { jsonrpc: '2.0', id: msg.id, result: { isError: process.env.QUOTE_TEST_SUCCESS_ENVELOPE !== '1', structuredContent:
         process.env.QUOTE_TEST_INVALID === '1' ? {} :
+        process.env.QUOTE_TEST_V1 === '1' ? ${JSON.stringify({...quote, x402Version: 1})} :
         process.env.QUOTE_TEST_EMPTY_ACCEPTS === '1' ? ${JSON.stringify({...quote, accepts: []})} : ${JSON.stringify(quote)} } };
     } else throw new Error('unexpected method');
     queueMicrotask(() => {
@@ -77,6 +78,12 @@ test('quote mode preserves JSON-RPC errors without payment', () => {
   const run = invoke(['--quote', 'crypto_hash_hmac', '{"input":"hello"}'], { QUOTE_TEST_RPC_ERROR: '1' });
   assert.equal(run.status, 1, run.stderr);
   assert.deepEqual(JSON.parse(run.stdout), { ok: false, paid: false, quote: null, error: 'checkout unavailable' });
+});
+
+test('quote mode rejects V1 payment terms', () => {
+  const run = invoke(['--quote', 'crypto_hash_hmac', '{"input":"hello"}'], { QUOTE_TEST_V1: '1' });
+  assert.equal(run.status, 1, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), { ok: false, paid: false, quote: null, error: 'No valid x402 V2 quote returned' });
 });
 
 test('quote mode rejects mixed actions and non-object arguments', () => {
