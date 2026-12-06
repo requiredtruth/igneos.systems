@@ -15,9 +15,11 @@ npx -y github:requiredtruth/igneos.systems --wallet-new   # creates a dedicated 
 Send a small amount of native USDC on Base to the printed address (one dollar covers up to 500 calls at the lowest price). No ETH is needed: payments are signed authorizations and the service pays the network fee. Then:
 
 ```sh
-npx -y github:requiredtruth/igneos.systems --check-wallet # address, limits and USDC balance; never buys
+npx -y github:requiredtruth/igneos.systems --check-wallet # address, network, limits and balance lookup status; never buys
 npx -y github:requiredtruth/igneos.systems --buy crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
 ```
+
+If `balanceVerified` is false, the command did not verify the USDC balance.
 
 `--buy` makes one paid call (0.002 USDC for this tool) and prints the payment, the settlement receipt and the result.
 
