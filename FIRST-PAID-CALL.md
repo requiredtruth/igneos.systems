@@ -17,7 +17,7 @@ For Node.js 22 or newer, the public connector also offers an explicit quote-only
 npx -y github:requiredtruth/igneos.systems --quote crypto_hash_hmac '{"input":"hello","algorithms":"sha256,keccak256"}'
 ```
 
-A successful quote reports `ok: true`, `paid: false` and the live payment terms. A missing or invalid x402 V2 quote returns a nonzero exit status. Review the terms before using `--buy`.
+A successful quote reports `ok: true`, `paid: false` and the live payment terms. The command exits nonzero if it fails to find a V2 challenge with a nonempty list of payment options. This is not approval to pay: check the product URL, price, network, token and recipient before using `--buy`.
 
 ## 2. Authorize one call, then check the result
 
