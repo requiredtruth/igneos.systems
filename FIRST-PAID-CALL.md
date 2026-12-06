@@ -45,6 +45,19 @@ npx -y github:requiredtruth/igneos.systems --quote finance_us_public_debt_change
 
 The unsigned endpoint returned **0.005 USDC** on Base, Polygon and Solana when checked on 2026-12-05. Use the current quote to confirm the price, network and asset before paying.
 
+## Compensation Budget: check your inputs before paying
+
+This [Compensation Budget example](skills/igneos-jobs-compensation-budget/SKILL.md) estimates employer cost for 25 per hour, 40 hours per week, 52 paid weeks and a 20% employer burden. Check the quote without a wallet or payment:
+
+```sh
+curl --silent --show-error --include \
+  'https://igneos.systems/api/v1/jobs/compensation-budget.php?hourlyRate=25&weeklyHours=40&paidWeeks=52&employerBurdenPct=20'
+```
+
+The example returned HTTP 402 with an x402 V2 quote of **0.002 USDC** on Base, Polygon and Solana when checked on 2026-12-06. Confirm the current terms before signing.
+
+If you get **HTTP 400 `invalid_input`**, check the `fields` array to see what to fix. Send all four inputs as plain numeric strings, without commas, currency symbols or percent signs. Use `20` for a 20% employer burden, not `20%` or `0.20`. After correcting the inputs, request a fresh **unsigned** quote for the corrected request. If a previous signed attempt may have settled, reconcile its receipt before authorizing another payment.
+
 ## Use the Igneos Node.js connector
 
 Before creating or funding a wallet, run `npx -y github:requiredtruth/igneos.systems --doctor` to check connectivity, tool count and price range. To see individual tools and prices, use `npx -y github:requiredtruth/igneos.systems --list-tools --refresh`. Neither command makes a purchase.
