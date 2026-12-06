@@ -32,3 +32,5 @@ npx -y github:requiredtruth/igneos.systems --list-tools --refresh
 ```
 
 These commands discover tools without buying anything. Follow the [first paid call guide](../FIRST-PAID-CALL.md) for wallet setup, an unsigned quote, explicit budget limits, and one authorized purchase. You can also use the [local MCP connector](npm/README.md) within your agent application. Do not route an unsigned or failed paid request through a second path automatically.
+
+For a sample with required inputs, follow the [Compensation Budget unsigned quote and input recovery](../FIRST-PAID-CALL.md#compensation-budget-check-your-inputs-before-paying).
