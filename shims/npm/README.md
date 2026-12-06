@@ -53,7 +53,7 @@ The `env` block is optional and shows the default limits. Claude Code: `claude m
 2. If a payer wallet exists on this machine, the server checks the quote against your limits, signs a USDC authorization for exactly that amount and recipient (valid for about a minute) and sends the call once more with it attached.
 3. The result comes back with the settlement receipt in `result._meta["x402/payment-response"]` and a summary in `result._meta["igneos/payment"]`: amount, network, transaction and what the session has spent so far.
 
-The server refuses to sign unless the quote is for an `https://igneos.systems/` product, in native USDC on your chosen network, at or under your per-call ceiling and inside your session budget. A refusal returns the quote unchanged with the reason; nothing is sent.
+The server refuses to sign unless the quote is for an `https://igneos.systems/` product, in native USDC on your chosen network, at or under your per-call ceiling and inside your session budget. A refusal returns the quote with the reason and sends no signed payment. The initial unsigned request still reached Igneos to obtain the quote.
 
 A signed call is never repeated. If the connection drops after the payment was sent, the result is reported as `unknown`, the amount stays counted against the session budget, and the entry in `payments.jsonl` holds the nonce to reconcile with support.
 
