@@ -6,6 +6,8 @@ Each tool call costs a fixed amount of USDC, paid through x402. Prices start at 
 
 Want to check a quote before funding a wallet? Follow the [first paid call guide](../FIRST-PAID-CALL.md).
 
+For quote-only desktop setup, put `"IGNEOS_AUTOPAY": "off"` in the Node.js server's `env` block. This disables local signing even if a funded payer is already configured; do not attach a signed payment when checking quotes.
+
 ## Verified behaviour (2026-12-03)
 
 | Check | Node.js transport | Python transport | Deno transport |
