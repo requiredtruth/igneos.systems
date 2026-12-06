@@ -38,8 +38,29 @@ export async function discover(handle = makeBridge(), clientVersion = '0.0.0') {
 }
 
 // Lowest and highest advertised per-call price in USDC, from tool _meta only.
+function positiveAtomicPrice(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const raw = String(value);
+  if (!/^\d+(?:\.\d{1,6})?$/.test(raw)) return null;
+  const [whole, fraction = ''] = raw.split('.');
+  const atomic = BigInt(whole) * 1000000n + BigInt(fraction.padEnd(6, '0'));
+  return atomic > 0n ? atomic : null;
+}
+
+function formatPrice(atomic) {
+  const whole = atomic / 1000000n;
+  const fraction = String(atomic % 1000000n).padStart(6, '0').replace(/0+$/, '').padEnd(3, '0');
+  return `${whole}.${fraction}`;
+}
+
 export function priceRange(tools) {
-  const prices = tools.map(t => Number(t?._meta?.['x402/price']?.usd)).filter(Number.isFinite);
-  if (!prices.length) return null;
-  return {minUSDC: Math.min(...prices).toFixed(3), maxUSDC: Math.max(...prices).toFixed(3), priced: prices.length};
+  let min = null, max = null, priced = 0;
+  for (const tool of tools) {
+    const price = positiveAtomicPrice(tool?._meta?.['x402/price']?.usd);
+    if (price === null) continue;
+    if (min === null || price < min) min = price;
+    if (max === null || price > max) max = price;
+    priced++;
+  }
+  return priced ? {minUSDC: formatPrice(min), maxUSDC: formatPrice(max), priced} : null;
 }
