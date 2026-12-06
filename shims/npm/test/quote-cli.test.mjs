@@ -88,7 +88,7 @@ test('quote mode rejects V1 payment terms', () => {
 });
 
 test('quote mode rejects mixed actions and non-object arguments', () => {
-  for (const args of [['--quote','crypto_hash_hmac','{}','--buy'], ['--quote','crypto_hash_hmac','[]']]) {
+  for (const args of [['--quote','crypto_hash_hmac','{}','--buy'], ['--quote','crypto_hash_hmac','[]'], ['--quote','crypto_hash_hmac','{']]) {
     const run = invoke(args);
     assert.equal(run.status, 2, run.stderr);
     assert.equal(run.stdout, '');
