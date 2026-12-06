@@ -68,6 +68,8 @@ Clients that accept remote servers can skip the binary and use `{"mcpServers": {
 
 ## Paying for a tool call
 
+See the [first paid call guide](../../FIRST-PAID-CALL.md) for an unsigned quote and an example receipt.
+
 When a tool is called without a payment, the server answers with its exact price and payment terms. The transport keeps that quote in `result.structuredContent` and adds plain setup steps for the assistant to pass on to the person who runs it, in `result._meta["igneos/onboarding"]`:
 
 ```json
