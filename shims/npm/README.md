@@ -25,6 +25,8 @@ If `balanceVerified` is false, the command did not verify the USDC balance.
 
 See the [first paid call guide](../../FIRST-PAID-CALL.md) to check the quote and expected result before funding a wallet.
 
+If an unsigned `--quote` fails with a transport error, try the [direct unsigned HTTP quote](../../FIRST-PAID-CALL.md#1-check-the-quote-without-spending). Do not use a fallback to repeat a signed call; reconcile the original payment first.
+
 No terminal is needed if you would rather let your agent do it. The server adds two local tools that cost nothing and never run a product: `igneos_wallet_create` makes the wallet and returns its public address, and `igneos_wallet` shows the address, limits, balance and what the session has spent. Ask your agent to "set up the Igneos wallet", send USDC to the address it shows, and paid tools work as soon as the USDC arrives. No restart is needed.
 
 From a clone the same commands are `node shims/npm/bin/igneos-mcp.mjs <option>`.
