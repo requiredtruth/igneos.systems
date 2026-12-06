@@ -145,7 +145,8 @@ Roo Code uses the same `mcpServers` block in `mcp_settings.json` or `.roo/mcp.js
    `params._meta["x402/payment"]`.
 3. The server settles the payment, runs the tool and returns the result with the settlement receipt in `result._meta["x402/payment-response"]`.
 
-See the [first paid call guide](../../FIRST-PAID-CALL.md) for a concrete quote and receipt example. The Deno transport forwards a payment your own client signs; it does not sign for you.
+See the [first paid call guide](../../FIRST-PAID-CALL.md) for a concrete quote and receipt example. The Deno transport forwards a payment your own client signs;
+it does not sign for you.
 
 The transport's part in this is deliberately small:
 
