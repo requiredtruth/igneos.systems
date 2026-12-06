@@ -19,6 +19,13 @@ https.request = (url, options, callback) => {
   req.end = body => {
     const msg = JSON.parse(body);
     if (msg.params?._meta?.['x402/payment'] != null) throw new Error('must not sign');
+    if (msg.method === 'initialize' && process.env.QUOTE_TEST_TRANSPORT_DOWN === '1') {
+      queueMicrotask(() => {
+        req.emit('error', new Error('simulated transport outage'));
+        req.emit('close');
+      });
+      return;
+    }
     let value, status = 200;
     if (msg.method === 'initialize') value = { jsonrpc: '2.0', id: msg.id, result: { protocolVersion: '2025-11-25' } };
     else if (msg.method === 'notifications/initialized') status = 202;
@@ -99,4 +106,11 @@ test('quote mode rejects non-array payment options', () => {
   const run = invoke(['--quote', 'crypto_hash_hmac', '{"input":"hello"}'], { QUOTE_TEST_NONARRAY_ACCEPTS: '1' });
   assert.equal(run.status, 1, run.stderr);
   assert.deepEqual(JSON.parse(run.stdout), { ok: false, paid: false, quote: null, error: 'No valid x402 V2 quote returned' });
+});
+
+test('quote mode fails closed when initialization transport is unavailable', () => {
+  const run = invoke(['--quote', 'crypto_hash_hmac', '{"input":"hello"}'], { QUOTE_TEST_TRANSPORT_DOWN: '1' });
+  assert.equal(run.status, 1, run.stderr);
+  assert.equal(run.stdout, '');
+  assert.equal(run.stderr, 'Igneos diagnostics failed: Remote MCP transport unavailable or response invalid.\n');
 });
