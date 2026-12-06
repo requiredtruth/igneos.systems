@@ -10,6 +10,8 @@ Local stdio clients for the [Igneos Systems paid tool catalog](https://igneos.sy
 - Deno 2: `cd shims/jsr && deno test --allow-read --allow-write --allow-env && deno run --allow-net=igneos.systems --allow-env cli.ts`
 - Go: `cd shims/go && go test ./... && go install ./cmd/igneos-mcp` ([Go guide](go/README.md)).
 
+For a live quote before creating or funding a wallet, see the [quote-only example](../FIRST-PAID-CALL.md#1-check-the-quote-without-spending).
+
 Configure an MCP client with the local executable as its command and stdio as the transport. Use absolute paths when configuring desktop applications. Client-by-client configuration and verified checks: [CLIENTS.md](CLIENTS.md). The registry packages are not advertised until their releases are verified. See [package release status](../SHIMS.md) for current availability.
 
 The transport forwards one JSON-RPC message per line to the fixed remote endpoint, preserving payment metadata and returning JSON-RPC responses on stdout. It does not retry a signed call. If a transport failure occurs after a signed request, reconcile the original payment before a new authorization.
