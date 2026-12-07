@@ -32,7 +32,7 @@ https.request = (url, options, callback) => {
     else if (msg.method === 'tools/call') {
       if (msg.params.name !== 'crypto_hash_hmac' || msg.params.arguments.input !== 'hello') throw new Error('wrong tool');
       if (process.env.QUOTE_TEST_RPC_ERROR === '1') value = { jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: 'checkout unavailable' } };
-      else value = { jsonrpc: '2.0', id: msg.id, result: { isError: process.env.QUOTE_TEST_SUCCESS_ENVELOPE !== '1', structuredContent:
+      else value = { jsonrpc: '2.0', id: process.env.QUOTE_TEST_WRONG_RESPONSE_ID === '1' ? 'unrelated-response-id' : msg.id, result: { isError: process.env.QUOTE_TEST_SUCCESS_ENVELOPE !== '1', structuredContent:
         process.env.QUOTE_TEST_INVALID === '1' ? {} :
         process.env.QUOTE_TEST_NONARRAY_ACCEPTS === '1' ? ${JSON.stringify({...quote, accepts: {length: 1}})} :
         process.env.QUOTE_TEST_V1 === '1' ? ${JSON.stringify({...quote, x402Version: 1})} :
@@ -113,4 +113,10 @@ test('quote mode fails closed when initialization transport is unavailable', () 
   assert.equal(run.status, 1, run.stderr);
   assert.equal(run.stdout, '');
   assert.equal(run.stderr, 'Igneos diagnostics failed: Remote MCP transport unavailable or response invalid.\n');
+});
+
+test('quote mode rejects unrelated JSON-RPC response IDs', () => {
+  const run = invoke(['--quote', 'crypto_hash_hmac', '{"input":"hello"}'], { QUOTE_TEST_WRONG_RESPONSE_ID: '1' });
+  assert.equal(run.status, 1, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), { ok: false, paid: false, quote: null, error: 'Remote MCP transport unavailable or response invalid.' });
 });
