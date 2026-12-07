@@ -1704,6 +1704,42 @@
       "mcp_tool": "defi_aave_account",
       "website_skill": "https://igneos.systems/skills/igneos-defi-aave-account/SKILL.md",
       "sha256": "1ce5204bbab15682d34073d21445b083e935dc7df752359935365e0ddd0c21df"
+    },
+    {
+      "name": "igneos-finance-sec-latest-filings",
+      "path": "skills/igneos-finance-sec-latest-filings/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/finance/sec-latest-filings.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "finance_sec_latest_filings",
+      "website_skill": "https://igneos.systems/skills/igneos-finance-sec-latest-filings/SKILL.md",
+      "sha256": "470153be059c9d7cfa778883411dae3e089724ee1fa1eae2069cf73940b11700"
+    },
+    {
+      "name": "igneos-social-tiktok-profile",
+      "path": "skills/igneos-social-tiktok-profile/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/social/tiktok-profile.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "social_tiktok_profile",
+      "website_skill": "https://igneos.systems/skills/igneos-social-tiktok-profile/SKILL.md",
+      "sha256": "d135f3955cacdf52e0f22e27544eeb44aba8c33f5265254d881fd3182c090ff3"
+    },
+    {
+      "name": "igneos-social-x-profile",
+      "path": "skills/igneos-social-x-profile/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/social/x-profile.php",
+      "price_usdc": "0.004",
+      "mcp_tool": "social_x_profile",
+      "website_skill": "https://igneos.systems/skills/igneos-social-x-profile/SKILL.md",
+      "sha256": "7fcd016f2b86ef05c5be2532f2d673987fd858fed4b489bae087e8355f04c548"
+    },
+    {
+      "name": "igneos-social-youtube-transcript",
+      "path": "skills/igneos-social-youtube-transcript/SKILL.md",
+      "resource": "https://igneos.systems/api/v1/social/youtube-transcript.php",
+      "price_usdc": "0.005",
+      "mcp_tool": "social_youtube_transcript",
+      "website_skill": "https://igneos.systems/skills/igneos-social-youtube-transcript/SKILL.md",
+      "sha256": "c4cc568e0ebfefb94601efd64dca6b27f46f04e3ac5cb97c908a67ea3e42c4ff"
     }
   ],
   "category_skills": [
