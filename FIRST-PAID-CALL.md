@@ -58,6 +58,22 @@ The example returned HTTP 402 with an x402 V2 quote of **0.002 USDC** on Base, P
 
 If you get **HTTP 400 `invalid_input`**, check the `fields` array to see what to fix. Send all four inputs as plain numeric strings, without commas, currency symbols or percent signs. Use `20` for a 20% employer burden, not `20%` or `0.20`. After correcting the inputs, request a fresh **unsigned** quote for the corrected request. If a previous signed attempt may have settled, reconcile its receipt before authorizing another payment.
 
+## Check a holiday calendar and convert an invoice amount
+
+If you bill across borders, check the holiday calendar before picking a due date, then convert a sample invoice amount at the published reference rate. You can request both quotes directly without listing every MCP tool, connecting a wallet, or spending:
+
+```sh
+curl --silent --show-error --include \
+  'https://igneos.systems/api/v1/calendar/public-holidays.php?country=US&year=2026'
+
+curl --silent --show-error --include \
+  'https://igneos.systems/api/v1/finance/currency-convert.php?from=USD&to=EUR&amount=100'
+```
+
+Both unsigned GETs returned HTTP 402 with x402 V2 offers of **0.002 USDC per call** on Base and Polygon on 2026-12-09. Use the current quote for each call and authorize only the result you need. Currency Convert uses dated reference rates, not executable exchange quotes.
+
+See [Public Holidays](skills/igneos-calendar-public-holidays/SKILL.md) and [Currency Convert](skills/igneos-finance-currency-convert/SKILL.md) for inputs and output details.
+
 ## Use the Igneos Node.js connector
 
 Before creating or funding a wallet, run `npx -y github:requiredtruth/igneos.systems --doctor` to check connectivity, tool count and price range. To see individual tools and prices, use `npx -y github:requiredtruth/igneos.systems --list-tools --refresh`. Neither command makes a purchase.
